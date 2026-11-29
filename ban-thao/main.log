@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2552,7 +2552,7 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 Here is how much of TeX's memory you used:
  45731 strings out of 467535
  979349 string characters out of 5388798
- 1798384 words of memory out of 5000000
+ 1798396 words of memory out of 5000000
  73855 multiletter control sequences out of 15000+600000
  658898 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2618,7 +2618,7 @@ texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vnti7.pfb></nix/s
 tore/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/f
 onts/type1/vntex/vnr/vntt10.pfb></nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-te
 xlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (11 pages, 9302178 bytes).
+Output written on main.pdf (11 pages, 9302209 bytes).
 PDF statistics:
  457 PDF objects out of 1000 (max. 8388607)
  319 compressed objects within 4 object streams

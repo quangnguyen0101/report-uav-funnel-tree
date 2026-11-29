@@ -64,7 +64,7 @@ Bài toán tìm đường ngắn nhất trên bề mặt đa diện yêu cầu t
 xuất phát với một điểm đích sao cho đường đi nằm trên bề mặt và có độ dài nhỏ
 nhất. Bài toán xuất hiện khi một UAV phải bay trên bề mặt dẫn đường phía trên các
 công trình trong thành phố, nơi đường thẳng nối hai điểm có thể đi xuyên qua nhà.
-Bài báo cài đặt bằng Python thuật toán cây phễu (funnel tree) của An và cộng sự
+Bài báo cài đặt bằng Python thuật toán cây phễu (funnel tree) của An, Hoài và Thịnh
 (2024). Thuật toán không trải phẳng các mặt; thay vào đó, các phễu lớn dần từ điểm
 xuất phát, và độ dài được tính trực tiếp trên bề mặt ba chiều bằng định luật cos.
 Nhờ đó, một lần dựng cây cho ra đường ngắn nhất đến mọi đỉnh. Đóng góp của bài báo
@@ -87,7 +87,7 @@ The shortest path problem on a polyhedral surface asks for a path between a sour
 point and a target point that lies on the surface and has minimum length. The problem
 arises when a UAV must fly on a navigation surface above buildings in a city, where
 the straight segment between two points may pass through a building. This paper
-implements in Python the funnel tree algorithm of An et al. (2024). The algorithm
+implements in Python the funnel tree algorithm of An, Hoai and Thinh (2024). The algorithm
 does not unfold faces into a plane; instead, funnels grow from the source and lengths
 are computed directly on the three-dimensional surface with the law of cosines. One
 construction of the tree yields shortest paths to all vertices. The contributions are:

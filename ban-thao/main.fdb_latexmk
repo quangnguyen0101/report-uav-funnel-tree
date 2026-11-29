@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1795951542.66498 "main.bcf" "main.bbl" "main" 1795951739.73143 0
-  "main.bcf" 1795951739.43414 108835 0307288f0761f277c87bf3f89d2cf5f6 "pdflatex"
+["biber main"] 1795951542.66498 "main.bcf" "main.bbl" "main" 1795951813.75703 0
+  "main.bcf" 1795951813.4522 108835 0307288f0761f277c87bf3f89d2cf5f6 "pdflatex"
   "refs.bib" 1795056931.11285 2034 e03e1a29c642029956e6bdc3ef844ca9 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795951737.14835 "main.tex" "main.pdf" "main" 1795951739.73171 0
+["pdflatex"] 1795951811.18074 "main.tex" "main.pdf" "main" 1795951813.75734 0
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1 5541489 22b519366c70269a9e551ab014ada117 ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1 3637270 d75e5944989443c0c21ef457feb8955d ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/texmf.cnf" 1 44263 8cfc90a75b6395f104e457606adc1fd7 ""
@@ -321,8 +321,8 @@
   "Figures/crop/repo_surface3.png" 1795056083.66731 470793 b956b5df9a974d55acd8838005a09170 ""
   "Figures/crop/repo_surface4.png" 1795056083.79231 430257 4d3d73d852276dbcc987cac6dfdf65e7 ""
   "Figures/crop/repo_surface5.png" 1795056083.91731 392790 b84747d6b2640d781051ddce78d46e9d ""
-  "Sections/01-Gioi-thieu.tex" 1795950975.78347 3538 6c22470d7a34fa8aef74aad8f6b7f0d5 ""
-  "Sections/02-Co-so-ly-thuyet.tex" 1795951732.00814 8549 f5daf7adc7f98164fafeb3af4f5442a3 ""
+  "Sections/01-Gioi-thieu.tex" 1795951806.5282 3541 47882edb56d75d4ad834d75839433308 ""
+  "Sections/02-Co-so-ly-thuyet.tex" 1795951806.5282 8555 4c4d31758375509b16e9cf5a5d0053cc ""
   "Sections/03-Du-lieu-EDA.tex" 1795950975.78447 4507 4b8df2ce8b63c1d580530ae15746551a ""
   "Sections/04-Ket-qua.tex" 1795950975.78447 4250 42169705194d3f72edba68d1a4a7cfe1 ""
   "Sections/05-Mo-phong-Gazebo.tex" 1795951632.58206 24090 03327d923a342a0316e2fa8d9bfb2044 ""
@@ -332,11 +332,11 @@
   "Sections/09-Dong-gop-tac-gia.tex" 1795056119.86833 636 0a6d0cb9c0aeba7ba381fee530ccda43 ""
   "Sections/10-Cam-on.tex" 1795056119.87033 463 ca16b08df674fe2df983b5bce249c09e ""
   "Sections/11-Tai-lieu-tham-khao.tex" 1795056119.87233 279 7055829395e9f074e5bb29792c17cfce ""
-  "main.aux" 1795951739.42614 15119 550cf99f6de6d6c9391a295cedc540eb "pdflatex"
+  "main.aux" 1795951813.4442 15119 550cf99f6de6d6c9391a295cedc540eb "pdflatex"
   "main.bbl" 1795951543.50497 7877 27a7d4f14cf7409dcac3655941625b15 "biber main"
-  "main.run.xml" 1795951739.43514 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
+  "main.run.xml" 1795951813.4532 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
   "main.tex" 1795951262.71566 5159 27c0b1b2799c50e2b212cccf5077100e ""
-  "metadata.tex" 1795950487.67223 7034 de77fa7b5cb92a4b9bcc86bbf7afb4de ""
+  "metadata.tex" 1795951806.5282 7046 9e2cebae3492f128e30d4e733c1424b5 ""
   "vnuhcmjet.cls" 1794722584.276 27349 bb1ec3828d82eaee4f294349c6af09c7 ""
   (generated)
   "main.aux"
