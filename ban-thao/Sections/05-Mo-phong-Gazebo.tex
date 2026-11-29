@@ -59,7 +59,8 @@ giữa ba quy trình, không phải khảo sát riêng kích thước ô.
     G1, G2, G3 là số thứ tự đỉnh xuất phát và đỉnh đích sau khi làm tròn vào lưới.}
   \label{tab:surfaces}
   {\fontsize{7}{8.6}\selectfont
-  \begin{tabular}{@{}lrrrrrrr@{}}
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
     \toprule
     Cấu hình & $h$ (m) & $r$ & $\lambda$ & $V$ & $F$ & START & G1/G2/G3 \\
     \midrule
@@ -67,7 +68,8 @@ giữa ba quy trình, không phải khảo sát riêng kích thước ô.
     Lưới $4$ & 4 & 1,6 & 0,5 & 3\,355 & 6\,480 & 1133 & 2708/2829/2240 \\
     Lưới $3$ & 3 & 0,6 & 1,0 & 5\,913 & 11\,520 & 2015 & 4762/4996/3922 \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+\end{adjustbox}}
 \end{table}
 
 Hình~\ref{fig:surfaces-54} và Hình~\ref{fig:surface-3} cho thấy ba bề mặt. Màu biểu thị cao
@@ -108,17 +110,18 @@ Thuật toán tìm đường trên một đồ thị phụ bằng A* với heuri
 đó $g$ là đích và $\norm{\cdot}$ là khoảng cách Euclid trong không gian ba chiều. Khi tắt
 heuristic, thuật toán thoái hóa thành Dijkstra.
 
-Bảng~\ref{tab:planning} ghi độ dài tuyến, số waypoint và chi phí tính toán. Độ dài $L$ là
-tổng khoảng cách Euclid giữa các waypoint liên tiếp, tính trước bước rút gọn.
-Số $w$ là số waypoint trước rút gọn, $P$ là số lần lan truyền của từng đích, và $T_{\rm plan}$
-là thời gian chạy của cả ba đích (giây).
+Bảng~\ref{tab:planning} ghi độ dài tuyến và chi phí tính toán. Độ dài $L$ là tổng khoảng
+cách Euclid giữa các waypoint liên tiếp, tính trước bước rút gọn. Số lần lan truyền $P$ là
+số lần mở rộng phễu trong một lượt tìm, và $T_{\rm plan}$ là thời gian chạy của cả ba đích
+(giây).
 
 \begin{table}[!t]
   \caption{Độ dài tuyến và chi phí tính toán trên ba bề mặt. $L$ tính bằng mét của mô
-    hình thu nhỏ; $w$ là số waypoint trước rút gọn; $P$ là số lần lan truyền.}
+    hình thu nhỏ; $\sum P$ là tổng số lần lan truyền của ba đích.}
   \label{tab:planning}
   {\fontsize{7}{8.6}\selectfont
-  \begin{tabular}{@{}lrrrrr@{}}
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
     \toprule
     Cấu hình & $L_{\rm G1}$ & $L_{\rm G2}$ & $L_{\rm G3}$ & $\sum P$ & $T_{\rm plan}$ (s) \\
     \midrule
@@ -126,7 +129,8 @@ là thời gian chạy của cả ba đích (giây).
     Lưới $4$ & 142,909050 & 127,295935 & 86,194146 & 187 & 186,175 \\
     Lưới $3$ & 145,314559 & 130,891670 & 88,611502 & 429 & 1\,008,389 \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+\end{adjustbox}}
 \end{table}
 
 Số lần lan truyền tăng từ $104$ lên $187$ rồi $429$ khi số tam giác tăng từ $4\,400$ lên
@@ -149,7 +153,8 @@ cho thấy điều này đúng với cả ba đích.
   \label{tab:bounds}
   {\fontsize{7}{8.6}\selectfont
   \setlength{\tabcolsep}{4pt}%
-  \begin{tabular}{@{}lrrrr@{}}
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
     \toprule
     Đích & $d_E$ & $L$ & $\ell_G$ & $(\ell_G-L)/L$ \\
     \midrule
@@ -157,7 +162,8 @@ cho thấy điều này đúng với cả ba đích.
     G2 & 124,533 & 130,891670 & 137,266 & 4,87\,\% \\
     G3 &  82,138 &  88,611502 & 108,404 & 22,34\,\% \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+\end{adjustbox}}
 \end{table}
 
 Đây là điều kiện cần, không phải chứng minh tối ưu. Khoảng cách tới cận trên lớn ở G3 vì
@@ -257,7 +263,8 @@ và $0{,}601$. Bảng~\ref{tab:tracking} tổng hợp các đại lượng này.
     vận tốc đo lớn nhất. Đơn vị là mét của mô hình thu nhỏ, và vận tốc tính bằng mét trên giây.}
   \label{tab:tracking}
   {\fontsize{7}{8.6}\selectfont
-  \begin{tabular}{@{}llrrrrrl@{}}
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llrrrrrl@{}}
     \toprule
     Cấu hình & Đích & $T$ (s) & $e_{\max}$ & $\bar e$ & $e_{\rm final}$ & $v_{\max}$ & Đạt mốc \\
     \midrule
@@ -273,7 +280,8 @@ và $0{,}601$. Bảng~\ref{tab:tracking} tổng hợp các đại lượng này.
              & G2 & 33,447 & 1,3808 & 0,1349 & 0,0014 & 5,1646 & Trượt \\
              & G3 & 24,995 & 0,5796 & 0,0906 & 0,0005 & 5,1204 & Đạt \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+\end{adjustbox}}
 \end{table}
 
 Sai số trung bình nằm trong khoảng $0{,}059$ đến $0{,}136$, và sai số cuối không vượt
@@ -294,7 +302,8 @@ cho thấy sai số chủ yếu theo phương thẳng đứng.
   \label{tab:g2vertical}
   {\fontsize{7}{8.6}\selectfont
   \setlength{\tabcolsep}{3pt}%
-  \begin{tabular}{@{}rrrrrrrr@{}}
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}rrrrrrrr@{}}
     \toprule
     $t$ (s) & $z$ & $z_{\rm ref}$ & $\Delta z$ & $e$ & Tỉ lệ đứng & $v_z$ & $v_{z,\rm ref}$ \\
     \midrule
@@ -304,7 +313,8 @@ cho thấy sai số chủ yếu theo phương thẳng đứng.
     8,193 & 5,741 & 7,115 & $-1{,}374$ & 1,381 & 99,5\,\% & $+0{,}682$ & $+0{,}537$ \\
     8,294 & 5,806 & 7,129 & $-1{,}323$ & 1,326 & 99,7\,\% & $+0{,}560$ & $-0{,}164$ \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+\end{adjustbox}}
 \end{table}
 
 Trong Bảng~\ref{tab:g2vertical}, vận tốc đứng đặt đổi từ $-3{,}57$ m/s sang $+2{,}08$ m/s

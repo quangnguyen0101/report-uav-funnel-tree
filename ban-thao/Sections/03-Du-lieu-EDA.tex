@@ -25,7 +25,8 @@ bằng $0$ với bề mặt kín dạng xuyến, và bằng $1$ với bề mặt
   \label{tab:dac-trung-mesh}
   {\fontsize{7}{8.6}\selectfont
   \setlength{\tabcolsep}{3pt}%
-  \begin{tabular}{@{}lrrrrrl@{}}
+  \begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrl@{}}
     \toprule
     Lưới & $V$ & $F$ & $E$ & $\chi$ & Cạnh biên & Có tham chiếu \\
     \midrule
@@ -39,7 +40,8 @@ bằng $0$ với bề mặt kín dạng xuyến, và bằng $1$ với bề mặt
     \texttt{demo\_mesh}  & 31 & 62 & 93  & 0 & 0  & Có \\
     \texttt{terrain}     & 49 & 72 & 120 & 1 & 24 & Không \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}
+\end{adjustbox}}
 \end{table}
 
 Bộ lưới gồm các dạng: khối lồi (\texttt{cube}, \texttt{icosahedron}), bề mặt không lồi

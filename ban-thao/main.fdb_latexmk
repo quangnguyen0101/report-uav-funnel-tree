@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1795950826.8289 "main.bcf" "main.bbl" "main" 1795950833.09529 0
-  "main.bcf" 1795950832.78241 108903 15c0b89e49fe6518adf4443de4d5383d "pdflatex"
+["biber main"] 1795950826.8289 "main.bcf" "main.bbl" "main" 1795950997.3705 0
+  "main.bcf" 1795950997.05847 108903 15c0b89e49fe6518adf4443de4d5383d "pdflatex"
   "refs.bib" 1795056931.11285 2034 e03e1a29c642029956e6bdc3ef844ca9 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795950830.37562 "main.tex" "main.pdf" "main" 1795950833.09557 0
+["pdflatex"] 1795950994.47253 "main.tex" "main.pdf" "main" 1795950997.37076 0
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1 5541489 22b519366c70269a9e551ab014ada117 ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1 3637270 d75e5944989443c0c21ef457feb8955d ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/texmf.cnf" 1 44263 8cfc90a75b6395f104e457606adc1fd7 ""
@@ -74,6 +74,7 @@
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1 32716 08e384dc442464e7285e891af9f45947 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1 32442 c975af247b6702f7ca0c299af3616b80 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb" 1 30457 bc0868ebece724ed7c3d37e3d9bff7bd ""
+  "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb" 1 30212 b6aafa449db0097a6b9b890f66741063 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/symbols/msam10.pfb" 1 31764 459c573c03a4949a528c2cc7f557e217 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/cm-super/sfrm1000.pfb" 1 138258 6525c253f16cededa14c7fd0da7f67b2 ""
@@ -329,11 +330,11 @@
   "Figures/crop/repo_surface3.png" 1795056083.66731 470793 b956b5df9a974d55acd8838005a09170 ""
   "Figures/crop/repo_surface4.png" 1795056083.79231 430257 4d3d73d852276dbcc987cac6dfdf65e7 ""
   "Figures/crop/repo_surface5.png" 1795056083.91731 392790 b84747d6b2640d781051ddce78d46e9d ""
-  "Sections/01-Gioi-thieu.tex" 1795950495.67124 3538 6c22470d7a34fa8aef74aad8f6b7f0d5 ""
-  "Sections/02-Co-so-ly-thuyet.tex" 1795950824.01041 8485 7a2556ebc01ddc71be07857f3bc61da2 ""
-  "Sections/03-Du-lieu-EDA.tex" 1795950529.31326 4451 2242db4740669838f4aeb8625c9af7b0 ""
-  "Sections/04-Ket-qua.tex" 1795950824.01041 4194 2a9b0e56b5554c061c548fcfbf08df47 ""
-  "Sections/05-Mo-phong-Gazebo.tex" 1795950684.50235 20661 04512e5e258a4915a4dd71b77260d50f ""
+  "Sections/01-Gioi-thieu.tex" 1795950975.78347 3538 6c22470d7a34fa8aef74aad8f6b7f0d5 ""
+  "Sections/02-Co-so-ly-thuyet.tex" 1795950975.78347 8541 a25cfaa71a63d0b85cf01bac55398671 ""
+  "Sections/03-Du-lieu-EDA.tex" 1795950975.78447 4507 4b8df2ce8b63c1d580530ae15746551a ""
+  "Sections/04-Ket-qua.tex" 1795950975.78447 4250 42169705194d3f72edba68d1a4a7cfe1 ""
+  "Sections/05-Mo-phong-Gazebo.tex" 1795950991.41847 20898 ed4296f97af9ad0c2cec2cd370077cf2 ""
   "Sections/06-Ket-luan.tex" 1795950621.26331 2036 7328e095cd939df6ada3653fe8dcaa08 ""
   "Sections/07-Danh-muc-viet-tat.tex" 1795950626.88632 759 18d138f40db5697dbf568d9fd48d2521 ""
   "Sections/08-Xung-dot-loi-ich.tex" 1795056119.86633 313 7af50cc078fc06b1e3314ddd216d1eb6 ""
@@ -341,9 +342,9 @@
   "Sections/10-Cam-on.tex" 1795056119.87033 463 ca16b08df674fe2df983b5bce249c09e ""
   "Sections/11-Tai-lieu-tham-khao.tex" 1795056119.87233 279 7055829395e9f074e5bb29792c17cfce ""
   "Sections/12-Phu-luc.tex" 1795950640.21732 2532 da0968545480fc1465b6dcbbbaa15045 ""
-  "main.aux" 1795950832.77241 16204 f272133bf3abc9b96b259b49a6ed9f9e "pdflatex"
+  "main.aux" 1795950997.05047 16192 b0b371ba672e9d0dc9d37192e1714be0 "pdflatex"
   "main.bbl" 1795950827.61041 7877 27a7d4f14cf7409dcac3655941625b15 "biber main"
-  "main.run.xml" 1795950832.78341 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
+  "main.run.xml" 1795950997.05947 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
   "main.tex" 1795071471.24323 5187 8ce2c832201d88204caf34233c139e35 ""
   "metadata.tex" 1795950487.67223 7034 de77fa7b5cb92a4b9bcc86bbf7afb4de ""
   "vnuhcmjet.cls" 1794722584.276 27349 bb1ec3828d82eaee4f294349c6af09c7 ""
