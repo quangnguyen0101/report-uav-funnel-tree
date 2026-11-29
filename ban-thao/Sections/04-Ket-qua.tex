@@ -46,7 +46,7 @@ khác.
 Mọi lần chạy đều bật Thủ tục 2 (Mục~\ref{sec:algorithm}). Chưa có thí nghiệm bật và tắt Thủ tục 2 để đo riêng tác
 dụng của nó trên số nút của cây, nên bài báo không nêu số nút bị cắt.
 
-\subsection{Ví dụ đường đi trên icosahedron}
+\subsection{Tuyến trên chín lưới}
 
 Hình~\ref{fig:tree-icosa} cho thấy các đường ngắn nhất từ đỉnh nguồn $s=0$ đến mọi đỉnh
 của icosahedron. Các đường cắt qua mặt bên của khối và đổi hướng khi băng qua cạnh. Trên
@@ -61,13 +61,70 @@ tại đỉnh.
   \label{fig:tree-icosa}
 \end{figure}
 
+Hình~\ref{fig:routes-small} cho thấy tuyến trên bảy lưới còn lại. Cùng với icosahedron và
+\texttt{J17}, cả chín lưới đều có ảnh tuyến. \texttt{cliff} có các tuyến gãy qua sườn dốc,
+\texttt{star} có các nhánh tỏa theo múi, \texttt{dome} và \texttt{terrain} có tuyến men theo
+biên mở, còn \texttt{demo\_mesh} có tuyến vòng qua lỗ xuyến.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_cliff_routes.png}
+    \caption{\texttt{cliff}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_cube_routes.png}
+    \caption{\texttt{cube}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_L_routes.png}
+    \caption{\texttt{L}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_star_routes.png}
+    \caption{\texttt{star}}
+  \end{subfigure}\par\vspace{2pt}
+  \hspace*{\fill}%
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_dome_routes.png}
+    \caption{\texttt{dome}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_terrain_routes.png}
+    \caption{\texttt{terrain}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.235\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_demo_mesh_routes.png}
+    \caption{\texttt{demo\_mesh}}
+  \end{subfigure}%
+  \hspace*{\fill}
+  \caption{Đầu ra của công cụ vẽ tuyến trên bảy mesh còn lại. Cùng với
+    \texttt{icosahedron} và \texttt{J17}, cả chín mesh của bộ dữ liệu đều có ảnh
+    tuyến.}
+  \label{fig:routes-small}
+\end{figure*}
+
 \subsection{Ví dụ trên lưới \texttt{cliff}}
 
-Lưới \texttt{cliff} có bảy đỉnh và mười tam giác, với đỉnh nguồn $s=1$. Đường đi từ $s$ đến
-đỉnh $6$, đỉnh cao nhất, cắt qua cạnh nối đỉnh $4$ và đỉnh $5$ tại một điểm nằm trong
-cạnh, không đi qua đỉnh nào. Điểm cắt này là lý do đường đi trên bề mặt khác với đường đi
-qua các đỉnh của lưới.  Sai số tương đối lớn nhất của lưới này là
-$1{,}7\times10^{-5}$, nằm dưới ngưỡng $10^{-4}$.
+Lưới \texttt{cliff} có bảy đỉnh và mười tam giác, với đỉnh nguồn $s=1$. Hình~\ref{fig:cliff-visual}
+vẽ các đường tham chiếu tỏa từ $s$ trên lưới này. Đường đi từ $s$ đến đỉnh $6$, đỉnh cao nhất,
+không đi qua đỉnh nào ở giữa mà cắt cạnh nối đỉnh $4$ và đỉnh $5$ tại một điểm nằm trong cạnh.
+Vì vậy đường này không trùng với đường đi qua các đỉnh của lưới. Sai số tương đối lớn nhất trên
+lưới này là $1{,}7\times10^{-5}$, nằm dưới ngưỡng $10^{-4}$.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{Figures/crop/repo_cliff.png}
+  \caption{Đường tham chiếu trên lưới \texttt{cliff} với đỉnh nguồn $s=1$. Các đường màu đỏ là polyline tham chiếu.}
+  \label{fig:cliff-visual}
+\end{figure}
 
 \subsection{Giới hạn}
 

@@ -126,6 +126,29 @@ Hình~\ref{fig:surfaces-54} và Hình~\ref{fig:surface-3} cho thấy ba bề m�
   \label{fig:surface-3}
 \end{figure}
 
+Hình~\ref{fig:city-data} cho thấy quan hệ giữa mô hình thành phố và bề mặt dẫn đường ở cận
+cảnh. Panel (a) là mô hình gốc, các khối công trình được tô theo độ cao. Panel (b) là cùng vùng
+đó sau khi phủ lưới tam giác của bề mặt. Bề mặt không sao chép mái nhà: nó nâng lên theo hộp bao
+của công trình rồi hạ dần thành dốc, nên các đỉnh tam giác nằm phía trên nóc nhà.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.62\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_city_close.png}
+    \caption{Cận cảnh scene: các khối nhà và tháp được tô theo độ cao.}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.62\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_surface_close.png}
+    \caption{Cận cảnh bề mặt: các tam giác phủ lên công trình và tạo đỉnh/dốc.}
+  \end{subfigure}
+  \caption{Cận cảnh scene thành phố và bề mặt dẫn đường. Bề mặt không sao chép
+    mái nhà; nó nâng lên theo hộp bao công trình rồi hạ dần thành ramp, nên các
+    đỉnh tam giác nằm phía trên nóc nhà.}
+  \label{fig:city-data}
+\end{figure*}
+
 \subsection{Lập tuyến}\label{sec:plan}
 
 Với mỗi cấu hình, thuật toán được chạy từ một điểm xuất phát đến ba đích G1, G2, G3. Chế độ
@@ -172,7 +195,7 @@ là khoảng cách Euclid $d_E$, vì đường trên bề mặt không thể ng�
 điểm. Cận trên $\ell_G$ là độ dài đường ngắn nhất trên đồ thị cạnh của lưới, tìm bằng
 Dijkstra. Đường trên đồ thị cạnh nằm trọn trên bề mặt, nên $\ell_G$ là độ dài của một đường
 hợp lệ. Mọi độ dài $L$ của thuật toán phải nằm giữa $d_E$ và $\ell_G$. Bảng~\ref{tab:bounds}
-cho thấy điều này đúng với cả ba đích.
+cho thấy điều này đúng với cả ba đích. Hình~\ref{fig:routes} so sánh ba tuyến trên hai bề mặt.
 
 \begin{table}[!t]
   \caption{Kiểm tra độ dài trên lưới $3$ m. $d_E$ là cận dưới Euclid; $L$ là độ dài do
@@ -211,6 +234,29 @@ cho thấy điều này đúng với cả ba đích.
   \caption{Ba tuyến từ một điểm xuất phát đến ba đích, trên hai bề mặt.}
   \label{fig:routes}
 \end{figure}
+
+Hình~\ref{fig:routes-detail} cho thấy tuyến trên lưới $3$ m ở cận cảnh. Ở góc nhìn 3D, tuyến leo
+lên dốc khi gặp tháp cao rồi xuống phía bên kia; các đoạn gãy tương ứng với cạnh tam giác. Hình
+chiếu bằng cho thấy ba tuyến tách nhau ngay sau nguồn và chỉ gặp lại gần đích, phù hợp với việc
+mỗi đích được tìm trong một lượt riêng.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.62\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_routes_3d.png}
+    \caption{Góc nhìn 3D: tuyến bám theo các đỉnh và dốc của envelope.}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.62\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_routes_top.png}
+    \caption{Hình chiếu bằng: ba tuyến từ cùng một nguồn đến ba đích.}
+  \end{subfigure}
+  \caption{Cận cảnh tuyến trên bề mặt lưới $3$ m. Panel (a) cho thấy độ cao thay
+    đổi dọc tuyến; panel (b) cho thấy hình dạng ngang và việc các tuyến tách
+    nhau ngay sau nguồn.}
+  \label{fig:routes-detail}
+\end{figure*}
 
 \subsection{Bay mô phỏng}\label{sec:fly}
 
@@ -346,7 +392,7 @@ rút gọn, khoảng cách không đều. Tại một chỗ nối, tiếp tuyế
 có $38$ waypoint sau rút gọn và đi qua các vách dốc $45^\circ$. Bảng~\ref{tab:g2vertical}
 cho thấy sai số chủ yếu theo phương thẳng đứng.
 
-\begin{table}[!t]
+\begin{table*}[!t]
   \caption{Phân rã sai số tại một số thời điểm của G2 trên lưới $3$ m. $z$ và $z_{\rm ref}$
     là cao độ đo và cao độ đặt; $\Delta z=z-z_{\rm ref}$; $v_z$ và $v_{z,\rm ref}$ là vận tốc
     đứng đo và đặt. Tỉ lệ đứng là $|\Delta z|/e$.}
@@ -366,9 +412,9 @@ cho thấy sai số chủ yếu theo phương thẳng đứng.
     \bottomrule
   \end{tabular}
 \end{adjustbox}}
-\end{table}
+\end{table*}
 
-Trong Bảng~\ref{tab:g2vertical}, vận tốc đứng đặt đổi từ $-3{,}57$ m/s sang $+2{,}08$ m/s
+Hình~\ref{fig:tracking} cho thấy đường bay và sai số theo thời gian ở đích G2 trên hai lưới: sai số trên lưới $4$ m thấp hơn mốc, còn trên lưới $3$ m đỉnh $1{,}381$ nằm trong khoảng $7$ đến $9$ giây. Trong Bảng~\ref{tab:g2vertical}, vận tốc đứng đặt đổi từ $-3{,}57$ m/s sang $+2{,}08$ m/s
 trong khoảng $0{,}606$ giây (từ $t=7{,}285$ s đến $7{,}891$ s), tương ứng với gia tốc trung bình khoảng $9{,}3$ m/s$^2$. Gia tốc
 này không đồng nhất với tham số gia tốc tiếp tuyến $3$ m/s$^2$ của profile. Vì vậy, với cấu
 hình hiện tại, sai số ở ca này chủ yếu theo phương thẳng đứng tại vùng chuyển tiếp cao độ.
@@ -391,6 +437,27 @@ nghiệm nào trong bài kiểm tra các hướng này.
     hoạch màu cam, đường đã bay màu tím. Panel dưới là sai số; nét đứt là mốc $1$ đơn vị.}
   \label{fig:tracking}
 \end{figure}
+
+Hình~\ref{fig:tracking-g1g3} cho thấy G1 và G3 trên lưới $4$ m. Hai đích này có dạng sai số tương
+tự: gần như phẳng trên đoạn thẳng, tăng ở các góc cua rồi giảm khi ra khỏi góc. Đỉnh lớn nhất là
+$0{,}399$ với G1 và $0{,}601$ với G3, đều dưới mốc $1$ m.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.66\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/cell4_g1_tracking.png}
+    \caption{Lưới $4$, G1: $e_{\max}=0{,}399$, đạt mốc.}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.66\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/cell4_g3_tracking.png}
+    \caption{Lưới $4$, G3: $e_{\max}=0{,}601$, đạt mốc.}
+  \end{subfigure}
+  \caption{Đường đã bay và sai số của hai đích còn lại trên lưới $4$: G1 (trên)
+    và G3 (dưới). Cả hai đều nằm dưới mốc $1$ đơn vị.}
+  \label{fig:tracking-g1g3}
+\end{figure*}
 
 \subsection{Quan sát trong giao diện Gazebo}\label{sec:gazebo-view}
 
@@ -433,6 +500,27 @@ minh họa; số liệu định lượng lấy từ telemetry.
   \caption{Giao diện Gazebo trong ba phiên G1, G2 và G3. Tuyến kế hoạch màu cam, waypoint
     vàng, điểm xuất phát xanh và đích hồng.}
   \label{fig:gazebo-g1}
+\end{figure*}
+
+Hình~\ref{fig:extra-views} cho thấy cùng một tuyến ở hai tỉ lệ. Toàn cảnh cho thấy tuyến đi qua
+các khu phố khác nhau; góc 3D thứ hai làm rõ các đoạn leo dốc và đổi hướng. Cả hai ảnh đều củng cố
+nhận xét rằng tuyến không đi theo mặt phẳng mà bám theo bề mặt dẫn đường.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_city_wide.png}
+    \caption{Toàn cảnh vùng trung tâm.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_routes_3d_alt.png}
+    \caption{Góc nhìn 3D khác của ba tuyến.}
+  \end{subfigure}
+  \caption{Hai góc nhìn bổ sung: toàn cảnh vùng trung tâm và một góc 3D khác của
+    ba tuyến trên bề mặt lưới $3$ m.}
+  \label{fig:extra-views}
 \end{figure*}
 
 \subsection{Giới hạn}\label{sec:gazebo-limits}
