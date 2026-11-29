@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2390,7 +2390,11 @@ Package pdftex.def Info: Figures/crop/cell3_routes.png  used on input line 181.
 png (PNG copy)> <./Figures/crop/repo_surface3.png (PNG copy)>]
 
 Package csquotes Warning: No space factor codes for 'T5' encoding.
-(csquotes)                Punctuation tracker may fail on input line 238.
+(csquotes)                Punctuation tracker may fail on input line 241.
+
+
+Package csquotes Warning: No space factor codes for 'T5' encoding.
+(csquotes)                Punctuation tracker may fail on input line 247.
 
 [7 <./Figures/crop/cell4_routes.png (PNG copy)> <./Figures/crop/cell3_routes.pn
 g (PNG copy)>]
@@ -2398,63 +2402,59 @@ g (PNG copy)>]
 File: Figures/crop/cell4_g2_tracking.png Graphic file (type png)
 <use Figures/crop/cell4_g2_tracking.png>
 Package pdftex.def Info: Figures/crop/cell4_g2_tracking.png  used on input line
- 331.
+ 340.
 (pdftex.def)             Requested size: 186.78505pt x 183.22734pt.
 <Figures/crop/cell3_g2_tracking.png, id=221, 1477.52pt x 1450.41875pt>
 File: Figures/crop/cell3_g2_tracking.png Graphic file (type png)
 <use Figures/crop/cell3_g2_tracking.png>
 Package pdftex.def Info: Figures/crop/cell3_g2_tracking.png  used on input line
- 336.
+ 345.
 (pdftex.def)             Requested size: 186.78505pt x 183.338pt.
 <Figures/crop/gazebo_g1_city.png, id=223, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g1_city.png Graphic file (type png)
 <use Figures/crop/gazebo_g1_city.png>
-Package pdftex.def Info: Figures/crop/gazebo_g1_city.png  used on input line 35
-4.
+Package pdftex.def Info: Figures/crop/gazebo_g1_city.png  used on input line 36
+3.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g1_close.png, id=224, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g1_close.png Graphic file (type png)
 <use Figures/crop/gazebo_g1_close.png>
 Package pdftex.def Info: Figures/crop/gazebo_g1_close.png  used on input line 3
-59.
+68.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g2_city.png, id=225, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g2_city.png Graphic file (type png)
 <use Figures/crop/gazebo_g2_city.png>
-Package pdftex.def Info: Figures/crop/gazebo_g2_city.png  used on input line 36
-4.
+Package pdftex.def Info: Figures/crop/gazebo_g2_city.png  used on input line 37
+3.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g2_close.png, id=226, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g2_close.png Graphic file (type png)
 <use Figures/crop/gazebo_g2_close.png>
 Package pdftex.def Info: Figures/crop/gazebo_g2_close.png  used on input line 3
-69.
+78.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g3_city.png, id=227, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g3_city.png Graphic file (type png)
 <use Figures/crop/gazebo_g3_city.png>
-Package pdftex.def Info: Figures/crop/gazebo_g3_city.png  used on input line 37
-4.
+Package pdftex.def Info: Figures/crop/gazebo_g3_city.png  used on input line 38
+3.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g3_close.png, id=228, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g3_close.png Graphic file (type png)
 <use Figures/crop/gazebo_g3_close.png>
 Package pdftex.def Info: Figures/crop/gazebo_g3_close.png  used on input line 3
-79.
+88.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
-) (./Sections/06-Ket-luan.tex [8 <./Figures/crop/cell4_g2_tracking.png (PNG cop
-y)> <./Figures/crop/cell3_g2_tracking.png (PNG copy)>]) (./Sections/07-Danh-muc
--viet-tat.tex
+[8 <./Figures/crop/cell4_g2_tracking.png (PNG copy)> <./Figures/crop/cell3_g2_t
+racking.png (PNG copy)>]) (./Sections/06-Ket-luan.tex) (./Sections/07-Danh-muc-
+viet-tat.tex
 Underfull \hbox (badness 5607) in paragraph at lines 11--12
    []\T5/cmr/m/n/10 SDF[] (Simulation Description Format): ^^_ành
  []
 
-) (./Sections/08-Xung-dot-loi-ich.tex) (./Sections/09-Dong-gop-tac-gia.tex [9 <
-./Figures/crop/gazebo_g1_city.png (PNG copy)> <./Figures/crop/gazebo_g1_close.p
-ng (PNG copy)> <./Figures/crop/gazebo_g2_city.png (PNG copy)> <./Figures/crop/g
-azebo_g2_close.png (PNG copy)> <./Figures/crop/gazebo_g3_city.png (PNG copy)> <
-./Figures/crop/gazebo_g3_close.png (PNG copy)>]) (./Sections/10-Cam-on.tex) (./
-Sections/11-Tai-lieu-tham-khao.tex)
+) (./Sections/08-Xung-dot-loi-ich.tex) (./Sections/09-Dong-gop-tac-gia.tex) (./
+Sections/10-Cam-on.tex) (./Sections/11-Tai-lieu-tham-khao.tex)
 
 Package csquotes Warning: No space factor codes for 'T5' encoding.
 (csquotes)                Punctuation tracker may fail on input line 6.
@@ -2479,9 +2479,10 @@ Underfull \hbox (badness 1237) in paragraph at lines 160--160
 \T5/cmr/m/n/10 documentation. Phi¶n b£n 10.5.0, truy
  []
 
-[10
-
-]
+[9] [10 <./Figures/crop/gazebo_g1_city.png (PNG copy)> <./Figures/crop/gazebo_g
+1_close.png (PNG copy)> <./Figures/crop/gazebo_g2_city.png (PNG copy)> <./Figur
+es/crop/gazebo_g2_close.png (PNG copy)> <./Figures/crop/gazebo_g3_city.png (PNG
+ copy)> <./Figures/crop/gazebo_g3_close.png (PNG copy)>]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: custom
@@ -2549,7 +2550,7 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 Here is how much of TeX's memory you used:
  45653 strings out of 467535
  977880 string characters out of 5388798
- 1796308 words of memory out of 5000000
+ 1796309 words of memory out of 5000000
  73781 multiletter control sequences out of 15000+600000
  658898 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2615,10 +2616,10 @@ texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vnti7.pfb></nix/s
 tore/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/f
 onts/type1/vntex/vnr/vntt10.pfb></nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-te
 xlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (11 pages, 9296543 bytes).
+Output written on main.pdf (11 pages, 9297418 bytes).
 PDF statistics:
- 451 PDF objects out of 1000 (max. 8388607)
- 313 compressed objects within 4 object streams
+ 452 PDF objects out of 1000 (max. 8388607)
+ 314 compressed objects within 4 object streams
  82 named destinations out of 1000 (max. 500000)
  247 words of extra memory for PDF output out of 10000 (max. 10000000)
 
