@@ -4,53 +4,22 @@
 
 \section{Kết luận}\label{sec:concl}
 
-Nghiên cứu đã cài đặt thuật toán Funnel Tree cùng Thủ tục 2 (\emph{clip off
-funnels}) bằng Python, với lõi thuật toán chỉ dùng NumPy cho mảng và thư viện
-chuẩn (Shapely chỉ dùng ở bước dựng và kiểm tra bề mặt), kiểm chứng thuật toán
-trên bộ lưới đa diện chuẩn, rồi đưa kết quả trắc địa vào một quy trình mô phỏng
-UAV trên mô hình thành phố ba chiều.
+Bài báo cài đặt thuật toán cây phễu bằng Python, với lõi thuật toán chỉ dùng NumPy và
+thư viện chuẩn. Trên chín lưới kiểm thử, năm lưới có tham chiếu cho kết quả khớp trong
+ngưỡng tương đối $10^{-4}$ trên $76$ đỉnh. Bốn lưới còn lại chỉ được kiểm tra khả năng chạy.
 
-Trên bộ lưới kiểm thử gồm 9 mesh (7 bề mặt kín với các dạng cầu và xuyến, 2 bề mặt
-mở có cạnh biên), năm lưới có kết quả tham chiếu với sai số tương đối không vượt
-$10^{-4}$ trên tổng 76 đỉnh, sai số lớn nhất $1{,}7\times10^{-5}$; bốn mesh còn
-lại chỉ được kiểm tra khả năng chạy và tính nhất quán nội tại. Nghiên cứu trường
-hợp điển hình trên \texttt{cliff} cho thấy tuyến tới đỉnh vách cắt ngang một cạnh
-tam giác tại điểm nội tại, đúng ưu thế của phương pháp trắc địa so với xấp xỉ qua
-đỉnh; cơ chế cắt tỉa được bật trong mọi lần chạy và không làm sai kết quả trên bộ
-dữ liệu có reference, nhưng không có log từng sự kiện cắt tỉa nên bài không báo số
-nút cây cụ thể; cũng chưa có thí nghiệm bật/tắt cắt tỉa để đo riêng tác dụng của
-Thủ tục 2.
+Bài báo cũng áp dụng thuật toán cho mô hình thành phố. Ba bề mặt dẫn đường với ô $5$, $4$
+và $3$ m được dựng từ $301\,490$ tam giác của mô hình. Trên mỗi bề mặt, ba tuyến từ một điểm
+xuất phát đến ba đích được bay mô phỏng bằng một UAV khối điểm $1$ kg trong Gazebo. Cả chín
+chuyến bay đều hợp lệ. Bảy chuyến có sai số bám lớn nhất dưới $1$ m. Lưới $4$ m là cấu hình
+duy nhất đạt mốc này ở cả ba đích. Hai chuyến trượt đều ở G2, với nguyên nhân khác nhau:
+góc cua có waypoint không đều ở lưới $5$ m, và vách dốc $45^\circ$ ở lưới $3$ m.
 
-Ở phần mô phỏng, ba bề mặt dẫn đường dựng từ mô hình thành phố \num{301490} tam
-giác có \num{2295}, \num{3355} và \num{5913} đỉnh, tương ứng với ô danh nghĩa $5$,
-$4$ và $3$ m. Trên lưới $4$ m, ba tuyến từ một nguồn đến ba đích dài
-\num{142.909050}, \num{127.295935} và \num{86.194146} mét của mô hình thu nhỏ
-(Gazebo đọc một đơn vị cảnh là một mét; xem \secref{sec:stage-data}). Chín
-chuyến bay (ba lưới $\times$ ba đích) đều hợp lệ; bảy chuyến đạt mốc bám tuyến
-$1$ m, trong đó lưới $4$ m là cấu hình duy nhất đạt cả ba với sai số lớn nhất
-$0{,}399$--$0{,}601$ m. Lưới $5$ m và $3$ m mỗi lưới có một ca chưa đạt ngưỡng
-sai số bám $1$ m tại đích G2 (lần lượt $1{,}022$ m và
-$1{,}381$ m). Các ca này xuất hiện tại góc cua có waypoint
-phân bố không đều và vùng chuyển tiếp cao độ dốc $45^\circ$,
-với cấu hình vận tốc tham chiếu tối đa $5$ m/s và gia tốc
-tiếp tuyến tối đa $3$ m/s$^2$. Kết quả
-cho thấy việc chọn kích thước ô phải đi cùng dự phòng ngang, độ dốc và tham số
-bay; không có cấu hình nào có sai số nhỏ nhất ở mọi đích.
+Các kết luận này chỉ đúng trong phạm vi thí nghiệm: một UAV, một điểm xuất phát, ba đích,
+mô hình khối điểm, và mỗi cấu hình chạy một lần. Bài báo không chứng minh tuyến tối ưu trên
+toàn bộ bề mặt thành phố và không kiểm tra khả năng bay của UAV thật.
 
-Về vận hành, quy trình ba stage \texttt{data} $\to$ \texttt{plan} $\to$
-\texttt{simulate} cùng chuỗi SHA và archive cho phép truy một con số về đúng scene,
-bề mặt, mission, route và telemetry; image Gazebo Jetty được ghim digest nên kết
-quả bay không đổi ngầm khi image đổi. Trong ba cấu hình, lưới $4$ m là lựa chọn làm việc cho
-mission hiện tại. Với lưới $3$ m, cần thử nghiệm giảm tốc độ,
-giảm độ dốc của envelope hoặc làm mượt cao độ tham chiếu
-để giảm sai số bám tại vùng chuyển tiếp dốc $45^\circ$. Chi phí lập tuyến tăng nhanh hơn số tam giác ($45$ $\to$ $1\,008$
-giây), nên lưới mịn hơn cần chạy ngoại tuyến hoặc tối ưu lan truyền.
-
-Các kết quả xác nhận khả năng hoạt động của quy trình trong phạm vi thực nghiệm,
-không tạo bảo đảm tối ưu cho đường bay trong không gian tự do ba chiều và không xác
-nhận khả năng vận hành UAV thực tế. Các hướng phát triển tiếp theo gồm: lặp lại mỗi
-cấu hình nhiều lần trong điều kiện tải được khống chế và giữ cố định điểm đầu cuối
-khi so kích thước ô; thêm phép kiểm tra va chạm dọc spline và hiệu chỉnh tốc độ,
-gia tốc cho vách dốc; tích hợp mô hình rotor hoặc autopilot cùng nhiễu trạng thái;
-mở rộng sang nhiều nhiệm vụ và nhiều UAV có kiểm tra xung đột; và cải tiến hiệu
-năng cài đặt Python cho lưới có hàng trăm nghìn tam giác.
+Các hướng tiếp theo gồm: lặp lại mỗi cấu hình nhiều lần; thử giảm tốc độ, làm mượt cao độ
+đặt hoặc giảm độ dốc để khắc phục trượt ở G2 lưới $3$ m; kiểm tra va chạm dọc theo đường bay;
+mở rộng sang nhiều nhiệm vụ và nhiều UAV; và tích hợp mô hình rotor hoặc bộ điều khiển
+tư thế trước khi kết luận về khả năng bay thực tế.
