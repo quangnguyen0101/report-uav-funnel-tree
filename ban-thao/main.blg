@@ -1,15 +1,15 @@
 [0] Config.pm:324> INFO - This is Biber 2.21 (beta)
 [0] Config.pm:327> INFO - Logfile is 'main.blg'
-[52] biber:342> INFO - === Sun Nov 29, 2026, 18:13:47
-[66] Biber.pm:421> INFO - Reading 'main.bcf'
-[119] Biber.pm:1002> INFO - Found 5 citekeys in bib section 0
-[131] Biber.pm:4487> INFO - Processing section 0
-[139] Biber.pm:4678> INFO - Looking for bibtex file 'refs.bib' for section 0
-[139] bibtex.pm:1713> INFO - LaTeX decoding ...
-[143] bibtex.pm:1519> INFO - Found BibTeX data source 'refs.bib'
-[185] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[185] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[185] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[185] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[192] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[193] bbl.pm:779> INFO - Output to main.bbl
+[62] biber:342> INFO - === Sun Nov 29, 2026, 18:21:06
+[78] Biber.pm:421> INFO - Reading 'main.bcf'
+[133] Biber.pm:1002> INFO - Found 5 citekeys in bib section 0
+[145] Biber.pm:4487> INFO - Processing section 0
+[153] Biber.pm:4678> INFO - Looking for bibtex file 'refs.bib' for section 0
+[154] bibtex.pm:1713> INFO - LaTeX decoding ...
+[158] bibtex.pm:1519> INFO - Found BibTeX data source 'refs.bib'
+[204] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[204] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[205] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[205] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[212] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[213] bbl.pm:779> INFO - Output to main.bbl

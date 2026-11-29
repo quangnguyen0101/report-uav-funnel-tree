@@ -633,19 +633,6 @@ INPUT ./Sections/10-Cam-on.tex
 INPUT ./Sections/10-Cam-on.tex
 INPUT ./Sections/10-Cam-on.tex
 INPUT Sections/10-Cam-on.tex
-INPUT ./Sections/12-Phu-luc.tex
-INPUT ./Sections/12-Phu-luc.tex
-INPUT ./Sections/12-Phu-luc.tex
-INPUT ./Sections/12-Phu-luc.tex
-INPUT Sections/12-Phu-luc.tex
-INPUT ./Code/route_excerpt.json
-INPUT ./Code/route_excerpt.json
-INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/tfm/vntex/vnr/vntt8.tfm
-INPUT Code/route_excerpt.json
-INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/tfm/vntex/vnr/vntt9.tfm
-INPUT ./Code/validation_excerpt.json
-INPUT ./Code/validation_excerpt.json
-INPUT Code/validation_excerpt.json
 INPUT ./Sections/11-Tai-lieu-tham-khao.tex
 INPUT ./Sections/11-Tai-lieu-tham-khao.tex
 INPUT ./Sections/11-Tai-lieu-tham-khao.tex
@@ -695,4 +682,3 @@ INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-
 INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vnti7.pfb
 INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt10.pfb
 INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb
-INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt9.pfb

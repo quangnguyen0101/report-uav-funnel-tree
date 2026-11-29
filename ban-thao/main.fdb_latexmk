@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1795950826.8289 "main.bcf" "main.bbl" "main" 1795951009.83123 0
-  "main.bcf" 1795951009.51348 108903 15c0b89e49fe6518adf4443de4d5383d "pdflatex"
+["biber main"] 1795951265.40217 "main.bcf" "main.bbl" "main" 1795951268.96673 0
+  "main.bcf" 1795951268.65566 108835 0307288f0761f277c87bf3f89d2cf5f6 "pdflatex"
   "refs.bib" 1795056931.11285 2034 e03e1a29c642029956e6bdc3ef844ca9 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795951007.1282 "main.tex" "main.pdf" "main" 1795951009.83152 0
+["pdflatex"] 1795951266.32174 "main.tex" "main.pdf" "main" 1795951268.967 0
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1 5541489 22b519366c70269a9e551ab014ada117 ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1 3637270 d75e5944989443c0c21ef457feb8955d ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/texmf.cnf" 1 44263 8cfc90a75b6395f104e457606adc1fd7 ""
@@ -53,7 +53,6 @@
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/tfm/vntex/vnr/vnti7.tfm" 1 3384 cf6b3f398cf5997454f4ffcb241de139 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/tfm/vntex/vnr/vntt10.tfm" 1 1340 1f050e88f9cfabe402b16c8ea7930ea1 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/tfm/vntex/vnr/vntt8.tfm" 1 1340 ff37fa0e63ccbe0a2edad5c728ba14fc ""
-  "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/tfm/vntex/vnr/vntt9.tfm" 1 1340 85f0f191e891d31e914263801519d0bb ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
@@ -93,7 +92,6 @@
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vnti7.pfb" 1 46273 194667ab0d70a7f400f54296fe275f23 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt10.pfb" 1 41221 c1f2d5e30504195bc4ee3c8fab0ee4ad ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb" 1 40476 d651b690d18dc2f63c6d925253e84173 ""
-  "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt9.pfb" 1 40799 853c87fbc7081fdf2727cb3be67da91e ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/context/base/mkii/supp-pdf.mkii" 1 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/generic/babel-english/english.ldf" 1 7008 9ff5fdcc865b01beca2b0fe4a46231d4 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/generic/babel-vietnamese/vietnamese.ldf" 1 5682 4c316f1620fa004601754fb032466a9b ""
@@ -305,8 +303,6 @@
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/latex/vntex/vntex.sty" 1 2639 5dcda92be6ac6914eed5faab11913901 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/latex/xcolor/xcolor.sty" 1 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/latex/xkeyval/xkeyval.sty" 1 5006 d7e899bb5d9717c7f214e9bc0284de7b ""
-  "Code/route_excerpt.json" 1795051384.84594 1356 9983cf3461a0729632ee52ded0a3b4ad ""
-  "Code/validation_excerpt.json" 1795051384.90594 781 c12cb699bfdd32ed634f2d26e7585c79 ""
   "Figures/crop/cell3_g2_tracking.png" 1795056085.32131 133442 8c70375546172e9527f000dcfd4c8c1e ""
   "Figures/crop/cell3_routes.png" 1795056085.49731 437633 27dd7671a7f1479b364abae86bceba72 ""
   "Figures/crop/cell4_g2_tracking.png" 1795056085.93531 125237 66116c4ee1b4a7c377e5b25c67eeb3c3 ""
@@ -336,11 +332,10 @@
   "Sections/09-Dong-gop-tac-gia.tex" 1795056119.86833 636 0a6d0cb9c0aeba7ba381fee530ccda43 ""
   "Sections/10-Cam-on.tex" 1795056119.87033 463 ca16b08df674fe2df983b5bce249c09e ""
   "Sections/11-Tai-lieu-tham-khao.tex" 1795056119.87233 279 7055829395e9f074e5bb29792c17cfce ""
-  "Sections/12-Phu-luc.tex" 1795951006.99148 1510 4b298f405c213fce1ec60d70507f45c7 ""
-  "main.aux" 1795951009.50348 16192 b0b371ba672e9d0dc9d37192e1714be0 "pdflatex"
-  "main.bbl" 1795950827.61041 7877 27a7d4f14cf7409dcac3655941625b15 "biber main"
-  "main.run.xml" 1795951009.51348 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
-  "main.tex" 1795071471.24323 5187 8ce2c832201d88204caf34233c139e35 ""
+  "main.aux" 1795951268.64766 14856 1fdfc15e0700e8ad1de944cdbd76e709 "pdflatex"
+  "main.bbl" 1795951266.29966 7877 27a7d4f14cf7409dcac3655941625b15 "biber main"
+  "main.run.xml" 1795951268.65766 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
+  "main.tex" 1795951262.71566 5159 27c0b1b2799c50e2b212cccf5077100e ""
   "metadata.tex" 1795950487.67223 7034 de77fa7b5cb92a4b9bcc86bbf7afb4de ""
   "vnuhcmjet.cls" 1794722584.276 27349 bb1ec3828d82eaee4f294349c6af09c7 ""
   (generated)

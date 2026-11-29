@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2454,42 +2454,32 @@ Underfull \hbox (badness 5607) in paragraph at lines 11--12
 ng (PNG copy)> <./Figures/crop/gazebo_g2_city.png (PNG copy)> <./Figures/crop/g
 azebo_g2_close.png (PNG copy)> <./Figures/crop/gazebo_g3_city.png (PNG copy)> <
 ./Figures/crop/gazebo_g3_close.png (PNG copy)>]) (./Sections/10-Cam-on.tex) (./
-Sections/12-Phu-luc.tex
-
-Package csquotes Warning: No space factor codes for 'T5' encoding.
-(csquotes)                Punctuation tracker may fail on input line 7.
-
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 18.
-(./Code/route_excerpt.json)
-Package hyperref Info: bookmark level for unknown code defaults to 0 on input l
-ine 20.
-(./Code/validation_excerpt.json)) (./Sections/11-Tai-lieu-tham-khao.tex [10])
+Sections/11-Tai-lieu-tham-khao.tex)
 
 Package csquotes Warning: No space factor codes for 'T5' encoding.
 (csquotes)                Punctuation tracker may fail on input line 6.
 
 
-Underfull \hbox (badness 4132) in paragraph at lines 161--161
+Underfull \hbox (badness 4132) in paragraph at lines 160--160
 \T5/cmr/m/n/10 ^^_°t Funnel Tree v  quy tr¼nh thüc
  []
 
 
-Underfull \hbox (badness 1158) in paragraph at lines 161--161
+Underfull \hbox (badness 1158) in paragraph at lines 160--160
 \T5/cmr/m/n/10 3D, gi§y ph²p CC BY 4.0. Truy cªp
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 161--161
+Underfull \hbox (badness 10000) in paragraph at lines 160--160
 []\T5/cmr/m/n/10 Gazebo. Gazebo Jetty (gz-sim 10)
  []
 
 
-Underfull \hbox (badness 1237) in paragraph at lines 161--161
+Underfull \hbox (badness 1237) in paragraph at lines 160--160
 \T5/cmr/m/n/10 documentation. Phi¶n b£n 10.5.0, truy
  []
 
-[11
+[10
 
 ]
 *geometry* verbose mode - [ newgeometry ] result:
@@ -2525,26 +2515,26 @@ Underfull \hbox (badness 1237) in paragraph at lines 161--161
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 
-Underfull \hbox (badness 5359) in paragraph at lines 164--164
+Underfull \hbox (badness 5359) in paragraph at lines 163--163
 []$[]$\T5/cmr/m/it/7 Institute of Math-e-mat-i-cal and
  []
 
 
-Underfull \hbox (badness 7116) in paragraph at lines 164--164
+Underfull \hbox (badness 7116) in paragraph at lines 163--163
 \T5/cmr/m/it/7 Ho Chi Minh City Uni-ver-sity
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 164--164
+Underfull \hbox (badness 10000) in paragraph at lines 163--163
 []\T5/cmr/m/n/8 Institute of Math-e-mat-i-cal
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 164--164
+Underfull \hbox (badness 10000) in paragraph at lines 163--163
 \T5/cmr/m/n/8 and Com-pu-ta-tional Sci-ences
  []
 
-[12
+[11
 
 
 ] (./main.aux)
@@ -2557,11 +2547,11 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 46019 strings out of 467535
- 981755 string characters out of 5388798
- 2187676 words of memory out of 5000000
- 74052 multiletter control sequences out of 15000+600000
- 659520 words of font info for 98 fonts, out of 8000000 for 9000
+ 45653 strings out of 467535
+ 977880 string characters out of 5388798
+ 1796308 words of memory out of 5000000
+ 73781 multiletter control sequences out of 15000+600000
+ 658898 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  131i,15n,135p,1181b,1986s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-te
@@ -2624,13 +2614,11 @@ exlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vnssbx10.pfb></nix
 texlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vnti7.pfb></nix/s
 tore/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/f
 onts/type1/vntex/vnr/vntt10.pfb></nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-te
-xlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb></nix/sto
-re/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fon
-ts/type1/vntex/vnr/vntt9.pfb>
-Output written on main.pdf (12 pages, 9315765 bytes).
+xlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb>
+Output written on main.pdf (11 pages, 9296543 bytes).
 PDF statistics:
- 560 PDF objects out of 1000 (max. 8388607)
- 418 compressed objects within 5 object streams
- 165 named destinations out of 1000 (max. 500000)
+ 451 PDF objects out of 1000 (max. 8388607)
+ 313 compressed objects within 4 object streams
+ 82 named destinations out of 1000 (max. 500000)
  247 words of extra memory for PDF output out of 10000 (max. 10000000)
 
