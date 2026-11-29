@@ -646,11 +646,6 @@ INPUT /nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-
 INPUT ./Code/validation_excerpt.json
 INPUT ./Code/validation_excerpt.json
 INPUT Code/validation_excerpt.json
-INPUT Attachments/funnel_physics.sdf
-INPUT Attachments/city.sim.collision.stl
-INPUT Attachments/validation_g2_cell4.json
-INPUT Attachments/routes_cell3.json
-INPUT Attachments/manifest_cell4.json
 INPUT ./Sections/11-Tai-lieu-tham-khao.tex
 INPUT ./Sections/11-Tai-lieu-tham-khao.tex
 INPUT ./Sections/11-Tai-lieu-tham-khao.tex

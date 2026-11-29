@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1795950826.8289 "main.bcf" "main.bbl" "main" 1795950997.3705 0
-  "main.bcf" 1795950997.05847 108903 15c0b89e49fe6518adf4443de4d5383d "pdflatex"
+["biber main"] 1795950826.8289 "main.bcf" "main.bbl" "main" 1795951009.83123 0
+  "main.bcf" 1795951009.51348 108903 15c0b89e49fe6518adf4443de4d5383d "pdflatex"
   "refs.bib" 1795056931.11285 2034 e03e1a29c642029956e6bdc3ef844ca9 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795950994.47253 "main.tex" "main.pdf" "main" 1795950997.37076 0
+["pdflatex"] 1795951007.1282 "main.tex" "main.pdf" "main" 1795951009.83152 0
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1 5541489 22b519366c70269a9e551ab014ada117 ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1 3637270 d75e5944989443c0c21ef457feb8955d ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/texmf.cnf" 1 44263 8cfc90a75b6395f104e457606adc1fd7 ""
@@ -305,11 +305,6 @@
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/latex/vntex/vntex.sty" 1 2639 5dcda92be6ac6914eed5faab11913901 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/latex/xcolor/xcolor.sty" 1 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "/nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/tex/latex/xkeyval/xkeyval.sty" 1 5006 d7e899bb5d9717c7f214e9bc0284de7b ""
-  "Attachments/city.sim.collision.stl" 1795051472.48775 1314884 c667ac0012fee47a1471735b3ff69de5 ""
-  "Attachments/funnel_physics.sdf" 1795051472.48075 30370 ca0627a449a4e6338831c54657ac15e2 ""
-  "Attachments/manifest_cell4.json" 1795051472.50475 8939 c46d8bd987ad12b8c7e7d977eb091750 ""
-  "Attachments/routes_cell3.json" 1795051472.49975 19016 235639f65300abed39790248d56704d8 ""
-  "Attachments/validation_g2_cell4.json" 1795051472.49375 781 c12cb699bfdd32ed634f2d26e7585c79 ""
   "Code/route_excerpt.json" 1795051384.84594 1356 9983cf3461a0729632ee52ded0a3b4ad ""
   "Code/validation_excerpt.json" 1795051384.90594 781 c12cb699bfdd32ed634f2d26e7585c79 ""
   "Figures/crop/cell3_g2_tracking.png" 1795056085.32131 133442 8c70375546172e9527f000dcfd4c8c1e ""
@@ -341,10 +336,10 @@
   "Sections/09-Dong-gop-tac-gia.tex" 1795056119.86833 636 0a6d0cb9c0aeba7ba381fee530ccda43 ""
   "Sections/10-Cam-on.tex" 1795056119.87033 463 ca16b08df674fe2df983b5bce249c09e ""
   "Sections/11-Tai-lieu-tham-khao.tex" 1795056119.87233 279 7055829395e9f074e5bb29792c17cfce ""
-  "Sections/12-Phu-luc.tex" 1795950640.21732 2532 da0968545480fc1465b6dcbbbaa15045 ""
-  "main.aux" 1795950997.05047 16192 b0b371ba672e9d0dc9d37192e1714be0 "pdflatex"
+  "Sections/12-Phu-luc.tex" 1795951006.99148 1510 4b298f405c213fce1ec60d70507f45c7 ""
+  "main.aux" 1795951009.50348 16192 b0b371ba672e9d0dc9d37192e1714be0 "pdflatex"
   "main.bbl" 1795950827.61041 7877 27a7d4f14cf7409dcac3655941625b15 "biber main"
-  "main.run.xml" 1795950997.05947 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
+  "main.run.xml" 1795951009.51348 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
   "main.tex" 1795071471.24323 5187 8ce2c832201d88204caf34233c139e35 ""
   "metadata.tex" 1795950487.67223 7034 de77fa7b5cb92a4b9bcc86bbf7afb4de ""
   "vnuhcmjet.cls" 1794722584.276 27349 bb1ec3828d82eaee4f294349c6af09c7 ""
