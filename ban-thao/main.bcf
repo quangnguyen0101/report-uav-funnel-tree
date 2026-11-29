@@ -2391,7 +2391,6 @@
     <bcf:citekey order="10" intorder="1">kien2026repo</bcf:citekey>
     <bcf:citekey order="11" intorder="1">cityasset</bcf:citekey>
     <bcf:citekey order="12" intorder="1">gazebo</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">gazebo</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

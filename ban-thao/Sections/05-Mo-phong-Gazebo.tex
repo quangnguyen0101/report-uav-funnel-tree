@@ -235,26 +235,41 @@ UAV thật.
 
 \subsubsection*{Môi trường chạy}
 
-Toàn bộ tính toán và mô phỏng được chạy trên máy tính cá nhân chạy Windows 11, với bộ xử lý
-Intel Core i7-9850H (6 nhân, 12 luồng), 16 GiB RAM và card đồ họa NVIDIA GeForce MX150. Phần
-lập tuyến và xử lý dữ liệu dùng Python 3.12.3 và các thư viện NumPy 2.5.4, Shapely 2.2.0,
-Matplotlib 3.11.2 và Pillow 13.0.0. Gazebo Jetty 10.5 \cite{gazebo} được chạy trong
-WSL 2 với Ubuntu 24.04 LTS. Vì vật lý chạy trên CPU, kết quả bám tuyến không phụ thuộc
-card đồ họa.
+Mọi bước tính toán và mô phỏng được chạy trên một máy tính cá nhân với hệ điều hành
+Windows 11. Máy có bộ xử lý Intel Core i7-9850H (6 nhân, 12 luồng), $16$ GiB RAM và card
+đồ họa NVIDIA GeForce MX150. Phần lập tuyến và xử lý dữ liệu dùng Python 3.12.3 cùng các
+thư viện NumPy 2.5.4, Shapely 2.2.0, Matplotlib 3.11.2 và Pillow 13.0.0. Gazebo Jetty 10.5
+\cite{gazebo} được chạy trong WSL 2 với Ubuntu 24.04 LTS. Vật lý mô phỏng chạy trên CPU, nên
+kết quả bám tuyến không phụ thuộc vào card đồ họa.
 
-\subsubsection*{Thế giới mô phỏng và telemetry}
+\subsubsection*{Thế giới mô phỏng}
 
-Mỗi đích có một thế giới Gazebo riêng, dùng Gazebo Jetty 10.5 \cite{gazebo} với bộ vật lý
-DART và bước thời gian $1$ ms. Mô hình thành phố dùng để hiển thị có pháp tuyến để tô
-sáng. Mô hình va chạm được giảm số tam giác bằng cách gộp đỉnh theo lưới ô $1{,}0$, nên có
-hình dạng gần đúng nhưng nhẹ hơn cho vật lý.
+Mỗi đích có một thế giới Gazebo riêng, dùng Gazebo Jetty 10.5 với bộ vật lý DART. Bước thời
+gian của vật lý là $1$ ms, tức mô phỏng tính lại trạng thái của UAV $1000$ lần mỗi giây.
 
-Telemetry ghi vị trí mỗi $0{,}1$ giây. Với mẫu $k$, sai số bám là
-$e_k=\norm{x_k-q_k}$, trong đó $x_k$ là vị trí đo và $q_k$ là vị trí đặt. Ba đại lượng được
-báo cáo: sai số lớn nhất $e_{\max}=\max_k e_k$, sai số trung bình $\bar e$ trên mọi mẫu, và
-sai số cuối $e_{\rm final}$ tại thời điểm kết thúc. Vì telemetry lấy mẫu mỗi $0{,}1$ giây
-trong khi vật lý chạy mỗi $1$ ms, một đỉnh sai số có thể nằm giữa hai mẫu; do đó $e_{\max}$
-là cận dưới của sai số thực.
+Thế giới gồm ba phần: mô hình thành phố để hiển thị, mô hình va chạm để tính va chạm, và
+UAV. Mô hình thành phố để hiển thị giữ nguyên toàn bộ tam giác, nên hình ảnh chi tiết. Mô
+hình va chạm được rút gọn bằng cách gom các đỉnh gần nhau trong các ô vuông cạnh $1{,}0$
+đơn vị, nên hình dạng chỉ gần đúng nhưng nhẹ hơn cho bộ tính vật lý. UAV là một khối
+$1$ kg có va chạm dạng hộp; cánh quạt chỉ để hiển thị.
+
+\subsubsection*{Telemetry}
+
+\emph{Telemetry} là dữ liệu đo được ghi lại trong lúc chuyến bay đang chạy. Trong bài này,
+mỗi $0{,}1$ giây hệ thống ghi lại vị trí thực của UAV trong mô phỏng và vị trí mà đường bay
+yêu cầu tại cùng thời điểm. Hiệu giữa hai vị trí là sai số bám tuyến tại thời điểm đó. Với
+mẫu thứ $k$, sai số là $e_k=\norm{x_k-q_k}$, trong đó $x_k$ là vị trí thực và $q_k$ là vị trí
+yêu cầu.
+
+Từ các sai số $e_k$, bài báo dùng ba đại lượng:
+\begin{itemize}
+  \item sai số lớn nhất $e_{\max}=\max_k e_k$;
+  \item sai số trung bình $\bar e$ trên mọi mẫu;
+  \item sai số cuối $e_{\rm final}$, tức sai số tại thời điểm kết thúc chuyến bay.
+\end{itemize}
+Telemetry chỉ lấy mẫu mỗi $0{,}1$ giây, trong khi vật lý được tính mỗi $1$ ms. Vì vậy một đỉnh
+sai số có thể nằm giữa hai mẫu. Do đó $e_{\max}$ là cận dưới của sai số thực, không phải giá
+trị chính xác tuyệt đối.
 
 \subsection{Kết quả bám tuyến}\label{sec:tracking}
 
