@@ -264,89 +264,33 @@ mỗi đích được tìm trong một lượt riêng.
 
 \subsection{Bay mô phỏng}\label{sec:fly}
 
-\subsubsection*{Đường bay}
+Đường từ thuật toán là một chuỗi waypoint. Trước khi bay, các waypoint được rút gọn bằng thuật
+toán Douglas--Peucker với dung sai $0{,}1$. UAV đi theo một đường cong trơn nối các waypoint đó
+(đường Catmull--Rom), với tốc độ theo profile hình thang: tăng tốc, chạy đều rồi giảm tốc. Tốc độ
+lớn nhất là $5$ m/s, gia tốc lớn nhất là $3$ m/s$^2$, và chuyến bay có $2$ giây chờ ban đầu.
 
-Đường từ thuật toán là một chuỗi waypoint. Trước khi bay, các waypoint được rút gọn bằng
-thuật toán Douglas--Peucker với dung sai $0{,}1$. Đường bay là đường cong Catmull--Rom đi
-qua các waypoint đã rút gọn. Với các điểm $p_0,\ldots,p_{n-1}$, tiếp tuyến tại $p_i$ là
-\begin{equation}
-  m_i=
-  \begin{cases}
-    p_1-p_0, & i=0,\\
-    \tfrac12\left(p_{i+1}-p_{i-1}\right), & 0<i<n-1,\\
-    p_{n-1}-p_{n-2}, & i=n-1.
-  \end{cases}
-  \label{eq:tangent}
-\end{equation}
-Trên đoạn từ $p_i$ đến $p_{i+1}$, vị trí của đường bay là
-\begin{equation}
-  \begin{split}
-    q(u)={}&h_{00}(u)\,p_i+h_{10}(u)\,m_i\\
-         &+h_{01}(u)\,p_{i+1}+h_{11}(u)\,m_{i+1},
-  \end{split}
-  \label{eq:catmullrom}
-\end{equation}
-với $0\le u\le 1$, trong đó $h_{00}=2u^3-3u^2+1$, $h_{10}=u^3-2u^2+u$, $h_{01}=-2u^3+3u^2$
-và $h_{11}=u^3-u^2$. Các đa thức này bảo đảm $q(0)=p_i$ và $q(1)=p_{i+1}$.
-
-Tốc độ dọc đường bay theo một profile hình thang: tăng tốc, chạy đều rồi giảm tốc. Tốc độ
-lớn nhất là $v_{\max}=5$ và gia tốc lớn nhất là $a_{\max}=3$, tính theo mét và giây của mô
-hình. Chuyến bay có thời gian chờ $2$ giây trước khi bắt đầu.
-
-\subsubsection*{Bộ điều khiển và mô hình UAV}
-
-UAV được mô hình hóa là một khối $1$ kg có va chạm dạng hộp; cánh quạt chỉ để hiển thị.
-Bộ điều khiển dùng vị trí $x$ và vận tốc $\dot x$ đo từ mô phỏng để tính gia tốc lệnh
-\begin{equation}
-  a_{\mathrm{cmd}}=a_{\mathrm{ff}}+K_p(q-x)+K_d(\dot q-\dot x),
-  \label{eq:control}
-\end{equation}
-trong đó $q$ và $\dot q$ là vị trí và vận tốc đặt trên đường bay; $a_{\mathrm{ff}}$ là gia tốc
-bù trước tính từ profile vận tốc; $K_p=2{,}5$ và $K_d=3{,}2$ là hệ số khuếch đại. Mỗi thành
-phần của $a_{\mathrm{cmd}}$ được giới hạn trong $[-6,6]$. Lực tác dụng lên khối được tính từ
-$a_{\mathrm{cmd}}$ và trọng lực.
-
-Mô hình chưa có điều khiển tư thế, động lực học rotor, nhiễu cảm biến hay autopilot. Vì vậy
-kết quả chỉ kiểm tra khả năng bám tuyến của khối điểm, không kiểm tra khả năng bay của
-UAV thật.
+UAV là một khối $1$ kg có va chạm dạng hộp, được điều khiển bằng bộ PD bám theo vị trí và vận tốc
+đặt. Mô hình không có điều khiển tư thế, động lực học rotor, nhiễu cảm biến hay autopilot, nên
+kết quả chỉ kiểm tra khả năng bám tuyến của khối điểm, không kiểm tra khả năng bay của UAV thật.
 
 \subsubsection*{Môi trường chạy}
 
-Mọi bước tính toán và mô phỏng được chạy trên một máy tính cá nhân với hệ điều hành
-Windows 11. Máy có bộ xử lý Intel Core i7-9850H (6 nhân, 12 luồng), $16$ GiB RAM và card
-đồ họa NVIDIA GeForce MX150. Phần lập tuyến và xử lý dữ liệu dùng Python 3.12.3 cùng các
-thư viện NumPy 2.5.4, Shapely 2.2.0, Matplotlib 3.11.2 và Pillow 13.0.0. Gazebo Jetty 10.5
-\cite{gazebo} được chạy trong WSL 2 với Ubuntu 24.04 LTS. Vật lý mô phỏng chạy trên CPU, nên
-kết quả bám tuyến không phụ thuộc vào card đồ họa.
+Mọi bước tính toán và mô phỏng được chạy trên máy tính cá nhân với Windows 11, bộ xử lý Intel Core
+i7-9850H (6 nhân, 12 luồng), $16$ GiB RAM và card đồ họa NVIDIA GeForce MX150. Phần lập tuyến và xử
+lý dữ liệu dùng Python 3.12.3 cùng NumPy 2.5.4, Shapely 2.2.0, Matplotlib 3.11.2 và Pillow 13.0.0.
+Gazebo Jetty 10.5 \cite{gazebo} được chạy trong WSL 2 với Ubuntu 24.04 LTS. Vật lý mô phỏng chạy trên
+CPU, nên kết quả bám tuyến không phụ thuộc vào card đồ họa.
 
-\subsubsection*{Thế giới mô phỏng}
+\subsubsection*{Thế giới mô phỏng và telemetry}
 
-Mỗi đích có một thế giới Gazebo riêng, dùng Gazebo Jetty 10.5 với bộ vật lý DART. Bước thời
-gian của vật lý là $1$ ms, tức mô phỏng tính lại trạng thái của UAV $1000$ lần mỗi giây.
+Mỗi đích có một thế giới Gazebo riêng, dùng bộ vật lý DART với bước thời gian $1$ ms. Mô hình
+thành phố được dùng để hiển thị; mô hình va chạm là bản rút gọn của nó, nhẹ hơn cho bộ tính vật lý.
 
-Thế giới gồm ba phần: mô hình thành phố để hiển thị, mô hình va chạm để tính va chạm, và
-UAV. Mô hình thành phố để hiển thị giữ nguyên toàn bộ tam giác, nên hình ảnh chi tiết. Mô
-hình va chạm được rút gọn bằng cách gom các đỉnh gần nhau trong các ô vuông cạnh $1{,}0$
-đơn vị, nên hình dạng chỉ gần đúng nhưng nhẹ hơn cho bộ tính vật lý. UAV là một khối
-$1$ kg có va chạm dạng hộp; cánh quạt chỉ để hiển thị.
-
-\subsubsection*{Telemetry}
-
-\emph{Telemetry} là dữ liệu đo được ghi lại trong lúc chuyến bay đang chạy. Trong bài này,
-mỗi $0{,}1$ giây hệ thống ghi lại vị trí thực của UAV trong mô phỏng và vị trí mà đường bay
-yêu cầu tại cùng thời điểm. Hiệu giữa hai vị trí là sai số bám tuyến tại thời điểm đó. Với
-mẫu thứ $k$, sai số là $e_k=\norm{x_k-q_k}$, trong đó $x_k$ là vị trí thực và $q_k$ là vị trí
-yêu cầu.
-
-Từ các sai số $e_k$, bài báo dùng ba đại lượng:
-\begin{itemize}
-  \item sai số lớn nhất $e_{\max}=\max_k e_k$;
-  \item sai số trung bình $\bar e$ trên mọi mẫu;
-  \item sai số cuối $e_{\rm final}$, tức sai số tại thời điểm kết thúc chuyến bay.
-\end{itemize}
-Telemetry chỉ lấy mẫu mỗi $0{,}1$ giây, trong khi vật lý được tính mỗi $1$ ms. Vì vậy một đỉnh
-sai số có thể nằm giữa hai mẫu. Do đó $e_{\max}$ là cận dưới của sai số thực, không phải giá
-trị chính xác tuyệt đối.
+\emph{Telemetry} là dữ liệu đo được ghi lại trong lúc bay. Mỗi $0{,}1$ giây, hệ thống ghi vị trí
+thực $x_k$ và vị trí yêu cầu $q_k$ của UAV, rồi tính sai số bám $e_k=\norm{x_k-q_k}$. Từ đó bài báo
+dùng ba đại lượng: sai số lớn nhất $e_{\max}=\max_k e_k$, sai số trung bình $\bar e$, và sai số cuối
+$e_{\rm final}$ tại thời điểm kết thúc. Vì telemetry lấy mẫu mỗi $0{,}1$ giây còn vật lý tính mỗi
+$1$ ms, một đỉnh sai số có thể nằm giữa hai mẫu, nên $e_{\max}$ là cận dưới của sai số thực.
 
 \subsection{Kết quả bám tuyến}\label{sec:tracking}
 
