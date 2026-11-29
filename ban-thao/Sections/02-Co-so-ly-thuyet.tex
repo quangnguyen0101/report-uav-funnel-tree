@@ -99,6 +99,42 @@ Hình học của mỗi phễu được tính bằng định luật cos. Nếu m
 Công thức này cho phép so sánh độ dài và góc trực tiếp trên bề mặt ba chiều, không cần
 trải phẳng.
 
+\subsection{Thuật toán cây phễu}\label{sec:algorithm}
+
+Thuật toán dựng cây theo từng tầng, bắt đầu từ đỉnh nguồn $s$. Với mỗi cạnh $[p,q]$ đối
+diện $s$, đặt $S=\triangle spq$ và chèn phễu $F_{p,q,S}$ làm con của gốc $s$.
+
+Xét một phễu $F_{p,q,S}$ với đích kế tiếp $v$. Trước hết tính góc
+\begin{equation}
+  \beta_v=\angle spq+\angle vpq,
+  \label{eq:beta}
+\end{equation}
+trong đó $\angle spq$ và $\angle vpq$ là các góc tại $p$. Giá trị $\beta_v$ được tính bằng
+định luật cos áp dụng cho các tam giác $pqv$ và $pqs$ (công thức đầy đủ trong bài gốc
+\cite{an2024funnel}). Nếu $\beta_v\ge\pi$, phần trong của phễu rỗng và phễu \emph{không có
+con}. Ngược lại, tức là
+\begin{equation}
+  \beta_v<\pi,
+  \label{eq:cond5}
+\end{equation}
+ta mở rộng phễu sang tam giác kề bên kia cạnh $[q,v]$, đặt $S'=S\cup\triangle pqv$. Gọi $z$
+và $w$ lần lượt là đỉnh đầu tiên sau $s$ trên biên trái và biên phải. Nếu
+\begin{equation}
+  \angle psv<\angle psw,
+  \label{eq:cond6}
+\end{equation}
+phễu có \emph{hai con}: $F_{p,v,S'}$ và $F_{v,q,S'}$. Nếu không, phễu có \emph{một con}.
+
+Hai phễu cùng có đỉnh phễu $s$ được gọi là \emph{chiếm một đỉnh} $v$ nếu cùng có $v$ làm
+đích kế tiếp. Khi đó \emph{Thủ tục 2} (cắt tỉa phễu) so sánh hai phễu và xóa con không tối ưu.
+Thủ tục so sánh hai đại lượng: độ dài $l$ và $l_1$ của đường ngắn nhất $SP(s,v)$ qua mỗi phễu,
+và góc $\angle pvz$, $\angle pvz_1$, trong đó $z$ và $z_1$ là giao điểm của hai đường ngắn nhất
+đó với đoạn $[p,q]$. Chi tiết từng trường hợp nằm trong bài gốc \cite{an2024funnel}.
+
+Bài gốc chứng minh rằng với các quy tắc trên, cây xác định được đường ngắn nhất từ $s$ đến
+mọi đỉnh trong thời gian $O(n^2)$, với $n$ là số tam giác \cite{an2024funnel}. Bài báo này
+không chứng minh lại kết quả đó.
+
 \subsection{Chỉ số đánh giá}
 
 Mỗi lần chạy thuật toán trên một lưới cho các đại lượng sau:
