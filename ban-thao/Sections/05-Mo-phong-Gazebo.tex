@@ -40,6 +40,49 @@ tóm tắt ba giai đoạn. Mã nguồn và kết quả được công bố tạ
   \label{fig:pipeline}
 \end{figure}
 
+\subsection{Quan sát trong giao diện Gazebo}\label{sec:gazebo-view}
+
+Hình~\ref{fig:gazebo-g1} chụp giao diện Gazebo của ba đích G1, G2 và G3. Các waypoint
+nằm trên mái hoặc sát mặt bề mặt dẫn đường và không đi xuyên qua khối nhà. Các ảnh chỉ để
+minh họa; số liệu định lượng lấy từ telemetry.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g1_city.png}
+    \caption{G1, toàn cảnh.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g1_close.png}
+    \caption{G1, cận cảnh.}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g2_city.png}
+    \caption{G2, toàn cảnh.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g2_close.png}
+    \caption{G2, cận cảnh.}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g3_city.png}
+    \caption{G3, toàn cảnh.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g3_close.png}
+    \caption{G3, cận cảnh.}
+  \end{subfigure}
+  \caption{Giao diện Gazebo trong ba phiên G1, G2 và G3. Tuyến kế hoạch màu cam, waypoint
+    vàng, điểm xuất phát xanh và đích hồng.}
+  \label{fig:gazebo-g1}
+\end{figure*}
+
 \subsection{Mô hình thành phố}\label{sec:city}
 
 Mô hình là \textit{Ho Chi Minh City 2025} của Saigon 3D City, phát hành theo giấy phép
@@ -262,6 +305,27 @@ mỗi đích được tìm trong một lượt riêng.
   \label{fig:routes-detail}
 \end{figure*}
 
+Hình~\ref{fig:extra-views} cho thấy ba tuyến trên lưới $3$ m ở hai tỉ lệ. Toàn cảnh cho thấy tuyến đi qua
+các khu phố khác nhau; góc 3D thứ hai làm rõ các đoạn leo dốc và đổi hướng. Cả hai ảnh đều củng cố
+nhận xét rằng tuyến không đi theo mặt phẳng mà bám theo bề mặt dẫn đường.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_city_wide.png}
+    \caption{Toàn cảnh vùng trung tâm.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_routes_3d_alt.png}
+    \caption{Góc nhìn 3D khác của ba tuyến.}
+  \end{subfigure}
+  \caption{Hai góc nhìn bổ sung: toàn cảnh vùng trung tâm và một góc 3D khác của
+    ba tuyến trên bề mặt lưới $3$ m.}
+  \label{fig:extra-views}
+\end{figure*}
+
 \subsection{Bay mô phỏng}\label{sec:fly}
 
 Tuyến từ thuật toán là một chuỗi waypoint. Trước khi bay, chương trình giảm số waypoint sao cho
@@ -388,70 +452,6 @@ $0{,}399$ với G1 và $0{,}601$ với G3, đều dưới mốc $1$ m.
   \caption{Đường đã bay và sai số của hai đích còn lại trên lưới $4$: G1 (trên)
     và G3 (dưới). Cả hai đều nằm dưới mốc $1$ đơn vị.}
   \label{fig:tracking-g1g3}
-\end{figure*}
-
-\subsection{Quan sát trong giao diện Gazebo}\label{sec:gazebo-view}
-
-Hình~\ref{fig:gazebo-g1} chụp giao diện Gazebo trong ba phiên G1, G2 và G3. Các waypoint
-nằm trên mái hoặc sát mặt bề mặt dẫn đường và không đi xuyên qua khối nhà. Các ảnh chỉ để
-minh họa; số liệu định lượng lấy từ telemetry.
-
-\begin{figure*}[!t]
-  \centering
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g1_city.png}
-    \caption{G1, toàn cảnh.}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g1_close.png}
-    \caption{G1, cận cảnh.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g2_city.png}
-    \caption{G2, toàn cảnh.}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g2_close.png}
-    \caption{G2, cận cảnh.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g3_city.png}
-    \caption{G3, toàn cảnh.}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/gazebo_g3_close.png}
-    \caption{G3, cận cảnh.}
-  \end{subfigure}
-  \caption{Giao diện Gazebo trong ba phiên G1, G2 và G3. Tuyến kế hoạch màu cam, waypoint
-    vàng, điểm xuất phát xanh và đích hồng.}
-  \label{fig:gazebo-g1}
-\end{figure*}
-
-Hình~\ref{fig:extra-views} cho thấy cùng một tuyến ở hai tỉ lệ. Toàn cảnh cho thấy tuyến đi qua
-các khu phố khác nhau; góc 3D thứ hai làm rõ các đoạn leo dốc và đổi hướng. Cả hai ảnh đều củng cố
-nhận xét rằng tuyến không đi theo mặt phẳng mà bám theo bề mặt dẫn đường.
-
-\begin{figure*}[!t]
-  \centering
-  \begin{subfigure}{0.48\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/etc_city_wide.png}
-    \caption{Toàn cảnh vùng trung tâm.}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.48\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/etc_routes_3d_alt.png}
-    \caption{Góc nhìn 3D khác của ba tuyến.}
-  \end{subfigure}
-  \caption{Hai góc nhìn bổ sung: toàn cảnh vùng trung tâm và một góc 3D khác của
-    ba tuyến trên bề mặt lưới $3$ m.}
-  \label{fig:extra-views}
 \end{figure*}
 
 \subsection{Giới hạn}\label{sec:gazebo-limits}
