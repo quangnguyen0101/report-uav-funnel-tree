@@ -44,51 +44,27 @@ Các thành phần của phễu được liệt kê trong Bảng~\ref{tab:thanh-
     \toprule
     \textbf{Thuật ngữ} & \textbf{Ý nghĩa} \\
     \midrule
-    Cusp (đỉnh chụm) $s$ & Gốc của phễu; với polytope lồi, hai biên chỉ giao nhau
-      tại $s$ \\
+    Cusp (đỉnh chụm) $s$ & Gốc của phễu, nơi hai biên gặp nhau \\
     Left border $SP(s,p)$ & Biên trái; luôn là \emph{straightest geodesic} \\
     Right border $SP(s,q)$ & Biên phải \\
-    Direct destination $v$ & Đỉnh nằm ngoài $S$ nhưng kề cạnh với $q$ --- đích mà
+    Direct destination $v$ & Đỉnh nằm ngoài cửa sổ $pq$ --- đích kế tiếp mà
       phễu có thể ``vươn tới'' \\
     \bottomrule
   \end{tabular}}
 \end{table}
 
-Hình~\ref{fig:funnel-cusp} minh họa cấu trúc này bằng một sơ đồ phẳng: vùng tam
-giác $S$ giữa hai biên, cusp $s$, hai biên $SP(s,p)$ và $SP(s,q)$, cùng cạnh
-$[q,v]$ dẫn tới đỉnh đích $v$.
+Hình~\ref{fig:funnel-cusp} là sơ đồ khái niệm của một phễu trên mặt phẳng trải ra.
 
 \begin{figure}[!t]
   \centering
-  \begin{tikzpicture}[scale=0.9, every node/.style={font=\footnotesize}]
-    \coordinate (s) at (0,0);
-    \coordinate (p) at (2.5,3.1);
-    \coordinate (q) at (4.5,1.7);
-    \coordinate (v) at (6.2,2.7);
-    \fill[black!8] (s) -- (p) -- (q) -- cycle;
-    \draw[black!35] (p) -- (q);
-    \draw[very thick, blue!55!black, ->] (s) -- (p)
-      node[midway, left=2pt] {$SP(s,p)$};
-    \draw[very thick, blue!55!black, ->] (s) -- (q)
-      node[midway, below=2pt] {$SP(s,q)$};
-    \draw[thick, red!70!black, dashed, ->] (q) -- (v)
-      node[midway, above=2pt] {$[q,v]$};
-    \fill (s) circle (2.2pt) node[below left] {cusp $s$};
-    \fill (p) circle (1.8pt) node[above] {$p$};
-    \fill (q) circle (1.8pt) node[below right] {$q$};
-    \fill (v) circle (1.8pt) node[right] {$v$};
-    \node at (2.5,1.1) {$S$};
-  \end{tikzpicture}
-  \caption{Cấu trúc phễu: cusp $s$, left border $SP(s,p)$, right border $SP(s,q)$
-    và cạnh $[q,v]$ dẫn tới direct destination $v$. Đây là sơ đồ khái niệm vẽ bằng TikZ,
-    không phải ảnh kết quả thực nghiệm.}
+  \includegraphics[width=0.8\linewidth]{Figures/crop/funnel_geometry_cusp_borders.png}
+  \caption{Cấu trúc phễu: đỉnh phễu (cusp) $s$; hai biên $SP(s,p)$ (biên trái) và
+    $SP(s,q)$ (biên phải); cửa sổ là đoạn $pq$ ở phía xa; $v$ là đỉnh đích kế tiếp,
+    nằm ngoài cửa sổ. Đây là sơ đồ khái niệm.}
   \label{fig:funnel-cusp}
 \end{figure}
 
-Hình~\ref{fig:funnel-cusp} cho thấy vùng $S$ nằm giữa hai biên, cusp $s$ là nơi
-hai biên gặp nhau, và cạnh $[q,v]$ là lối duy nhất để phễu vươn sang tam giác kề.
-Khi phễu mở rộng, biên trái $SP(s,p)$ vẫn là đường trắc địa thẳng nhất; đây là
-bất biến mà các bước so sánh góc và độ dài dựa vào.
+Vùng $S$ nằm giữa hai biên và cửa sổ $pq$. Khi phễu mở rộng, biên trái $SP(s,p)$ vẫn là đường trắc địa thẳng nhất; đây là tính chất mà các bước so sánh góc và độ dài dựa vào.
 
 Từ một phễu, khi mở rộng vùng $S$ bằng các tam giác kề cạnh $[q,v]$ ta được các
 phễu con (\emph{child}); quan hệ con -- cha này dựng nên một cây có gốc là $s$,
@@ -102,31 +78,6 @@ ngắn nhất là đoạn thẳng nên dễ tính bằng tọa độ. Nhược �
 chuỗi theo một loạt phép biến hình đẳng cự, và khi cửa sổ (\emph{window}) di
 chuyển qua các tam giác thì phải cập nhật lại. Toàn bộ nhánh Chen -- Han dùng kỹ
 thuật này.
-
-\subsection{Cơ sở khoa học dữ liệu}
-
-Nghiên cứu không có mô hình học máy để huấn luyện: không có tập huấn luyện, tập
-kiểm thử và không dự đoán nhãn. Vì vậy phần ``khoa học dữ liệu'' nằm ở quy trình
-đo lường và kiểm chứng, tương tự một thực nghiệm tính toán (\emph{computational
-experiment}):
-\begin{description}
-  \item[Dữ liệu vào] bộ mesh --- mỗi mesh là một tập cấu trúc (tập đỉnh, tập mặt,
-    quan hệ kề), sinh bằng mã nguồn trong nghiên cứu; đặc trưng của từng mesh (số
-    đỉnh, số mặt, độ cao, số cạnh biên) được mô tả ở Mục~\secref{sec:data}.
-  \item[Biến đo được] độ dài đường đi $|SP(s,v)|$, sai số tương đối so với
-    reference, số lần lan truyền $P$, thời gian chạy và các sai số bám tuyến từ
-    telemetry.
-  \item[Chuẩn đối chiếu] vì đây là bài toán có đáp án chính xác, ``nhãn'' thay thế
-    bằng các polyline tham chiếu độc lập cho 5 mesh nhỏ. Bốn mesh không có
-    reference và bề mặt thành phố không có bộ giải độc lập đi kèm, nên chỉ được
-    kiểm tra khả năng chạy và tính nhất quán nội tại.
-    Quy trình: sinh mesh $\to$ chạy thuật toán $\to$ đối chiếu độ dài với reference
-    $\to$ tổng hợp thành bảng số liệu.
-\end{description}
-
-Cách đặt này cũng giải thích vì sao các chỉ số quen thuộc của bài toán phân loại
-(Accuracy, F1, ROC-AUC) \textbf{không áp dụng} ở đây: không tồn tại dự đoán sai
-lệch xác suất để đo, chỉ có sai số giữa hai giá trị số thực.
 
 \subsection{Các thuật toán sử dụng}
 
@@ -266,7 +217,4 @@ Bảng~\ref{tab:chi-so-danh-gia}.
   \end{tabular}}
 \end{table*}
 
-Sai số tương đối với chuẩn, khi cần, được tính theo
-$\varepsilon=\bigl|\,\norm{SP}-d_{\text{chuẩn}}\,\bigr|/d_{\text{chuẩn}}$. Các
-chỉ số Accuracy, Precision, Recall, F1, ROC-AUC \emph{không} được dùng vì không
-có tập dự đoán phân loại.
+Trong đó $d_{\text{ref}}$ là độ dài đường tham chiếu (đáp án chuẩn) của cùng đỉnh đích $v$. Chỉ số này chỉ dùng cho 5 mesh có tham chiếu.

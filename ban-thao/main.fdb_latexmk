@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1795056937.52262 "main.bcf" "main.bbl" "main" 1795949914.96844 0
-  "main.bcf" 1795949914.61994 109586 671ac005d8874c15e4921acf8a5381d0 "pdflatex"
+["biber main"] 1795056937.52262 "main.bcf" "main.bbl" "main" 1795950390.17264 0
+  "main.bcf" 1795950389.79916 109586 671ac005d8874c15e4921acf8a5381d0 "pdflatex"
   "refs.bib" 1795056931.11285 2034 e03e1a29c642029956e6bdc3ef844ca9 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795949911.63066 "main.tex" "main.pdf" "main" 1795949914.9687 0
+["pdflatex"] 1795950386.38815 "main.tex" "main.pdf" "main" 1795950390.17291 0
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1 5541489 22b519366c70269a9e551ab014ada117 ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1 3637270 d75e5944989443c0c21ef457feb8955d ""
   "/nix/store/0g6d3ddkff95hw332lqz7aik0i3cx7cs-texlive-2025-r78234-final-env/share/texmf-var/web2c/texmf.cnf" 1 44263 8cfc90a75b6395f104e457606adc1fd7 ""
@@ -347,6 +347,7 @@
   "Figures/crop/etc_routes_3d_alt.png" 1795056480.89457 389607 1b000f19f3c2212964d6bc782ce5e1d2 ""
   "Figures/crop/etc_routes_top.png" 1795056480.78557 290277 a363a832124ed86c220ac4bae58e300b ""
   "Figures/crop/etc_surface_close.png" 1795056480.56757 527751 4f69103bb7e6e2c8b96fd55fdbae56c8 ""
+  "Figures/crop/funnel_geometry_cusp_borders.png" 1795950374.62814 312298 f84c8c7f760f44ce384c89718d4ae9f0 ""
   "Figures/crop/gazebo_g1_city.png" 1795058153.16516 889743 b85ac8e00424961b0da13f2306f1bc3c ""
   "Figures/crop/gazebo_g1_close.png" 1795058153.17316 987106 4e6e4730d4d84e1266a06c684e2ee1f6 ""
   "Figures/crop/gazebo_g2_city.png" 1795058153.18016 916926 c56653296882adf4ea18a7c4980df439 ""
@@ -375,7 +376,7 @@
   "Figures/crop/repo_terrain.png" 1795056084.04431 227311 bb4e77312426386b8872337dc73e4391 ""
   "Figures/crop/repo_terrain_routes.png" 1795056084.21031 339346 82f0e3370b19f3a32ad0be4affa3bc38 ""
   "Sections/01-Gioi-thieu.tex" 1795071423.31579 11734 e44f9b03004ecca163c81f2cfc665802 ""
-  "Sections/02-Co-so-ly-thuyet.tex" 1795071438.31261 15920 f44b2f8ff27aa4fd188498e708336ab5 ""
+  "Sections/02-Co-so-ly-thuyet.tex" 1795950374.63314 13034 f9175c5df49a6c1fbd4cd1e7f1003f3d ""
   "Sections/03-Du-lieu-EDA.tex" 1795072717.32332 23399 210a4e71e81f116d8e11cfa6f7f85542 ""
   "Sections/04-Ket-qua.tex" 1795071552.55638 17716 2ab7f4bcff63f36ad249c459bb1a19ce ""
   "Sections/05-Mo-phong-Gazebo.tex" 1795949904.52695 49243 b1b490c198a7267b77ebd64136f7d617 ""
@@ -386,9 +387,9 @@
   "Sections/10-Cam-on.tex" 1795056119.87033 463 ca16b08df674fe2df983b5bce249c09e ""
   "Sections/11-Tai-lieu-tham-khao.tex" 1795056119.87233 279 7055829395e9f074e5bb29792c17cfce ""
   "Sections/12-Phu-luc.tex" 1795071341.87885 4594 c2b8acb374f0f58f0dc01a23c7463ed8 ""
-  "main.aux" 1795949914.61094 33011 a35661bae6c3d01288691a98b3c822d1 "pdflatex"
+  "main.aux" 1795950389.78716 32923 60bf78efbd248c86295f8b035a3c55ed "pdflatex"
   "main.bbl" 1795056939.04802 7877 4b3a649503764705c8a579e997a7932f "biber main"
-  "main.run.xml" 1795949914.62094 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
+  "main.run.xml" 1795950389.79916 2365 e78583094df0934b6e907a92afc43f4c "pdflatex"
   "main.tex" 1795071471.24323 5187 8ce2c832201d88204caf34233c139e35 ""
   "metadata.tex" 1795949904.53095 8471 fbd3423cfb5162731ce373ed98255d95 ""
   "vnuhcmjet.cls" 1794722584.276 27349 bb1ec3828d82eaee4f294349c6af09c7 ""
