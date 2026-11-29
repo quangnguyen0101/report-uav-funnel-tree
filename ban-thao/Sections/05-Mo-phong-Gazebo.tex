@@ -23,16 +23,20 @@ tóm tắt ba giai đoạn. Mã nguồn và kết quả được công bố tạ
 \begin{figure}[!t]
   \centering
   \begin{tikzpicture}[
-      box/.style={draw=black!60, fill=black!4, rounded corners=2pt, align=center,
-                  inner sep=4pt, text width=62pt, font=\scriptsize},
-      ar/.style={->, >=stealth, semithick, black!70}]
-    \node[box] (d) {\textbf{1. Dữ liệu}\\ chuẩn hóa thành phố\\ dựng bề mặt $h$};
-    \node[box, right=12pt of d] (p) {\textbf{2. Lập tuyến}\\ cây phễu\\ tuyến đến từng đích};
-    \node[box, right=12pt of p] (s) {\textbf{3. Mô phỏng}\\ bay UAV trong Gazebo\\ telemetry};
+      box/.style={draw=black!60, fill=black!4, rounded corners=2pt, align=left,
+                  inner sep=5pt, text width=5.6cm, font=\small},
+      ar/.style={->, >=stealth, thick, black!70}]
+    \node[box] (d) {\textbf{1. Dữ liệu.} Chuẩn hóa mô hình thành phố và dựng bề mặt dẫn
+      đường với kích thước ô $h$. Đầu ra: bề mặt tam giác và mô tả nhiệm vụ (điểm xuất
+      phát, các đích).};
+    \node[box, below=7mm of d] (p) {\textbf{2. Lập tuyến.} Chạy thuật toán cây phễu trên bề
+      mặt đến từng đích. Đầu ra: tuyến gồm các waypoint và độ dài.};
+    \node[box, below=7mm of p] (s) {\textbf{3. Mô phỏng.} Dựng thế giới Gazebo, bay UAV theo
+      tuyến và ghi telemetry. Đầu ra: sai số bám tuyến và kết luận hợp lệ hay đạt mốc.};
     \draw[ar] (d) -- (p);
     \draw[ar] (p) -- (s);
   \end{tikzpicture}
-  \caption{Ba giai đoạn của quy trình mô phỏng.}
+  \caption{Ba giai đoạn của quy trình mô phỏng, theo thứ tự thực hiện.}
   \label{fig:pipeline}
 \end{figure}
 
