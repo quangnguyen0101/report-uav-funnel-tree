@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  29 NOV 2026 18:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2445,143 +2445,146 @@ Package csquotes Warning: No space factor codes for 'T5' encoding.
 [6 <./Figures/crop/repo_dome.png (PNG copy)> <./Figures/crop/repo_terrain.png (
 PNG copy)> <./Figures/crop/repo_demo_mesh.png (PNG copy)> <./Figures/crop/repo_
 icosahedron_routes.png (PNG copy)>]
+
+Package hyperref Warning: Suppressing empty link on input line 43.
+
 <Figures/crop/gazebo_g1_city.png, id=207, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g1_city.png Graphic file (type png)
 <use Figures/crop/gazebo_g1_city.png>
-Package pdftex.def Info: Figures/crop/gazebo_g1_city.png  used on input line 53
+Package pdftex.def Info: Figures/crop/gazebo_g1_city.png  used on input line 51
 .
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g1_close.png, id=208, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g1_close.png Graphic file (type png)
 <use Figures/crop/gazebo_g1_close.png>
 Package pdftex.def Info: Figures/crop/gazebo_g1_close.png  used on input line 5
-8.
+6.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g2_city.png, id=209, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g2_city.png Graphic file (type png)
 <use Figures/crop/gazebo_g2_city.png>
-Package pdftex.def Info: Figures/crop/gazebo_g2_city.png  used on input line 63
+Package pdftex.def Info: Figures/crop/gazebo_g2_city.png  used on input line 61
 .
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g2_close.png, id=210, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g2_close.png Graphic file (type png)
 <use Figures/crop/gazebo_g2_close.png>
 Package pdftex.def Info: Figures/crop/gazebo_g2_close.png  used on input line 6
-8.
+6.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g3_city.png, id=211, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g3_city.png Graphic file (type png)
 <use Figures/crop/gazebo_g3_city.png>
-Package pdftex.def Info: Figures/crop/gazebo_g3_city.png  used on input line 73
+Package pdftex.def Info: Figures/crop/gazebo_g3_city.png  used on input line 71
 .
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 <Figures/crop/gazebo_g3_close.png, id=212, 1927.2pt x 1084.05pt>
 File: Figures/crop/gazebo_g3_close.png Graphic file (type png)
 <use Figures/crop/gazebo_g3_close.png>
 Package pdftex.def Info: Figures/crop/gazebo_g3_close.png  used on input line 7
-8.
+6.
 (pdftex.def)             Requested size: 192.79245pt x 108.44443pt.
 
 Package csquotes Warning: No space factor codes for 'T5' encoding.
-(csquotes)                Punctuation tracker may fail on input line 89.
+(csquotes)                Punctuation tracker may fail on input line 87.
 
 [7 <./Figures/crop/repo_cliff_routes.png (PNG copy)> <./Figures/crop/repo_cube_
 routes.png (PNG copy)> <./Figures/crop/repo_L_routes.png (PNG copy)> <./Figures
 /crop/repo_star_routes.png (PNG copy)> <./Figures/crop/repo_dome_routes.png (PN
 G copy)> <./Figures/crop/repo_terrain_routes.png (PNG copy)> <./Figures/crop/re
 po_demo_mesh_routes.png (PNG copy)>]
-<Figures/crop/repo_surface5.png, id=228, 1270.7475pt x 1137.24875pt>
+<Figures/crop/repo_surface5.png, id=227, 1270.7475pt x 1137.24875pt>
 File: Figures/crop/repo_surface5.png Graphic file (type png)
 <use Figures/crop/repo_surface5.png>
-Package pdftex.def Info: Figures/crop/repo_surface5.png  used on input line 156
+Package pdftex.def Info: Figures/crop/repo_surface5.png  used on input line 154
 .
 (pdftex.def)             Requested size: 186.78505pt x 167.1614pt.
-<Figures/crop/repo_surface4.png, id=229, 1268.74pt x 1137.24875pt>
+<Figures/crop/repo_surface4.png, id=228, 1268.74pt x 1137.24875pt>
 File: Figures/crop/repo_surface4.png Graphic file (type png)
 <use Figures/crop/repo_surface4.png>
-Package pdftex.def Info: Figures/crop/repo_surface4.png  used on input line 161
+Package pdftex.def Info: Figures/crop/repo_surface4.png  used on input line 159
 .
 (pdftex.def)             Requested size: 186.78505pt x 167.4217pt.
-<Figures/crop/repo_surface3.png, id=230, 1268.74pt x 1137.24875pt>
+<Figures/crop/repo_surface3.png, id=229, 1268.74pt x 1137.24875pt>
 File: Figures/crop/repo_surface3.png Graphic file (type png)
 <use Figures/crop/repo_surface3.png>
-Package pdftex.def Info: Figures/crop/repo_surface3.png  used on input line 170
+Package pdftex.def Info: Figures/crop/repo_surface3.png  used on input line 168
 .
 (pdftex.def)             Requested size: 186.78505pt x 167.4217pt.
 [8 <./Figures/crop/gazebo_g1_city.png (PNG copy)> <./Figures/crop/gazebo_g1_clo
 se.png (PNG copy)> <./Figures/crop/gazebo_g2_city.png (PNG copy)> <./Figures/cr
 op/gazebo_g2_close.png (PNG copy)> <./Figures/crop/gazebo_g3_city.png (PNG copy
 )> <./Figures/crop/gazebo_g3_close.png (PNG copy)>]
-<Figures/crop/etc_city_close.png, id=244, 826.08624pt x 754.82pt>
+<Figures/crop/etc_city_close.png, id=243, 826.08624pt x 754.82pt>
 File: Figures/crop/etc_city_close.png Graphic file (type png)
 <use Figures/crop/etc_city_close.png>
 Package pdftex.def Info: Figures/crop/etc_city_close.png  used on input line 18
-5.
+3.
 (pdftex.def)             Requested size: 265.62488pt x 242.71062pt.
-<Figures/crop/etc_surface_close.png, id=245, 809.0225pt x 754.82pt>
+<Figures/crop/etc_surface_close.png, id=244, 809.0225pt x 754.82pt>
 File: Figures/crop/etc_surface_close.png Graphic file (type png)
 <use Figures/crop/etc_surface_close.png>
 Package pdftex.def Info: Figures/crop/etc_surface_close.png  used on input line
- 190.
+ 188.
 (pdftex.def)             Requested size: 265.62488pt x 247.82443pt.
 [9 <./Figures/crop/repo_surface5.png (PNG copy)> <./Figures/crop/repo_surface4.
 png (PNG copy)> <./Figures/crop/repo_surface3.png (PNG copy)>]
-<Figures/crop/cell4_routes.png, id=261, 1403.2425pt x 1256.695pt>
+<Figures/crop/cell4_routes.png, id=260, 1403.2425pt x 1256.695pt>
 File: Figures/crop/cell4_routes.png Graphic file (type png)
 <use Figures/crop/cell4_routes.png>
-Package pdftex.def Info: Figures/crop/cell4_routes.png  used on input line 273.
+Package pdftex.def Info: Figures/crop/cell4_routes.png  used on input line 271.
 
 (pdftex.def)             Requested size: 186.78505pt x 167.26872pt.
-<Figures/crop/cell3_routes.png, id=262, 1403.2425pt x 1256.695pt>
+<Figures/crop/cell3_routes.png, id=261, 1403.2425pt x 1256.695pt>
 File: Figures/crop/cell3_routes.png Graphic file (type png)
 <use Figures/crop/cell3_routes.png>
-Package pdftex.def Info: Figures/crop/cell3_routes.png  used on input line 278.
+Package pdftex.def Info: Figures/crop/cell3_routes.png  used on input line 276.
 
 (pdftex.def)             Requested size: 186.78505pt x 167.26872pt.
-<Figures/crop/etc_routes_3d.png, id=264, 809.0225pt x 754.82pt>
+<Figures/crop/etc_routes_3d.png, id=263, 809.0225pt x 754.82pt>
 File: Figures/crop/etc_routes_3d.png Graphic file (type png)
 <use Figures/crop/etc_routes_3d.png>
-Package pdftex.def Info: Figures/crop/etc_routes_3d.png  used on input line 294
+Package pdftex.def Info: Figures/crop/etc_routes_3d.png  used on input line 292
 .
 (pdftex.def)             Requested size: 265.62488pt x 247.82443pt.
-<Figures/crop/etc_routes_top.png, id=265, 712.6625pt x 681.54625pt>
+<Figures/crop/etc_routes_top.png, id=264, 712.6625pt x 681.54625pt>
 File: Figures/crop/etc_routes_top.png Graphic file (type png)
 <use Figures/crop/etc_routes_top.png>
 Package pdftex.def Info: Figures/crop/etc_routes_top.png  used on input line 29
-9.
+7.
 (pdftex.def)             Requested size: 265.62488pt x 254.01929pt.
-<Figures/crop/etc_city_wide.png, id=267, 811.03pt x 723.70375pt>
+<Figures/crop/etc_city_wide.png, id=266, 811.03pt x 723.70375pt>
 File: Figures/crop/etc_city_wide.png Graphic file (type png)
 <use Figures/crop/etc_city_wide.png>
-Package pdftex.def Info: Figures/crop/etc_city_wide.png  used on input line 316
+Package pdftex.def Info: Figures/crop/etc_city_wide.png  used on input line 314
 .
 (pdftex.def)             Requested size: 205.64485pt x 183.49846pt.
-<Figures/crop/etc_routes_3d_alt.png, id=268, 733.74126pt x 754.82pt>
+<Figures/crop/etc_routes_3d_alt.png, id=267, 733.74126pt x 754.82pt>
 File: Figures/crop/etc_routes_3d_alt.png Graphic file (type png)
 <use Figures/crop/etc_routes_3d_alt.png>
 Package pdftex.def Info: Figures/crop/etc_routes_3d_alt.png  used on input line
- 321.
+ 319.
 (pdftex.def)             Requested size: 205.64485pt x 211.54396pt.
 [10 <./Figures/crop/etc_city_close.png (PNG copy)> <./Figures/crop/etc_surface_
 close.png (PNG copy)>]
 
 Package csquotes Warning: No space factor codes for 'T5' encoding.
-(csquotes)                Punctuation tracker may fail on input line 345.
+(csquotes)                Punctuation tracker may fail on input line 343.
 
 [11 <./Figures/crop/cell4_routes.png (PNG copy)> <./Figures/crop/cell3_routes.p
 ng (PNG copy)>] [12 <./Figures/crop/etc_routes_3d.png (PNG copy)> <./Figures/cr
 op/etc_routes_top.png (PNG copy)>]
-<Figures/crop/cell4_g1_tracking.png, id=294, 1481.535pt x 1450.41875pt>
+<Figures/crop/cell4_g1_tracking.png, id=293, 1481.535pt x 1450.41875pt>
 File: Figures/crop/cell4_g1_tracking.png Graphic file (type png)
 <use Figures/crop/cell4_g1_tracking.png>
 Package pdftex.def Info: Figures/crop/cell4_g1_tracking.png  used on input line
- 444.
+ 442.
 (pdftex.def)             Requested size: 282.76576pt x 276.8218pt.
-<Figures/crop/cell4_g3_tracking.png, id=295, 1481.535pt x 1450.41875pt>
+<Figures/crop/cell4_g3_tracking.png, id=294, 1481.535pt x 1450.41875pt>
 File: Figures/crop/cell4_g3_tracking.png Graphic file (type png)
 <use Figures/crop/cell4_g3_tracking.png>
 Package pdftex.def Info: Figures/crop/cell4_g3_tracking.png  used on input line
- 449.
+ 447.
 (pdftex.def)             Requested size: 282.76576pt x 276.8218pt.
 ) (./Sections/06-Ket-luan.tex) (./Sections/07-Danh-muc-viet-tat.tex
 Underfull \hbox (badness 5607) in paragraph at lines 10--11
@@ -2685,10 +2688,10 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 45890 strings out of 467535
- 984925 string characters out of 5388798
- 1801718 words of memory out of 5000000
- 74002 multiletter control sequences out of 15000+600000
+ 45888 strings out of 467535
+ 984894 string characters out of 5388798
+ 1801657 words of memory out of 5000000
+ 74001 multiletter control sequences out of 15000+600000
  659209 words of font info for 97 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  131i,14n,135p,1181b,1986s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2755,10 +2758,10 @@ onts/type1/vntex/vnr/vntt10.pfb></nix/store/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-te
 xlive-2025-r78234-final-env-texmfdist/fonts/type1/vntex/vnr/vntt8.pfb></nix/sto
 re/5xhrl01vhivcmwvr3sdkz0ygdbsyd84l-texlive-2025-r78234-final-env-texmfdist/fon
 ts/type1/vntex/vnr/vntt9.pfb>
-Output written on main.pdf (16 pages, 15424056 bytes).
+Output written on main.pdf (16 pages, 15423882 bytes).
 PDF statistics:
- 521 PDF objects out of 1000 (max. 8388607)
- 356 compressed objects within 4 object streams
- 97 named destinations out of 1000 (max. 500000)
+ 519 PDF objects out of 1000 (max. 8388607)
+ 354 compressed objects within 4 object streams
+ 96 named destinations out of 1000 (max. 500000)
  347 words of extra memory for PDF output out of 10000 (max. 10000000)
 
