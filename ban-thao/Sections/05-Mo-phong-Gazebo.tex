@@ -4,10 +4,37 @@
 
 \section{Ứng dụng cho UAV trong thành phố}\label{sec:gazebo}
 
-Phần này áp dụng thuật toán cho mô hình thành phố, dựng bề mặt dẫn đường, lập tuyến và
-bay mô phỏng. Quy trình gồm ba bước: chuẩn bị bề mặt, lập tuyến, và bay mô phỏng với
-chấm telemetry. Ba cấu hình bề mặt với ô $5$, $4$ và $3$ m được chạy độc lập và có kết
-quả riêng. Mã nguồn và kết quả được công bố tại \cite{kien2026repo}.
+Phần này áp dụng thuật toán cho mô hình thành phố. Quy trình mô phỏng gồm ba giai đoạn
+nối tiếp, mỗi giai đoạn nhận đầu ra của giai đoạn trước:
+\begin{enumerate}
+  \item \textbf{Dữ liệu}: chuẩn hóa mô hình thành phố và dựng bề mặt dẫn đường từ mô hình đó,
+    với kích thước ô $h$ đã chọn. Đầu ra là bề mặt tam giác và tệp mô tả nhiệm vụ, gồm điểm
+    xuất phát và các đích.
+  \item \textbf{Lập tuyến}: chạy thuật toán cây phễu trên bề mặt để tìm đường đến từng đích.
+    Đầu ra là tệp tuyến gồm các waypoint và độ dài.
+  \item \textbf{Mô phỏng}: dựng thế giới Gazebo, bay UAV theo tuyến và ghi telemetry. Đầu ra là
+    chuỗi sai số bám tuyến, từ đó kết luận chuyến bay hợp lệ hay đạt mốc.
+\end{enumerate}
+Mỗi giai đoạn ghi mã băm (SHA256) của đầu vào và đầu ra, nên một con số trong bài có thể truy
+về đúng mô hình, bề mặt, nhiệm vụ, tuyến và telemetry đã tạo ra nó. Ba cấu hình bề mặt với ô
+$5$, $4$ và $3$ m được chạy độc lập, mỗi cấu hình có kết quả riêng. Hình~\ref{fig:pipeline}
+tóm tắt ba giai đoạn. Mã nguồn và kết quả được công bố tại \cite{kien2026repo}.
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=black!60, fill=black!4, rounded corners=2pt, align=center,
+                  inner sep=4pt, text width=62pt, font=\scriptsize},
+      ar/.style={->, >=stealth, semithick, black!70}]
+    \node[box] (d) {\textbf{1. Dữ liệu}\\ chuẩn hóa thành phố\\ dựng bề mặt $h$};
+    \node[box, right=12pt of d] (p) {\textbf{2. Lập tuyến}\\ cây phễu\\ tuyến đến từng đích};
+    \node[box, right=12pt of p] (s) {\textbf{3. Mô phỏng}\\ bay UAV trong Gazebo\\ telemetry};
+    \draw[ar] (d) -- (p);
+    \draw[ar] (p) -- (s);
+  \end{tikzpicture}
+  \caption{Ba giai đoạn của quy trình mô phỏng.}
+  \label{fig:pipeline}
+\end{figure}
 
 \subsection{Mô hình thành phố}\label{sec:city}
 
