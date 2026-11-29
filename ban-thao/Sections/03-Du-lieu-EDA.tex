@@ -51,53 +51,46 @@ trên bộ này kiểm tra tính đúng của thuật toán, chưa đo hiệu n�
 
 \subsection{Trực quan hóa các lưới}
 
-Hình~\ref{fig:closed-meshes} cho thấy ba lưới tiêu biểu: \texttt{icosahedron} là khối lồi đều,
-\texttt{cliff} có vách dốc, còn \texttt{star} không lồi.
+Hình~\ref{fig:closed-meshes} cho thấy sáu lưới bề mặt kín của bộ kiểm thử. Hàng trên gồm
+\texttt{icosahedron} và \texttt{cube}, là hai khối lồi, cùng \texttt{cliff}, có vách dốc. Hàng dưới
+gồm \texttt{J17}, \texttt{L} và \texttt{star}, có các mặt phẳng nghiêng nối với nhau, trong đó
+\texttt{star} có các múi nhọn và không lồi. Các lưới này đều có tuyến đi qua mặt, không chỉ qua cạnh,
+nên là các lưới thuận lợi để kiểm tra độ dài trước khi chuyển sang bề mặt phức tạp hơn.
 
 \begin{figure*}[!t]
   \centering
   \begin{subfigure}{0.31\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_icosahedron.png}
-    \caption{\texttt{icosahedron}}
+    \caption{\texttt{icosahedron} ($V=12$, $F=20$)}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_cube.png}
+    \caption{\texttt{cube} ($V=8$, $F=12$)}
   \end{subfigure}\hfill
   \begin{subfigure}{0.31\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_cliff.png}
-    \caption{\texttt{cliff}}
+    \caption{\texttt{cliff} ($V=7$, $F=10$)}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_J17.png}
+    \caption{\texttt{J17} ($V=10$, $F=16$)}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_L.png}
+    \caption{\texttt{L} ($V=12$, $F=20$)}
   \end{subfigure}\hfill
   \begin{subfigure}{0.31\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_star.png}
-    \caption{\texttt{star}}
+    \caption{\texttt{star} ($V=16$, $F=28$)}
   \end{subfigure}
-  \caption{Ba lưới kiểm thử tiêu biểu.}
+  \caption{Sáu lưới bề mặt kín của bộ kiểm thử.}
   \label{fig:closed-meshes}
-\end{figure*}
-
-Hình~\ref{fig:closed-meshes-2} cho thấy \texttt{cube} là khối lồi đơn giản, còn \texttt{J17}
-và \texttt{L} có các mặt phẳng nghiêng nối với nhau. Cả ba đều có tuyến đi qua mặt, không chỉ
-qua cạnh, nên là các lưới thuận lợi để kiểm tra độ dài trước khi chuyển sang bề mặt phức tạp hơn.
-
-\begin{figure*}[!t]
-  \centering
-  \begin{subfigure}{0.46\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_cube.png}
-    \caption{\texttt{cube} ($V=8$, $F=12$, $s=0$)}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.46\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_J17.png}
-    \caption{\texttt{J17} ($V=10$, $F=16$, $s=1$)}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.46\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_L.png}
-    \caption{\texttt{L} ($V=12$, $F=20$, $s=1$)}
-  \end{subfigure}
-  \caption{Ba mô hình bề mặt kín còn lại trong bộ dữ liệu.}
-  \label{fig:closed-meshes-2}
 \end{figure*}
 
 Hình~\ref{fig:view-layers} so sánh hai lớp thông tin trên \texttt{J17}: bên trái là đường tham
