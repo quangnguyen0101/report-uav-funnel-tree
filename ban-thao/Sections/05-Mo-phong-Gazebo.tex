@@ -165,7 +165,7 @@ Thuật toán tìm đường trên một đồ thị phụ bằng A* với heuri
 heuristic, thuật toán thoái hóa thành Dijkstra.
 
 Bảng~\ref{tab:planning} ghi độ dài tuyến và chi phí tính toán. Độ dài $L$ là tổng khoảng
-cách Euclid giữa các waypoint liên tiếp, tính trước bước rút gọn. Số lần lan truyền $P$ là
+cách Euclid giữa các waypoint liên tiếp trên tuyến do thuật toán tạo ra. Số lần lan truyền $P$ là
 số lần mở rộng phễu trong một lượt tìm, và $T_{\rm plan}$ là thời gian chạy của cả ba đích
 (giây).
 
@@ -264,13 +264,13 @@ mỗi đích được tìm trong một lượt riêng.
 
 \subsection{Bay mô phỏng}\label{sec:fly}
 
-Đường từ thuật toán là một chuỗi waypoint. Trước khi bay, các waypoint được rút gọn bằng thuật
-toán Douglas--Peucker với dung sai $0{,}1$. UAV đi theo một đường cong trơn nối các waypoint đó
-(đường Catmull--Rom), với tốc độ theo profile hình thang: tăng tốc, chạy đều rồi giảm tốc. Tốc độ
-lớn nhất là $5$ m/s, gia tốc lớn nhất là $3$ m/s$^2$, và chuyến bay có $2$ giây chờ ban đầu.
+Tuyến từ thuật toán là một chuỗi waypoint. Trước khi bay, chương trình giảm số waypoint sao cho
+đường đi không lệch khỏi tuyến gốc quá $0{,}1$ m. UAV bay theo một đường trơn nối các waypoint đó,
+với tốc độ theo profile hình thang: tăng tốc, chạy đều rồi giảm tốc. Tốc độ lớn nhất là $5$ m/s,
+gia tốc lớn nhất là $3$ m/s$^2$, và chuyến bay có $2$ giây chờ ban đầu.
 
-UAV là một khối $1$ kg có va chạm dạng hộp, được điều khiển bằng bộ PD bám theo vị trí và vận tốc
-đặt. Mô hình không có điều khiển tư thế, động lực học rotor, nhiễu cảm biến hay autopilot, nên
+UAV là một khối $1$ kg có va chạm dạng hộp, được điều khiển để bám theo vị trí và vận tốc đặt của
+đường bay. Mô hình không có điều khiển tư thế, động lực học rotor, nhiễu cảm biến hay autopilot, nên
 kết quả chỉ kiểm tra khả năng bám tuyến của khối điểm, không kiểm tra khả năng bay của UAV thật.
 
 \subsubsection*{Môi trường chạy}
@@ -334,11 +334,11 @@ $0{,}0014$. Vậy UAV bám quỹ đạo trong phần lớn hành trình và dừ
 tập trung ở các góc cua. Vận tốc đo lớn nhất nằm trong khoảng $5{,}04$ đến $5{,}18$, hơi
 vượt $v_{\max}=5$ do bộ điều khiển có độ vọt lố.
 
-Ở G2, hai chuyến trượt có nguyên nhân khác nhau. Với lưới $5$ m, tuyến có $25$ waypoint sau
-rút gọn, khoảng cách không đều. Tại một chỗ nối, tiếp tuyến Catmull--Rom dài gấp $7{,}6$ lần
-đoạn ngắn kề nó, làm quỹ đạo lùi lại và sai số đạt $1{,}022$ ở góc cua. Với lưới $3$ m, tuyến
-có $38$ waypoint sau rút gọn và đi qua các vách dốc $45^\circ$. Bảng~\ref{tab:g2vertical}
-cho thấy sai số chủ yếu theo phương thẳng đứng.
+Ở G2, hai chuyến trượt có nguyên nhân khác nhau. Với lưới $5$ m, tuyến có $25$ waypoint sau khi
+giảm, và khoảng cách giữa các waypoint không đều: tại một chỗ nối, khoảng cách chênh nhau tới
+$7{,}6$ lần, làm đường bay lùi lại và sai số đạt $1{,}022$ ở góc cua. Với lưới $3$ m, tuyến có
+$38$ waypoint sau khi giảm và đi qua các vách dốc $45^\circ$. Bảng~\ref{tab:g2vertical} cho thấy
+sai số chủ yếu theo phương thẳng đứng.
 
 \begin{table*}[!t]
   \caption{Phân rã sai số tại một số thời điểm của G2 trên lưới $3$ m. $z$ và $z_{\rm ref}$
@@ -364,7 +364,7 @@ cho thấy sai số chủ yếu theo phương thẳng đứng.
 
 Hình~\ref{fig:tracking} cho thấy đường bay và sai số theo thời gian ở đích G2 trên hai lưới: sai số trên lưới $4$ m thấp hơn mốc, còn trên lưới $3$ m đỉnh $1{,}381$ nằm trong khoảng $7$ đến $9$ giây. Trong Bảng~\ref{tab:g2vertical}, vận tốc đứng đặt đổi từ $-3{,}57$ m/s sang $+2{,}08$ m/s
 trong khoảng $0{,}606$ giây (từ $t=7{,}285$ s đến $7{,}891$ s), tương ứng với gia tốc trung bình khoảng $9{,}3$ m/s$^2$. Gia tốc
-này không đồng nhất với tham số gia tốc tiếp tuyến $3$ m/s$^2$ của profile. Vì vậy, với cấu
+này không đồng nhất với tham số gia tốc $3$ m/s$^2$ của profile. Vì vậy, với cấu
 hình hiện tại, sai số ở ca này chủ yếu theo phương thẳng đứng tại vùng chuyển tiếp cao độ.
 Hướng khắc phục là giảm tốc độ, làm mượt cao độ đặt, hoặc giảm độ dốc $\lambda$; chưa thử
 nghiệm nào trong bài kiểm tra các hướng này.
