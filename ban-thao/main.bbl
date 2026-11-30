@@ -19,6 +19,38 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global/global}
+    \entry{vnexpress2026}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=03faa7230fe400bb79deb0a10e7173ce}{%
+           family={{Lê Tuyết}},
+           familyi={L\bibinitperiod}}}%
+        {{hash=2b70ee96216ecf9a84d712235273dd7b}{%
+           family={{Hữu Danh}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{fullhash}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{fullhashraw}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{bibnamehash}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{authorbibnamehash}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{authornamehash}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{authorfullhash}{033ea0db680a2ffb59815739a0e9a83a}
+      \strng{authorfullhashraw}{033ea0db680a2ffb59815739a0e9a83a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{VnExpress}
+      \field{note}{truy cập 30/11/2026}
+      \field{title}{{TP HCM dự kiến quy hoạch không gian cho taxi bay ở độ cao 300-1.000 m}}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://vnexpress.net/tp-hcm-du-kien-quy-hoach-khong-gian-cho-taxi-bay-o-do-cao-300-1-000-m-5111402.html
+      \endverb
+      \verb{url}
+      \verb https://vnexpress.net/tp-hcm-du-kien-quy-hoach-khong-gian-cho-taxi-bay-o-do-cao-300-1-000-m-5111402.html
+      \endverb
+    \endentry
     \entry{an2024funnel}{article}{}{}
       \name{author}{3}{}{%
         {{hash=045dcb8acfee28b3955170a922d20a47}{%
@@ -45,8 +77,8 @@
       \strng{authornamehash}{051006169138975e6f845a3f0946e805}
       \strng{authorfullhash}{051006169138975e6f845a3f0946e805}
       \strng{authorfullhashraw}{051006169138975e6f845a3f0946e805}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Optimization}
@@ -81,8 +113,8 @@
       \strng{authornamehash}{3a1df2a5a46725aa2b4a86ab0c9d19c2}
       \strng{authorfullhash}{3a1df2a5a46725aa2b4a86ab0c9d19c2}
       \strng{authorfullhashraw}{3a1df2a5a46725aa2b4a86ab0c9d19c2}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Kho mã nguồn và dữ liệu, truy cập 19/11/2026}

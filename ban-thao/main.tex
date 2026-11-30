@@ -110,6 +110,16 @@
 %% Khối mã là một loại float riêng để không bị cắt qua trang/ cột,
 %% và để chú thích luôn nằm cùng khối mã.
 \usepackage{float}
+\usepackage{placeins}
+%% Đưa hình lên đầu trang thay vì căn giữa trang khi trang chỉ có hình.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{8pt plus 1fil}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
 \newfloat{code}{!tb}{lop}
 \floatname{code}{Mã}
 
