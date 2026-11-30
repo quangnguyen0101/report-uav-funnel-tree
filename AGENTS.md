@@ -110,6 +110,9 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
   (0.399). Không trộn.
 - Dùng `~` giữa "Hình"/"Bảng"/"mục" và số hiệu để không ngắt dòng.
 - Tham chiếu chéo bằng `\ref`/`\secref`, không gõ cứng số hình hay số mục.
+- Các `\section` của lớp là unnumbered nên `\ref` trả về rỗng. Tham chiếu mục
+  phải dùng `\muc{nhãn}` (giữa câu) hoặc `\Muc{nhãn}` (đầu câu); hai lệnh này in
+  tên mục trong ngoặc kép, không in nghiêng tên mục.
 
 ## 8. Git
 

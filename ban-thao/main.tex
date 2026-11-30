@@ -119,6 +119,10 @@
 %% Các \section của lớp này là unnumbered nên \ref trả về rỗng; tham chiếu mục
 %% bằng tên mục (nameref) để không còn câu dạng "ở Mục .".
 \newcommand{\secref}[1]{\hyperref[#1]{\nameref*{#1}}}
+%% Nhắc đến tên một mục: đặt tên mục trong ngoặc kép, giữ "mục" viết thường
+%% khi nằm giữa câu (\muc) và viết hoa khi mở đầu câu (\Muc).
+\newcommand{\muc}[1]{mục~“\secref{#1}”}
+\newcommand{\Muc}[1]{Mục~“\secref{#1}”}
 
 %% Danh mục tài liệu tham khảo của bản thảo này hơi dày hơn mẫu một chút
 %% (giãn cách mục 1 bp, giãn dòng 12,3 bp) để không còn 2 dòng tràn sang
