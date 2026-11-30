@@ -12,7 +12,7 @@
 %%    Sections/*.tex  <- nội dung từng mục
 %%    Figures/*       <- hình
 %%    Code/*.py       <- đoạn mã trích trong mục Cơ sở lý thuyết
-%%    refs.bib        <- tài liệu tham khảo (biblatex + biber, IEEE)
+%%    refs.bib        <- tài liệu tham khảo (biblatex + biber, kiểu tiếng Việt)
 %%
 %%  BIÊN DỊCH
 %%    latexmk          # pdfLaTeX + biber
@@ -131,6 +131,9 @@
   \setlength{\bibitemsep}{1bp}%
   \renewcommand*{\bibfont}{\fontsize{10}{12.3}\selectfont}%
 }
+
+%% Cách in danh mục tài liệu tham khảo (kiểu tiếng Việt)
+\input{bib-vietnamese}
 
 %% Thông tin bài báo
 \input{metadata}

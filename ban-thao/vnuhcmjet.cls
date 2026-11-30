@@ -560,14 +560,15 @@
                      parsep=0pt,itemsep=0pt,topsep=0pt,font=\normalfont}
 
 %% =====================================================================
-%% 9. TÀI LIỆU THAM KHẢO (biblatex + biber, IEEE)
+%% 9. TÀI LIỆU THAM KHẢO (biblatex + biber, kiểu tiếng Việt)
 %%    - Trong bài: [1], nhiều nguồn: [3], [4]
-%%    - Danh mục: "[1] P. T. An, T. V. Hoai, and V. B. Thinh, “Tên bài,” Tạp chí,
-%%      vol. 73, no. 13, pp. 4011–4036, 2024, doi: ..."
-%%    - Theo yêu cầu của nhóm, không dùng Vancouver của mẫu.
+%%    - Danh mục: "[1] T. A. Phan, T. V. Hoai và V. B. Thinh. “Tên bài”.
+%%      Trong: Tạp chí 73.13 (2024), trang 4011–4036. doi: ..."
+%%    - Cách in được định nghĩa trong bib-vietnamese.tex; ở đây chỉ chọn
+%%      style=numeric để giữ nhãn [1].
 %% =====================================================================
 \RequirePackage[backend=biber,
-                style=ieee,
+                style=numeric,
                 sorting=none,
                 giveninits=true,
                 terseinits=false,

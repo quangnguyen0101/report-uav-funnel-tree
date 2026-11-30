@@ -21,11 +21,11 @@
   \datalist[entry]{none/global//global/global/global}
     \entry{an2024funnel}{article}{}{}
       \name{author}{3}{}{%
-        {{hash=eae63c442a22af9304d133b7713be10d}{%
-           family={An},
-           familyi={A\bibinitperiod},
-           given={P.\bibnamedelimi T.},
-           giveni={P\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=045dcb8acfee28b3955170a922d20a47}{%
+           family={Phan},
+           familyi={P\bibinitperiod},
+           given={T.\bibnamedelimi A.},
+           giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
         {{hash=ea5de027275cc2c1fe0bb39980223264}{%
            family={Hoai},
            familyi={H\bibinitperiod},
@@ -37,14 +37,14 @@
            given={V.\bibnamedelimi B.},
            giveni={V\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
       }
-      \strng{namehash}{4eff015cedf50971cf6ad35976549b34}
-      \strng{fullhash}{ba723df1bd45d5ad5810261485f00793}
-      \strng{fullhashraw}{ba723df1bd45d5ad5810261485f00793}
-      \strng{bibnamehash}{ba723df1bd45d5ad5810261485f00793}
-      \strng{authorbibnamehash}{ba723df1bd45d5ad5810261485f00793}
-      \strng{authornamehash}{4eff015cedf50971cf6ad35976549b34}
-      \strng{authorfullhash}{ba723df1bd45d5ad5810261485f00793}
-      \strng{authorfullhashraw}{ba723df1bd45d5ad5810261485f00793}
+      \strng{namehash}{051006169138975e6f845a3f0946e805}
+      \strng{fullhash}{051006169138975e6f845a3f0946e805}
+      \strng{fullhashraw}{051006169138975e6f845a3f0946e805}
+      \strng{bibnamehash}{051006169138975e6f845a3f0946e805}
+      \strng{authorbibnamehash}{051006169138975e6f845a3f0946e805}
+      \strng{authornamehash}{051006169138975e6f845a3f0946e805}
+      \strng{authorfullhash}{051006169138975e6f845a3f0946e805}
+      \strng{authorfullhashraw}{051006169138975e6f845a3f0946e805}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -115,7 +115,7 @@
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Kho mã nguồn. Truy cập 14/11/2026}
+      \field{note}{Kho mã nguồn, truy cập 14/11/2026}
       \field{title}{{drone-delivery-funnel-tree: cài đặt Funnel Tree và quy trình thực nghiệm UAV}}
       \field{year}{2025}
       \verb{urlraw}
@@ -144,7 +144,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{Mô hình 3D, giấy phép CC BY 4.0}
-      \field{note}{Truy cập 14/11/2026}
+      \field{note}{truy cập 14/11/2026}
       \field{title}{{Ho Chi Minh City 2025} -- {Thành Phố Hồ Chí Minh}}
       \field{year}{2025}
       \verb{urlraw}

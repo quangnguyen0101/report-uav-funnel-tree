@@ -91,11 +91,14 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
 
 ## 6. Tài liệu tham khảo
 
-- Dùng IEEE (`style=ieee` trong mục 9 của `vnuhcmjet.cls`), không dùng Vancouver
-  của mẫu. Trong bài vẫn trích dạng `[1]`.
-- Tên riêng, tên viết tắt trong trường `title` phải bọc thêm ngoặc nhọn, ví dụ
-  `{{Gazebo Jetty (gz-sim 10) documentation}}`, vì IEEE chuyển tiêu đề sang chữ
-  thường.
+- Danh mục in theo kiểu tiếng Việt, không dùng IEEE hay Vancouver:
+  `[1] T. A. Phan, T. V. Hoai và V. B. Thinh. “Tên bài”. Trong: Tạp chí 73.13
+  (2024), trang 4011–4036. doi: ...`
+- Cách in nằm trong `ban-thao/bib-vietnamese.tex`; `vnuhcmjet.cls` chỉ chọn
+  `style=numeric` để giữ nhãn `[1]`. Sửa định dạng thì sửa `bib-vietnamese.tex`,
+  không sửa cls.
+- Tên tác giả in theo dạng tên viết tắt trước họ: `T. A. Phan`. Dữ liệu tác giả
+  nằm trong `refs.bib`, không sửa ở driver.
 - Mỗi mục phải có đủ tác giả, tên bài, tạp chí, tập, số, trang, năm, DOI. Đối
   chiếu với bài gốc hoặc Crossref trước khi sửa.
 
