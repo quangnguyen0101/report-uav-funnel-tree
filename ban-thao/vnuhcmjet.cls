@@ -560,16 +560,17 @@
                      parsep=0pt,itemsep=0pt,topsep=0pt,font=\normalfont}
 
 %% =====================================================================
-%% 9. TÀI LIỆU THAM KHẢO (biblatex + biber, Vancouver)
-%%    - Trong bài: [1], nhiều nguồn: [3, 4]
-%%    - Danh mục: "1. Tác giả. Tên bài. Tạp chí. Năm;Tập:trang. doi: ..."
-%%    - Khớp định dạng mẫu Tu-4.1.pdf
+%% 9. TÀI LIỆU THAM KHẢO (biblatex + biber, IEEE)
+%%    - Trong bài: [1], nhiều nguồn: [3], [4]
+%%    - Danh mục: "[1] P. T. An, T. V. Hoai, and V. B. Thinh, “Tên bài,” Tạp chí,
+%%      vol. 73, no. 13, pp. 4011–4036, 2024, doi: ..."
+%%    - Theo yêu cầu của nhóm, không dùng Vancouver của mẫu.
 %% =====================================================================
 \RequirePackage[backend=biber,
-                style=vancouver,
+                style=ieee,
                 sorting=none,
                 giveninits=true,
-                terseinits=true,
+                terseinits=false,
                 maxbibnames=99,
                 doi=true,
                 url=true,
@@ -602,8 +603,7 @@
 %% "và những người khác"... (tên tài liệu vẫn in đúng như trong refs.bib).
 \DeclareLanguageMapping{vietnamese}{english}
 \renewcommand*{\multicitedelim}{\addcomma\space}
-%% Mẫu không dùng "and" trước tác giả cuối: "Karnik K, Sharma N, ..., Siegel JE."
-\renewcommand*{\finalnamedelim}{\addcomma\space}
+%% IEEE dùng "and" trước tác giả cuối: "P. T. An, T. V. Hoai, and V. B. Thinh".
 
 %% =====================================================================
 %% 10. HYPERREF (nạp cuối)

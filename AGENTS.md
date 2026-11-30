@@ -25,8 +25,8 @@ Hiện trạng: 16 trang, 17 hình, 8 bảng, 5 tài liệu tham khảo.
 | `ban-thao/Sections/01…11` | thân bài, kết luận, danh mục, xung đột, cảm ơn, TLTK |
 | `ban-thao/Figures/` | ảnh gốc lấy từ repo mã nguồn |
 | `ban-thao/Figures/crop/` | ảnh đã cắt, là bản được chèn vào bài |
-| `ban-thao/vnuhcmjet.cls` | định dạng tạp chí, **không sửa** |
-| `ban-thao/refs.bib` | tài liệu tham khảo, Vancouver |
+| `ban-thao/vnuhcmjet.cls` | định dạng tạp chí, **không sửa bố cục** |
+| `ban-thao/refs.bib` | tài liệu tham khảo, IEEE |
 
 Các mục đã bị bỏ, không thêm lại nếu người dùng không yêu cầu: phụ lục, mục
 "Đóng góp của tác giả", câu cảm ơn cá nhân.
@@ -89,7 +89,17 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
 - Không nhắc "thử nghiệm trên UAV thật" theo nghĩa phủ định tuyệt đối; dùng
   "chưa thử nghiệm trên UAV thật".
 
-## 6. Hình và bảng
+## 6. Tài liệu tham khảo
+
+- Dùng IEEE (`style=ieee` trong mục 9 của `vnuhcmjet.cls`), không dùng Vancouver
+  của mẫu. Trong bài vẫn trích dạng `[1]`.
+- Tên riêng, tên viết tắt trong trường `title` phải bọc thêm ngoặc nhọn, ví dụ
+  `{{Gazebo Jetty (gz-sim 10) documentation}}`, vì IEEE chuyển tiêu đề sang chữ
+  thường.
+- Mỗi mục phải có đủ tác giả, tên bài, tạp chí, tập, số, trang, năm, DOI. Đối
+  chiếu với bài gốc hoặc Crossref trước khi sửa.
+
+## 7. Hình và bảng
 
 - Dùng lại ảnh trong `ban-thao/Figures/crop/`. Không chèn ảnh ngoài repo, không tự
   sinh hình mới nếu người dùng không yêu cầu.
@@ -101,7 +111,7 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
 - Hình minh họa đặt gần phần giới thiệu môi trường; hình đo sai số đặt trong mục kết
   quả. Không dồn hình minh họa xuống cuối mục.
 
-## 7. Ngôn ngữ và chính tả
+## 8. Ngôn ngữ và chính tả
 
 - Văn phong tiếng Việt, câu ngắn, không dùng từ hoa mỹ.
 - "mục", "hình", "bảng", "chương" viết thường khi nằm giữa câu; chỉ viết hoa ở đầu
@@ -114,7 +124,7 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
   phải dùng `\muc{nhãn}` (giữa câu) hoặc `\Muc{nhãn}` (đầu câu); hai lệnh này in
   tên mục trong ngoặc kép, không in nghiêng tên mục.
 
-## 8. Git
+## 9. Git
 
 - Thông điệp commit bằng tiếng Việt, ngắn, mô tả việc đã làm, không viết hoa vô cớ,
   không thêm tiền tố kiểu `feat:`.
@@ -122,9 +132,10 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
 - Sau khi commit thì push lên `origin main`.
 - Không dùng `git add -p`, `git rebase -i`, hay lệnh mở trình soạn thảo.
 
-## 9. Không được làm
+## 10. Không được làm
 
-- Không sửa `vnuhcmjet.cls`, `template/`, `Sample/`.
+- Không sửa bố cục trong `vnuhcmjet.cls`, không sửa `template/`, `Sample/`. Riêng
+  mục 9 của cls đã đổi kiểu trích dẫn sang IEEE theo yêu cầu của nhóm.
 - Không xóa hoặc ghi đè ảnh trong `Figures/` khi chưa hỏi.
 - Không đổi số liệu, tên tác giả, hoặc thứ tự mục để "cho đẹp" mà không được yêu cầu.
 - Không commit file phụ của LaTeX (`main.aux`, `main.log`, `main.fls`, …).
