@@ -83,6 +83,10 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
   `Phan Thanh An and other authors`. Không tự điền tên khác.
 - **Thuật ngữ bị cấm** trong văn bản: Douglas–Peucker, Catmull–Rom, PD, spline,
   "hệ số bám". Mô tả bằng lời thường.
+- Thuật ngữ lấy từ bài của An, Hoài và Thịnh phải dịch đúng: `straightest
+  geodesic` là "đường trắc địa thẳng nhất" (không viết "đường thẳng nhất"),
+  `funnel` là "phễu", `cusp` là "đỉnh phễu", `window` là "cửa sổ", `direct
+  destination` là "đích trực tiếp", `occupy a vertex` là "chiếm một đỉnh".
 - **Lập tuyến là thuật toán cây phễu.** Không mô tả lập tuyến bằng A* hay Dijkstra.
   Vòng lặp chọn đỉnh chỉ là thứ tự xét các đỉnh có độ cong âm để lan truyền phễu.
   Dijkstra chỉ đúng ở phép kiểm tra cận trên trên đồ thị cạnh của lưới 3 m.
