@@ -88,6 +88,11 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
   Dijkstra chỉ đúng ở phép kiểm tra cận trên trên đồ thị cạnh của lưới 3 m.
 - Không nhắc "thử nghiệm trên UAV thật" theo nghĩa phủ định tuyệt đối; dùng
   "chưa thử nghiệm trên UAV thật".
+- **"Bài báo gốc"** chỉ dùng để chỉ bài của Phan Thanh An, Tran Van Hoai và Vuong
+  Ba Thinh, *Optimization* 73(13), 2024, tr. 4011–4036, DOI
+  10.1080/02331934.2023.2241496 (khóa `an2024funnel`). Không dùng cụm này cho báo
+  cáo giữa kỳ, repo mã nguồn, archive kết quả hay bản thảo cũ. Lần nhắc đầu tiên
+  phải ghi rõ tên tác giả, sau đó mới được viết tắt là "bài báo gốc".
 
 ## 6. Tài liệu tham khảo
 
