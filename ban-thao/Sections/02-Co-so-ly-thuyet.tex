@@ -158,17 +158,3 @@ Chứng minh trên dành cho đa diện lồi; bài báo đó chỉ nêu trườ
 tương tự. Trên bề mặt không lồi, đường ngắn nhất có thể rẽ tại một đỉnh có độ cong âm,
 nên phần cài đặt của bài này lan truyền phễu thêm từ các đỉnh đó, ngoài đỉnh nguồn $s$.
 Cách xử lý này không kèm chứng minh tối ưu.
-
-\subsection{Chỉ số đánh giá}
-
-Mỗi lần chạy thuật toán trên một lưới cho các đại lượng sau:
-\begin{itemize}
-  \item $L$: độ dài đường do thuật toán tính được đến một đỉnh đích;
-  \item $L_{\text{ref}}$: độ dài của đường tham chiếu đến cùng đỉnh đó, lấy từ tệp
-    tham chiếu của lưới;
-  \item $\varepsilon = |L-L_{\text{ref}}|/L_{\text{ref}}$: sai số tương đối, dùng để so
-    với dung sai $10^{-4}$;
-  \item $N_p$: số lần lan truyền một phễu trong một lượt tìm kiếm, dùng để đo quy mô
-    tính toán.
-\end{itemize}
-Ở \muc{sec:gazebo}, các đại lượng sai số bám tuyến của UAV được định nghĩa riêng.

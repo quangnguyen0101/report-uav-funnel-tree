@@ -4,10 +4,13 @@
 
 \section{Kết quả trên các lưới kiểm thử}\label{sec:results}
 
-Thuật toán được cài đặt bằng Python \cite{quangnguyen2025} và chạy trên chín lưới, với đỉnh nguồn ghi trong tệp mission của từng lưới.
-Với năm lưới có tham chiếu, mỗi đỉnh đích được so với $L_{\text{ref}}$ theo sai số tương
-đối $\varepsilon$ đã định nghĩa ở \muc{sec:theory}. Với bốn lưới còn lại, kết quả chỉ
-cho biết thuật toán có chạy được và tạo đường cho mọi đỉnh hay không.
+Thuật toán được cài đặt bằng Python \cite{quangnguyen2025} và chạy trên chín lưới, với
+đỉnh nguồn ghi trong tệp mission của từng lưới. Số lần lan truyền $N_p$ là số lần mở
+rộng phễu trong một lượt tìm, dùng để đo quy mô tính toán. Với năm lưới có tham chiếu,
+gọi $L$ là độ dài do thuật toán tính được và $L_{\text{ref}}$ là độ dài trong tệp tham
+chiếu của lưới; sai số tương đối là
+$\varepsilon=|L-L_{\text{ref}}|/L_{\text{ref}}$, so với ngưỡng $10^{-4}$. Với bốn lưới
+còn lại, kết quả chỉ cho biết thuật toán có chạy được và tạo đường cho mọi đỉnh hay không.
 
 \subsection{Kết quả tổng hợp}
 
