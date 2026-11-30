@@ -1,0 +1,16 @@
+# LaTeX phụ
+ban-thao/main.aux
+ban-thao/main.log
+ban-thao/main.fls
+ban-thao/main.fdb_latexmk
+ban-thao/main.run.xml
+ban-thao/main.bcf
+ban-thao/main.blg
+ban-thao/main.out
+ban-thao/main.toc
+ban-thao/main.synctex.gz
+*.synctex.gz
+
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
