@@ -13,8 +13,9 @@ và thuộc về một hoặc hai tam giác. Nếu mỗi cạnh thuộc đúng h
 là \emph{mở}. Ký hiệu $P$ là bề mặt, $n$ là số tam giác của $P$.
 
 Khối đa diện \emph{lồi} là khối mà đoạn thẳng nối hai điểm bất kỳ trong khối luôn
-nằm trong khối; lập phương và icosahedron là ví dụ. Mọi ví dụ trong bài đều được kiểm
-tra trên bề mặt của khối, không phải trên khối đặc.
+nằm trong khối. Bài gốc xét mặt kín của một khối lồi và nêu trường hợp không lồi là
+xử lý tương tự \cite{an2024funnel}. Phần lý thuyết dưới đây giữ phạm vi đó; phần thực
+nghiệm còn dùng thêm bề mặt mở và bề mặt không lồi.
 
 \subsection{Đường trên bề mặt và đường ngắn nhất}
 
@@ -24,37 +25,48 @@ $SP(a,b)$ là đường ngắn nhất nối $a$ với $b$ và nằm trên $P$, v
 của nó. Đường ngắn nhất luôn tồn tại trên bề mặt kín.
 
 Nếu chỉ cho phép đường đi trong một vùng con $S$ của bề mặt, ký hiệu $SP_S(a,b)$ là
-đường ngắn nhất nằm trong $S$.
+đường ngắn nhất nằm trong $S$. Bài gốc dùng $SP_S$ cho biên và cửa sổ của phễu, nên
+các mục sau cũng dùng ký hiệu này.
 
 \subsection{Đường thẳng nhất}
 
-Xét một đường $\gamma$ trên bề mặt. Tại mỗi điểm $w$ mà $\gamma$ đi qua một cạnh, ta đo
-góc trái $\alpha_{wl}$ và góc phải $\alpha_{wr}$ giữa $\gamma$ và cạnh đó, ở hai phía
-của $\gamma$. Đường $\gamma$ là \emph{đường thẳng nhất} (straightest geodesic) nếu hai
-góc này bằng nhau tại mọi $w$. Khi trải các mặt của $\gamma$ ra mặt phẳng, đường thẳng
-nhất trở thành một đoạn thẳng, không gấp khúc.
+Định nghĩa dưới đây theo Polthier và Schmies, như trình bày trong \cite{an2024funnel}.
+Xét một đường $\gamma$ trên $P$ và một điểm $w$ nằm trong lòng $\gamma$, không phải
+đầu mút. Gọi $\alpha_w$ là tổng góc của $\gamma$ tại $w$, $\alpha_{wl}$ và $\alpha_{wr}$
+là góc trái và góc phải; khi đó $\alpha_{wl}+\alpha_{wr}=\alpha_w$.
+
+Nếu $w$ là đỉnh của $P$ thì $\alpha_w=\sum_{i=1}^{k}\varphi_i$, trong đó $\varphi_i$ là
+góc trong của mặt $f_i$ tại $w$ và $f_1,\ldots,f_k$ là các mặt có $w$ làm đỉnh. Nếu $w$
+nằm trong lòng một mặt hoặc một cạnh thì $\alpha_{wl}=\alpha_{wr}=\alpha_w/2=\pi$.
+Trên khối lồi, $\alpha_w\le 2\pi$.
+
+Đường $\gamma$ là \emph{đường thẳng nhất} (straightest geodesic) nếu
+$\alpha_{wl}=\alpha_{wr}$ tại mọi điểm $w$ trên $\gamma$.
 
 Hai tính chất sau được dùng về sau \cite{an2024funnel}:
 \begin{enumerate}
-  \item Mọi đường ngắn nhất từ điểm $s$ đến một đỉnh là một đường thẳng nhất.
-  \item Biên trái của một phễu, định nghĩa dưới đây, là một đường ngắn nhất nên cũng
-    là một đường thẳng nhất.
+  \item Mọi đường ngắn nhất từ $s$ đến một đỉnh là một đường thẳng nhất.
+  \item Biên trái của một phễu là đường ngắn nhất $SP_S(s,p)$ nên cũng là một đường
+    thẳng nhất.
 \end{enumerate}
 
 \subsection{Phễu}\label{sec:funnel}
 
-Chọn một dải gồm $m\ge 2$ tam giác liền kề $f_1,\ldots,f_m$; gọi $S$ là hợp của dải
-này. Chọn một đỉnh $s$ thuộc $f_1$ làm \emph{đỉnh phễu} (cusp). Chọn hai điểm $p$, $q$
-ở biên xa của dải sao cho đường ngắn nhất $SP(s,p)$ nằm bên trái $SP(s,q)$ khi nhìn từ $s$.
-Khi đó:
+Chọn một dãy $S$ gồm $m\ge 2$ tam giác liền kề $f_1,\ldots,f_m$. Chọn một đỉnh $s$
+của $f_1$ làm \emph{đỉnh phễu} (cusp); bài gốc ký hiệu đỉnh này là $u$. Chọn hai điểm
+$p$, $q$ sao cho hai đường $SP_S(s,p)$ và $SP_S(s,q)$ chỉ gặp nhau tại $s$. Khi đó
+miền $F_{p,q,S}$ của $S$, chặn bởi $SP_S(s,p)$, $SP_S(s,q)$ và $SP_S(p,q)$, là một
+\emph{phễu}:
 \begin{itemize}
-  \item hai đường $SP(s,p)$ và $SP(s,q)$ là hai \emph{biên} của phễu: biên trái và
-    biên phải;
-  \item đoạn $pq$ là \emph{cửa sổ} (window) của phễu, nằm ở phía xa $s$;
-  \item phễu $F_{p,q,S}$ là vùng $S$ nằm giữa hai biên và được chặn bởi cửa sổ $pq$
-    \cite{an2024funnel}.
+  \item $s$ là \emph{đỉnh phễu};
+  \item $SP_S(s,p)$ là \emph{biên trái} và $SP_S(s,q)$ là \emph{biên phải};
+  \item $SP_S(p,q)$ là \emph{cửa sổ};
+  \item nếu $[v,q]$ là một cạnh của $P$ và $v\notin S$, thì $v$ là \emph{đích trực
+    tiếp} của phễu.
 \end{itemize}
-Các thành phần được tóm tắt trong Bảng~\ref{tab:thanh-phan-funnel} và Hình~\ref{fig:funnel-cusp}.
+Bài gốc giả định $SP_S(p,q)=[p,q]$ trong các trường hợp trình bày; bài này cũng vậy.
+Các thành phần được tóm tắt trong Bảng~\ref{tab:thanh-phan-funnel} và
+Hình~\ref{fig:funnel-cusp}.
 
 \begin{table}[!t]
   \caption{Các thành phần của một phễu.}
@@ -65,11 +77,11 @@ Các thành phần được tóm tắt trong Bảng~\ref{tab:thanh-phan-funnel} 
     \toprule
     \textbf{Thuật ngữ} & \textbf{Ý nghĩa} \\
     \midrule
-    Cusp $s$ & Đỉnh phễu, nơi hai biên gặp nhau \\
-    Biên trái $SP(s,p)$ & Đường ngắn nhất từ $s$ đến $p$; là đường thẳng nhất \\
-    Biên phải $SP(s,q)$ & Đường ngắn nhất từ $s$ đến $q$ \\
-    Cửa sổ $pq$ & Đoạn nối $p$ và $q$, chặn phễu ở phía xa \\
-    Đích kế tiếp $v$ & Đỉnh nằm ngoài cửa sổ mà phễu có thể vươn tới \\
+    Đỉnh phễu $s$ & Cusp, nơi hai biên gặp nhau \\
+    Biên trái $SP_S(s,p)$ & Đường ngắn nhất từ $s$ đến $p$ trong $S$; là đường thẳng nhất \\
+    Biên phải $SP_S(s,q)$ & Đường ngắn nhất từ $s$ đến $q$ trong $S$ \\
+    Cửa sổ $SP_S(p,q)$ & Đường ngắn nhất nối $p$ và $q$ trong $S$; bằng đoạn $pq$ trong các trường hợp ở đây \\
+    Đích trực tiếp $v$ & Đỉnh ngoài $S$ sao cho $[v,q]$ là cạnh của $P$ \\
     \bottomrule
   \end{tabular}
 \end{adjustbox}}
@@ -78,19 +90,22 @@ Các thành phần được tóm tắt trong Bảng~\ref{tab:thanh-phan-funnel} 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=0.8\linewidth]{Figures/crop/funnel_geometry_cusp_borders.png}
-  \caption{Cấu trúc phễu: đỉnh phễu $s$; biên trái $SP(s,p)$ và biên phải $SP(s,q)$;
-    cửa sổ là đoạn $pq$; $v$ là đỉnh đích kế tiếp, nằm ngoài cửa sổ. Đây là sơ đồ khái
-    niệm.}
+  \caption{Cấu trúc phễu: đỉnh phễu $s$; biên trái $SP_S(s,p)$ và biên phải $SP_S(s,q)$;
+    cửa sổ $SP_S(p,q)$, trong trường hợp ở đây là đoạn $pq$; $v$ là đích trực tiếp,
+    nằm ngoài cửa sổ. Đây là sơ đồ khái niệm.}
   \label{fig:funnel-cusp}
 \end{figure}
 
 \subsection{Cây phễu}
 
-Từ một phễu, nếu mở rộng vùng $S$ qua cạnh của cửa sổ sang các tam giác kề, ta được
-các \emph{phễu con}. Quan hệ cha -- con này tạo thành một cây có gốc tại $s$, gọi là
-\emph{cây phễu} (funnel tree). Mỗi nút của cây tương ứng với một phễu. Khi cây đã được
-dựng xong, mỗi đường ngắn nhất $SP(s,v)$ tương ứng với một nút, nên một lần dựng cây
-cho ra đường ngắn nhất từ $s$ đến mọi đỉnh \cite{an2024funnel}.
+Xét phễu $F_{p,q,S}$ và đích trực tiếp $v$. Đặt $S'=S\cup pqv$, trong đó $pqv$ là dãy
+tam giác giữa cạnh $[q,v]$ và đường $SP_S(p,q)$. Nếu $F_{p,v,S'}$ hoặc $F_{v,q,S'}$
+tồn tại thì đó là \emph{phễu con} của $F_{p,q,S}$.
+
+Cây phễu gốc $s$ là một cây mà mỗi nút khác gốc là một bộ ba
+$(F_{p,q,S}, SP_S(p,q), s)$; nút $F_{p,v,S'}$ là con của nút $F_{p,q,S}$ nếu nó là
+phễu con của phễu đó. Mỗi nút tương ứng với một đường ngắn nhất từ $s$ đến một đỉnh,
+nên một lần dựng cây cho ra đường ngắn nhất từ $s$ đến mọi đỉnh \cite{an2024funnel}.
 
 Hình học của mỗi phễu được tính bằng định luật cos. Nếu một tam giác có hai cạnh
 độ dài $a$ và $b$ kẹp góc $\theta$, cạnh đối diện có độ dài
@@ -103,39 +118,41 @@ trải phẳng.
 
 \subsection{Thuật toán cây phễu}\label{sec:algorithm}
 
-Thuật toán dựng cây theo từng tầng, bắt đầu từ đỉnh nguồn $s$. Với mỗi cạnh $[p,q]$ đối
-diện $s$, đặt $S=\triangle spq$ và chèn phễu $F_{p,q,S}$ làm con của gốc $s$.
+Thuật toán dựng cây theo từng tầng, bắt đầu từ $s$. Với mỗi cạnh $[p,q]$ đối diện $s$,
+đặt $S=\triangle spq$ và chèn phễu $F_{p,q,S}$ làm con của gốc $s$.
 
-Xét một phễu $F_{p,q,S}$ với đích kế tiếp $v$. Trước hết tính góc
+Xét phễu $F_{p,q,S}$ với đích trực tiếp $v$. Trước hết tính góc
 \begin{equation}
   \beta_v=\angle spq+\angle vpq,
   \label{eq:beta}
 \end{equation}
-trong đó $\angle spq$ và $\angle vpq$ là các góc tại $p$. Giá trị $\beta_v$ được tính bằng
-định luật cos áp dụng cho các tam giác $pqv$ và $pqs$ (công thức đầy đủ trong bài của An, Hoài và Thịnh
-\cite{an2024funnel}). Nếu $\beta_v\ge\pi$, phần trong của phễu rỗng và phễu \emph{không có
-con}. Ngược lại, tức là
+trong đó $\angle spq$ và $\angle vpq$ là các góc tại $p$. Giá trị $\beta_v$ được tính
+bằng định luật cos áp dụng cho các tam giác $pqv$ và $pqs$ (công thức đầy đủ trong bài
+của An, Hoài và Thịnh \cite{an2024funnel}). Nếu $\beta_v\ge\pi$, phần trong của phễu
+$F_{p,v,S'}$ rỗng, nên $F_{p,q,S}$ \emph{không có con}. Ngược lại, tức là
 \begin{equation}
   \beta_v<\pi,
   \label{eq:cond5}
 \end{equation}
-ta mở rộng phễu sang tam giác kề bên kia cạnh $[q,v]$, đặt $S'=S\cup\triangle pqv$. Gọi $z$
-và $w$ lần lượt là đỉnh đầu tiên sau $s$ trên biên trái và biên phải. Nếu
+ta mở rộng phễu sang dãy tam giác $pqv$ và đặt $S'=S\cup pqv$. Gọi $z$ và $w$ lần lượt
+là đỉnh đầu tiên sau $s$ trên biên trái và biên phải. Nếu
 \begin{equation}
   \angle psv<\angle psw,
   \label{eq:cond6}
 \end{equation}
-phễu có \emph{hai con}: $F_{p,v,S'}$ và $F_{v,q,S'}$. Nếu không, phễu có \emph{một con}.
+phễu có \emph{hai con}: $F_{p,v,S'}$ và $F_{v,q,S'}$. Nếu không, phễu có \emph{một con}
+$F_{v,p,S'}$.
 
-Hai phễu cùng có đỉnh phễu $s$ được gọi là \emph{chiếm một đỉnh} $v$ nếu cùng có $v$ làm
-đích kế tiếp. Khi đó \emph{Thủ tục 2} (cắt tỉa phễu) so sánh hai phễu và xóa con không tối ưu.
-Thủ tục so sánh hai đại lượng: độ dài $l$ và $l_1$ của đường ngắn nhất $SP(s,v)$ qua mỗi phễu,
-và góc $\angle pvz$, $\angle pvz_1$, trong đó $z$ và $z_1$ là giao điểm của hai đường ngắn nhất
-đó với đoạn $[p,q]$. Chi tiết từng trường hợp xem \cite{an2024funnel}.
+Hai phễu $F_{p,q,S}$ và $F_{p,q,S_1}$ có cùng cửa sổ và cùng đỉnh phễu được gọi là
+\emph{chiếm một đỉnh} $v$ nếu $v$ là đích trực tiếp của cả hai. Khi đó \emph{Thủ tục 2}
+(cắt tỉa phễu) so sánh hai phễu và xóa con không tối ưu. Thủ tục so sánh hai đại lượng:
+độ dài $l$ và $l_1$ của đường ngắn nhất $SP_S(s,v)$ và $SP_{S_1}(s,v)$, và góc
+$\angle pvz$, $\angle pvz_1$, trong đó $z$ và $z_1$ là giao điểm của hai đường ngắn nhất
+đó với đoạn $[p,q]$. Ba trường hợp chi tiết xem \cite{an2024funnel}.
 
-An, Hoài và Thịnh chứng minh rằng với các quy tắc trên, cây xác định được đường ngắn nhất từ $s$ đến
-mọi đỉnh trong thời gian $O(n^2)$, với $n$ là số tam giác \cite{an2024funnel}. Bài báo này
-không chứng minh lại kết quả đó.
+An, Hoài và Thịnh chứng minh rằng với các quy tắc trên, cây xác định được đường ngắn
+nhất từ $s$ đến mọi đỉnh trong thời gian $O(n^2)$, với $n$ là số tam giác
+\cite{an2024funnel}. Bài báo này không chứng minh lại kết quả đó.
 
 Chứng minh trên dành cho đa diện lồi; bài báo đó chỉ nêu trường hợp không lồi là xử lý
 tương tự. Trên bề mặt không lồi, đường ngắn nhất có thể rẽ tại một đỉnh có độ cong âm,
@@ -151,6 +168,7 @@ Mỗi lần chạy thuật toán trên một lưới cho các đại lượng sa
     tham chiếu của lưới;
   \item $\varepsilon = |L-L_{\text{ref}}|/L_{\text{ref}}$: sai số tương đối, dùng để so
     với dung sai $10^{-4}$;
-  \item $P$: số lần lan truyền một phễu trong một lượt tìm kiếm, dùng để đo quy mô tính toán.
+  \item $N_p$: số lần lan truyền một phễu trong một lượt tìm kiếm, dùng để đo quy mô
+    tính toán.
 \end{itemize}
-ở \muc{sec:gazebo}, các đại lượng sai số bám tuyến của UAV được định nghĩa riêng.
+Ở \muc{sec:gazebo}, các đại lượng sai số bám tuyến của UAV được định nghĩa riêng.

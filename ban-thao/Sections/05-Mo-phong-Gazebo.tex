@@ -206,19 +206,19 @@ Thuật toán tìm đường trên một đồ thị phụ bằng A* với heuri
 heuristic, thuật toán thoái hóa thành Dijkstra.
 
 Bảng~\ref{tab:planning} ghi độ dài tuyến và chi phí tính toán. Độ dài $L$ là tổng khoảng
-cách Euclid giữa các waypoint liên tiếp trên tuyến do thuật toán tạo ra. Số lần lan truyền $P$ là
+cách Euclid giữa các waypoint liên tiếp trên tuyến do thuật toán tạo ra. Số lần lan truyền $N_p$ là
 số lần mở rộng phễu trong một lượt tìm, và $T_{\rm plan}$ là thời gian chạy của cả ba đích
 (giây).
 
 \begin{table}[!t]
   \caption{Độ dài tuyến và chi phí tính toán trên ba bề mặt. $L$ tính bằng mét của mô
-    hình thu nhỏ; $\sum P$ là tổng số lần lan truyền của ba đích.}
+    hình thu nhỏ; $\sum N_p$ là tổng số lần lan truyền của ba đích.}
   \label{tab:planning}
   {\fontsize{7}{8.6}\selectfont
   \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrr@{}}
     \toprule
-    Cấu hình & $L_{\rm G1}$ & $L_{\rm G2}$ & $L_{\rm G3}$ & $\sum P$ & $T_{\rm plan}$ (s) \\
+    Cấu hình & $L_{\rm G1}$ & $L_{\rm G2}$ & $L_{\rm G3}$ & $\sum N_p$ & $T_{\rm plan}$ (s) \\
     \midrule
     Lưới $5$ & 142,418722 & 125,636333 & 86,152328 & 104 & 44,984 \\
     Lưới $4$ & 142,909050 & 127,295935 & 86,194146 & 187 & 186,175 \\
