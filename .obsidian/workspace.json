@@ -81,7 +81,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "03ee4ca884a144b0",
@@ -188,6 +189,9 @@
   },
   "active": "aeb595d92f697664",
   "lastOpenFiles": [
+    "ban-thao/pdflatex19452.fls",
+    "ban-thao/pdflatex19069.fls",
+    "ban-thao/pdflatex18935.fls",
     "ban-thao/pdflatex60171.fls",
     "ban-thao/pdflatex59615.fls",
     "ban-thao/pdflatex59600.fls",
@@ -196,9 +200,6 @@
     "ban-thao/pdflatex53945.fls",
     "ban-thao/pdflatex53931.fls",
     "ban-thao/pdflatex53722.fls",
-    "ban-thao/pdflatex53709.fls",
-    "ban-thao/pdflatex53591.fls",
-    "ban-thao/pdflatex53556.fls",
     "AGENTS.md"
   ]
 }
