@@ -130,6 +130,8 @@ cp ban-thao/main.pdf Ban-thao-TCKHCN-DHQG-HCM_FunnelTree-UAV.pdf
 - Các `\section` của lớp là unnumbered nên `\ref` trả về rỗng. Tham chiếu mục
   phải dùng `\muc{nhãn}` (giữa câu) hoặc `\Muc{nhãn}` (đầu câu); hai lệnh này in
   tên mục trong ngoặc kép, không in nghiêng tên mục.
+- Riêng danh sách ở mục "Cấu trúc bài báo": tên mục in đậm kèm dấu hai chấm
+  (`\textbf{\secref{...}:}`), không dùng ngoặc kép.
 
 ## 9. Git
 
