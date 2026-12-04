@@ -5,12 +5,14 @@
 \section{Kết quả trên các lưới kiểm thử}\label{sec:results}
 
 Thuật toán được cài đặt bằng Python \cite{quangnguyen2025} và chạy trên chín lưới, với
-đỉnh nguồn ghi trong tệp mission của từng lưới. Số lần lan truyền $N_p$ là số lần mở
-rộng phễu trong một lượt tìm, dùng để đo quy mô tính toán. Với năm lưới có tham chiếu,
-gọi $L$ là độ dài do thuật toán tính được và $L_{\text{ref}}$ là độ dài trong tệp tham
+đỉnh nguồn ghi trong tệp mission của từng lưới. Số lần lan truyền $N_p$ là số lần phễu
+được lan truyền từ một nguồn trong một lượt tìm, dùng để đo quy mô tính toán. Với năm
+lưới có tham chiếu, gọi $L$ là độ dài do thuật toán tính được và $L_{\text{ref}}$ là độ dài trong tệp tham
 chiếu của lưới; sai số tương đối là
-$\varepsilon=|L-L_{\text{ref}}|/L_{\text{ref}}$, so với ngưỡng $10^{-4}$. Với bốn lưới
-còn lại, kết quả chỉ cho biết thuật toán có chạy được và tạo đường cho mọi đỉnh hay không.
+$\varepsilon=|L-L_{\text{ref}}|/L_{\text{ref}}$, so với ngưỡng $10^{-4}$. Vì tọa độ của
+\texttt{demo\_mesh} lớn hơn các lưới khác khoảng $100$ lần, sai số được đo tương đối.
+Với bốn lưới còn lại, kết quả chỉ cho biết thuật toán có chạy được và tạo đường cho mọi
+đỉnh hay không.
 
 \subsection{Kết quả tổng hợp}
 
@@ -49,87 +51,70 @@ khác.
 Mọi lần chạy đều bật Thủ tục 2 (\muc{sec:algorithm}). Chưa có thí nghiệm bật và tắt Thủ tục 2 để đo riêng tác
 dụng của nó trên số nút của cây, nên bài báo không nêu số nút bị cắt.
 
+\subsection{Giới hạn}
+
+Kết quả trong mục này kiểm tra tính đúng của thuật toán trên chín lưới nhỏ. Chưa có bằng
+chứng về hiệu năng trên lưới lớn, và chưa có kiểm tra ổn định số học với dữ liệu nhiễu.
+
+\newpage
 \subsection{Tuyến trên chín lưới}
 
-Hình~\ref{fig:tree-icosa} cho thấy các đường ngắn nhất từ đỉnh nguồn $s=0$ đến mọi đỉnh
-của icosahedron. Các đường cắt qua mặt bên của khối và đổi hướng khi băng qua cạnh. Trên
-bề mặt lồi, đường ngắn nhất không đi qua đỉnh ở giữa đường, nên các đường này không gãy
-tại đỉnh.
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.9\linewidth]{Figures/crop/repo_icosahedron_routes.png}
-  \caption{Các đường ngắn nhất từ đỉnh nguồn $s=0$ đến mọi đỉnh của icosahedron, do công
-    cụ vẽ tuyến sinh từ kết quả của thuật toán.}
-  \label{fig:tree-icosa}
-\end{figure}
-
-Hình~\ref{fig:routes-small} cho thấy tuyến trên bảy lưới còn lại. Cùng với icosahedron và
+Hình~\ref{fig:routes-small}(a)--(g) cho thấy tuyến trên bảy lưới còn lại. Cùng với icosahedron và
 \texttt{J17}, cả chín lưới đều có ảnh tuyến. \texttt{cliff} có các tuyến gãy qua sườn dốc,
 \texttt{star} có các nhánh tỏa theo múi, \texttt{dome} và \texttt{terrain} có tuyến men theo
 biên mở, còn \texttt{demo\_mesh} có tuyến vòng qua lỗ xuyến.
 
 \begin{figure*}[!t]
   \centering
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_cliff_routes.png}
     \caption{\texttt{cliff}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_cube_routes.png}
     \caption{\texttt{cube}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_L_routes.png}
     \caption{\texttt{L}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_star_routes.png}
     \caption{\texttt{star}}
   \end{subfigure}\par\vspace{2pt}
   \hspace*{\fill}%
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_dome_routes.png}
     \caption{\texttt{dome}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_terrain_routes.png}
     \caption{\texttt{terrain}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.235\textwidth}
+  \begin{subfigure}{0.25\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_demo_mesh_routes.png}
     \caption{\texttt{demo\_mesh}}
-  \end{subfigure}%
-  \hspace*{\fill}
-  \caption{Đầu ra của công cụ vẽ tuyến trên bảy mesh còn lại. Cùng với
-    \texttt{icosahedron} và \texttt{J17}, cả chín mesh của bộ dữ liệu đều có ảnh
-    tuyến.}
+  \end{subfigure}\par\vspace{4pt}
+  \begin{subfigure}{0.46\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_icosahedron_routes.png}
+    \caption{Các đường ngắn nhất từ đỉnh nguồn $s=0$ đến mọi đỉnh của icosahedron, do
+      công cụ vẽ tuyến sinh từ kết quả của thuật toán.}
+  \end{subfigure}
+  \caption{Đầu ra của công cụ vẽ tuyến trên tám lưới: bảy lưới còn lại (a)--(g) và
+    \texttt{icosahedron} (h). Cùng với \texttt{J17}, cả chín lưới của bộ dữ liệu đều có
+    ảnh tuyến.}
   \label{fig:routes-small}
 \end{figure*}
 
-\subsection{Ví dụ trên lưới \texttt{cliff}}
-
-Lưới \texttt{cliff} có bảy đỉnh và mười tam giác, với đỉnh nguồn $s=1$. Hình~\ref{fig:cliff-visual}
-vẽ các đường tham chiếu tỏa từ $s$ trên lưới này. Đường đi từ $s$ đến đỉnh $6$, đỉnh cao nhất,
-không đi qua đỉnh nào ở giữa mà cắt cạnh nối đỉnh $4$ và đỉnh $5$ tại một điểm nằm trong cạnh.
-Vì vậy đường này không trùng với đường đi qua các đỉnh của lưới. Sai số tương đối lớn nhất trên
-lưới này là $1{,}7\times10^{-5}$, nằm dưới ngưỡng $10^{-4}$.
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.95\linewidth]{Figures/crop/repo_cliff.png}
-  \caption{Đường tham chiếu trên lưới \texttt{cliff} với đỉnh nguồn $s=1$. Các đường màu đỏ là polyline tham chiếu.}
-  \label{fig:cliff-visual}
-\end{figure}
-
-\subsection{Giới hạn}
-
-Kết quả trong mục này kiểm tra tính đúng của thuật toán trên chín lưới nhỏ. Chưa có bằng
-chứng về hiệu năng trên lưới lớn, và chưa có kiểm tra ổn định số học với dữ liệu nhiễu.
+Hình~\ref{fig:routes-small}(h) cho thấy các đường ngắn nhất từ đỉnh nguồn $s=0$ đến mọi đỉnh
+của icosahedron. Các đường cắt qua mặt bên của khối và đổi hướng khi băng qua cạnh. Trên
+bề mặt lồi, đường ngắn nhất không đi qua đỉnh ở giữa đường, nên các đường này không gãy
+tại đỉnh.

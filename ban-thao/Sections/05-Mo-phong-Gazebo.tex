@@ -11,7 +11,11 @@ nối tiếp, mỗi giai đoạn nhận đầu ra của giai đoạn trước:
     với kích thước ô $h$ đã chọn. Đầu ra là bề mặt tam giác và tệp mô tả nhiệm vụ, gồm điểm
     xuất phát và các đích.
   \item \textbf{Lập tuyến}: chạy thuật toán cây phễu trên bề mặt để tìm đường đến từng đích.
-    Đầu ra là tệp tuyến gồm các waypoint và độ dài.
+    Kết quả của An, Hoài và Thịnh phát biểu cho khối đa diện lồi, còn bề mặt thành phố thì
+    không lồi (vách dốc, chỗ lõm, hố), nên đường ngắn nhất có thể phải đi qua đỉnh cong âm.
+    Vì vậy chương trình lấy các đỉnh đó làm nguồn ứng viên và ghép các chặng như ở
+    \muc{sec:algorithm}; chi phí vì thế không còn giữ cận $O(n^2)$. Đầu ra là tệp tuyến gồm
+    các waypoint và độ dài.
   \item \textbf{Mô phỏng}: dựng thế giới Gazebo, bay UAV theo tuyến và ghi telemetry. Đầu ra là
     chuỗi sai số bám tuyến, từ đó kết luận chuyến bay hợp lệ hay đạt mốc.
 \end{enumerate}
@@ -92,14 +96,25 @@ Gazebo coi một đơn vị là một mét. Vì mô hình đã được co giãn
 là mét của mô hình thu nhỏ, không phải khoảng cách thực ở thành phố. Độ dài tuyến chỉ
 so sánh được giữa các cấu hình trong cùng một mô hình.
 
-\subsection{Bề mặt dẫn đường}\label{sec:surface}
+\subsection{Tam giác phân bề mặt bản đồ}\label{sec:surface}
 
-Bề mặt dẫn đường là một lớp phủ phía trên công trình, không sao chép mái nhà. Bề mặt
-được dựng trên một hình chữ nhật bao quanh thành phố, mở rộng thêm $16$ đơn vị về mỗi phía.
-Đặt $h$ là kích thước ô danh nghĩa. Mỗi ô $C$ được chia thành hai tam giác.
+Cây phễu ở \muc{sec:algorithm} nhận đầu vào là một bề mặt tam giác liên tục: mỗi cạnh thuộc
+đúng hai tam giác và mỗi điểm có một cao độ xác định. Mô hình thành phố không có sẵn tính chất
+đó: nó gồm nhiều khối rời với tường đứng, mái bằng và các hộp bao chồng lên nhau. Vì vậy trước
+khi lập tuyến, chương trình tam giác phân mô hình thành một bề mặt cao độ phủ trên thành phố.
+Bề mặt này là đầu vào của thuật toán và được gọi là bề mặt dẫn đường.
+
+Bề mặt không sao chép mái nhà: mỗi chỗ được nâng lên trên công trình bên dưới một khoảng hở
+đứng $\delta$, rồi cao độ lan dần thành dốc, nên không còn vách đứng và UAV luôn có một mặt
+liên tục để bám. Cách dựng gồm ba bước: chia lưới, tính cao độ yêu cầu cho từng ô, rồi lan cao
+độ thành dốc.
+
+Bề mặt được dựng trên một hình chữ nhật bao quanh thành phố và hai điểm đầu cuối của nhiệm vụ,
+mở rộng thêm $16$ đơn vị về mỗi phía. Đặt $h$ là kích thước ô danh nghĩa; mỗi ô $C$ được chia
+thành hai tam giác.
 
 Cao độ yêu cầu của ô $C$ được tính như sau. Gọi $I(C)$ là tập các tam giác của thành phố
-có hộp bao nằm trong vùng truy vấn của ô, tức ô được mở rộng thêm $r$ về mỗi phía.
+có hộp bao giao với vùng truy vấn của ô, tức ô được mở rộng thêm $r$ về mỗi phía.
 Gọi $z_{\max}(\tau)$ là cao độ lớn nhất của tam giác $\tau$, và $\delta=1{,}5$ là khoảng hở
 đứng. Khi đó
 \begin{equation}
@@ -144,70 +159,84 @@ giữa ba quy trình, không phải khảo sát riêng kích thước ô.
 \end{adjustbox}}
 \end{table}
 
-Hình~\ref{fig:surfaces-54} và Hình~\ref{fig:surface-3} cho thấy ba bề mặt. Màu biểu thị cao
+Hình~\ref{fig:surfaces} cho thấy ba bề mặt. Màu biểu thị cao
 độ; các gờ sáng là vùng có công trình cao bên dưới.
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
   \centering
-  \begin{subfigure}{0.9\linewidth}
+  \captionsetup[subfigure]{skip=2pt}
+  \begin{subfigure}{0.69\textwidth}
     \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_surface5.png}
+    \includegraphics[width=\linewidth]{Figures/crop/repo_surface5_trim.png}
     \caption{Lưới $5$ m: 2\,295 đỉnh, 4\,400 tam giác.}
   \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.9\linewidth}
+  \begin{subfigure}{0.69\textwidth}
     \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_surface4.png}
+    \includegraphics[width=\linewidth]{Figures/crop/repo_surface4_trim.png}
     \caption{Lưới $4$ m: 3\,355 đỉnh, 6\,480 tam giác.}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.69\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_surface3_trim.png}
+    \caption{Lưới $3$ m: 5\,913 đỉnh, 11\,520 tam giác.}
   \end{subfigure}
-  \caption{Hai bề mặt dẫn đường được dựng từ cùng một mô hình, chỉ khác kích thước ô.}
-  \label{fig:surfaces-54}
-\end{figure}
+  \caption{Ba bề mặt dẫn đường dựng từ cùng một mô hình, chỉ khác kích thước ô. Khi ô nhỏ
+    lại, mật độ tam giác tăng và các vách dốc $45^\circ$ rõ hơn.}
+  \label{fig:surfaces}
+\end{figure*}
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.9\linewidth]{Figures/crop/repo_surface3.png}
-  \caption{Lưới $3$ m: 5\,913 đỉnh, 11\,520 tam giác. Mật độ tam giác cao hơn, và các vách
-    dốc $45^\circ$ rõ hơn.}
-  \label{fig:surface-3}
-\end{figure}
+  \begin{subfigure}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_city_close.png}
+    \caption{Cận cảnh mô hình: các khối nhà và tháp được tô theo độ cao.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/etc_surface_close.png}
+    \caption{Cận cảnh bề mặt: các tam giác phủ lên công trình và tạo đỉnh/dốc.}
+  \end{subfigure}
+  \caption{Cận cảnh mô hình thành phố và bề mặt dẫn đường. Bề mặt không sao chép
+    mái nhà; nó nâng lên theo hộp bao công trình rồi hạ dần thành dốc, nên các
+    đỉnh tam giác nằm phía trên nóc nhà.}
+  \label{fig:city-data}
+\end{figure*}
 
 Hình~\ref{fig:city-data} cho thấy quan hệ giữa mô hình thành phố và bề mặt dẫn đường ở cận
 cảnh. Panel (a) là mô hình gốc, các khối công trình được tô theo độ cao. Panel (b) là cùng vùng
 đó sau khi phủ lưới tam giác của bề mặt. Bề mặt không sao chép mái nhà: nó nâng lên theo hộp bao
 của công trình rồi hạ dần thành dốc, nên các đỉnh tam giác nằm phía trên nóc nhà.
-
-\begin{figure*}[!t]
-  \centering
-  \begin{subfigure}{0.56\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/etc_city_close.png}
-    \caption{Cận cảnh scene: các khối nhà và tháp được tô theo độ cao.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.56\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/etc_surface_close.png}
-    \caption{Cận cảnh bề mặt: các tam giác phủ lên công trình và tạo đỉnh/dốc.}
-  \end{subfigure}
-  \caption{Cận cảnh scene thành phố và bề mặt dẫn đường. Bề mặt không sao chép
-    mái nhà; nó nâng lên theo hộp bao công trình rồi hạ dần thành ramp, nên các
-    đỉnh tam giác nằm phía trên nóc nhà.}
-  \label{fig:city-data}
-\end{figure*}
-
 \subsection{Lập tuyến}\label{sec:plan}
 
-Với mỗi cấu hình, thuật toán được chạy từ một điểm xuất phát đến ba đích G1, G2, G3. Chế độ
-\texttt{per-goal} chạy riêng từng đích. Chạy chung cho cả ba đích làm số lần lan truyền
-tăng mạnh trên bề mặt thành phố, nên không được chọn. Vì vậy ưu thế một nguồn -- nhiều
-đích chưa được khai thác trong phần này.
+Cây phễu giải bài toán từ một nguồn trên một mặt lồi cục bộ: phễu lan qua các tam giác kề,
+mỗi bước thu hẹp cửa sổ, cho khoảng cách ngắn nhất từ nguồn đến mọi đỉnh và dựng lại được
+đường. Trên bề mặt thành phố, một lần chạy như vậy không đủ, vì bề mặt không lồi: đường ngắn
+nhất có thể rẽ ở đỉnh cong âm, tức đỉnh có tổng góc lớn hơn $2\pi$ (đỉnh biên: lớn hơn $\pi$).
+Vì thế chương trình ghép cây phễu với một phép duyệt trên tập nguồn.
 
-Thuật toán tìm đường trên một đồ thị phụ bằng A* với heuristic $h(v)=\norm{v-g}$, trong
-đó $g$ là đích và $\norm{\cdot}$ là khoảng cách Euclid trong không gian ba chiều. Khi tắt
-heuristic, thuật toán thoái hóa thành Dijkstra.
+Tập nguồn gồm điểm xuất phát và mọi đỉnh cong âm. Mỗi nguồn được chạy cây phễu đúng một lần,
+cho khoảng cách đến mọi đỉnh, trong đó có các nguồn còn lại và ba đích G1, G2, G3. Khoảng cách
+giữa hai nguồn là một cạnh của đồ thị phụ trên tập nguồn; duyệt đồ thị phụ theo thứ tự ưu tiên
+bằng cận dưới Euclid đến đích gần nhất sẽ chốt dần những nguồn thực sự nằm trên đường ngắn
+nhất. Nói cách khác, cây phễu tính từng chặng, còn phép duyệt đồ thị phụ quyết định ghép những
+chặng nào; đường đến một đích là đường đến nguồn cuối cùng cộng với chặng cuối.
+
+Mỗi nguồn chỉ được lan truyền sau khi giá trị tốt nhất từ điểm xuất phát đến nó đã chốt, nên số
+lần chạy cây phễu bằng số nguồn được chốt chứ không phải toàn bộ đỉnh cong âm. Trong trường hợp
+xấu nhất chi phí là $O(Kn^2)$ với $K$ là số nguồn, nên không còn giữ cận $O(n^2)$ của trường
+hợp lồi. Mỗi đích được tìm trong một lượt riêng (chế độ \texttt{per-goal}), vì gộp ba đích vào
+một lượt thì phễu phải lan khắp bề mặt và số lần lan truyền tăng mạnh.
+
+Mỗi chặng được dựng lại bằng cách trải dãy tam giác dọc chặng ra mặt phẳng, nối ảnh của hai đầu
+bằng một đoạn thẳng, cắt đoạn đó với từng cạnh chung rồi ánh xạ các giao điểm trở lại không
+gian ba chiều. Chương trình đọc tệp nhiệm vụ, đối chiếu mã băm và số đỉnh, số tam giác của bề
+mặt với lúc lưu, rồi ghi ra tệp tuyến gồm đỉnh đích, danh sách waypoint và độ dài, kèm mã băm
+của nhiệm vụ và bề mặt.
 
 Bảng~\ref{tab:planning} ghi độ dài tuyến và chi phí tính toán. Độ dài $L$ là tổng khoảng
 cách Euclid giữa các waypoint liên tiếp trên tuyến do thuật toán tạo ra. Số lần lan truyền $N_p$ là
-số lần mở rộng phễu trong một lượt tìm, và $T_{\rm plan}$ là thời gian chạy của cả ba đích
+số lần phễu được lan truyền từ một nguồn, và $T_{\rm plan}$ là thời gian chạy của cả ba đích
 (giây).
 
 \begin{table}[!t]
@@ -235,16 +264,18 @@ tỉ lệ này chỉ là số đo quan sát được, không dùng để suy ra 
 
 \subsubsection*{Kiểm tra độ dài trên lưới $3$ m}
 
-Lưới $3$ m có tệp bề mặt đầy đủ nên có thể kiểm tra độ dài bằng hai cận độc lập. Cận dưới
-là khoảng cách Euclid $d_E$, vì đường trên bề mặt không thể ngắn hơn đoạn thẳng nối hai
-điểm. Cận trên $\ell_G$ là độ dài đường ngắn nhất trên đồ thị cạnh của lưới, tìm bằng
-Dijkstra. Đường trên đồ thị cạnh nằm trọn trên bề mặt, nên $\ell_G$ là độ dài của một đường
-hợp lệ. Mọi độ dài $L$ của thuật toán phải nằm giữa $d_E$ và $\ell_G$. Bảng~\ref{tab:bounds}
-cho thấy điều này đúng với cả ba đích. Hình~\ref{fig:routes} so sánh ba tuyến trên hai bề mặt.
+Lưới $3$ m có tệp bề mặt đầy đủ nên có thể kiểm tra độ dài bằng hai mốc độc lập. Cận dưới là
+khoảng cách Euclid $d_E$, vì đường trên bề mặt không thể ngắn hơn đoạn thẳng nối hai đầu. Cận
+trên $\ell_G$ là độ dài đường ngắn nhất trên đồ thị cạnh, tìm bằng Dijkstra; đường này nằm trọn
+trên bề mặt nên hợp lệ. Như vậy đường ngắn nhất thật nằm giữa $d_E$ và $\ell_G$. Độ dài $L$ của
+thuật toán không thấp hơn đường ngắn nhất thật, nên $L\le\ell_G$ là kiểm tra thực nghiệm: nếu
+vượt thì tuyến của thuật toán tệ hơn một đường hợp lệ đơn giản. Bảng~\ref{tab:bounds} ghi ba
+đại lượng này. Hình~\ref{fig:routes} cho thấy ba tuyến trên lưới $3$ m.
 
 \begin{table}[!t]
   \caption{Kiểm tra độ dài trên lưới $3$ m. $d_E$ là cận dưới Euclid; $L$ là độ dài do
-    thuật toán tính; $\ell_G$ là cận trên từ Dijkstra trên đồ thị cạnh.}
+    thuật toán tính; $\ell_G$ là độ dài đường ngắn nhất trên đồ thị cạnh, tức cận trên của
+    đường ngắn nhất thật. Cột cuối là khoảng cách tương đối giữa $L$ và $\ell_G$.}
   \label{tab:bounds}
   {\fontsize{7}{8.6}\selectfont
   \setlength{\tabcolsep}{4pt}%
@@ -261,68 +292,53 @@ cho thấy điều này đúng với cả ba đích. Hình~\ref{fig:routes} so s
 \end{adjustbox}}
 \end{table}
 
-Đây là điều kiện cần, không phải chứng minh tối ưu. Khoảng cách tới cận trên lớn ở G3 vì
-đường trên đồ thị cạnh buộc đi qua đỉnh, nên đi vòng xa hơn.
-
-\begin{figure}[!t]
-  \centering
-  \begin{subfigure}{0.9\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/cell4_routes.png}
-    \caption{Lưới $4$ m: G1 $142{,}909050$, G2 $127{,}295935$, G3 $86{,}194146$.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.9\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/cell3_routes.png}
-    \caption{Lưới $3$ m: G1 $145{,}314559$, G2 $130{,}891670$, G3 $88{,}611502$.}
-  \end{subfigure}
-  \caption{Ba tuyến từ một điểm xuất phát đến ba đích, trên hai bề mặt.}
-  \label{fig:routes}
-\end{figure}
-
-Hình~\ref{fig:routes-detail} cho thấy tuyến trên lưới $3$ m ở cận cảnh. Ở góc nhìn 3D, tuyến leo
-lên dốc khi gặp tháp cao rồi xuống phía bên kia; các đoạn gãy tương ứng với cạnh tam giác. Hình
-chiếu bằng cho thấy ba tuyến tách nhau ngay sau nguồn và chỉ gặp lại gần đích, phù hợp với việc
-mỗi đích được tìm trong một lượt riêng.
+Khoảng cách giữa $L$ và $\ell_G$ nhỏ ở G1 và G2 (dưới $5\,\%$), nên ở hai đích này tuyến của
+thuật toán gần bằng đường trên đồ thị cạnh. Ở G3 khoảng cách là $22{,}34\,\%$: đường trên đồ
+thị cạnh buộc đi qua đỉnh nên đi vòng xa hơn, cận trên vì thế lỏng và phép kiểm tra ở G3 chỉ
+loại được sai số thô. Đây là kiểm tra cần, không phải chứng minh tối ưu.
 
 \begin{figure*}[!t]
   \centering
-  \begin{subfigure}{0.56\textwidth}
+  \includegraphics[width=0.47\textwidth]{Figures/crop/cell3_routes.png}
+  \caption{Ba tuyến từ một điểm xuất phát đến ba đích trên lưới $3$ m: G1
+    $145{,}314559$, G2 $130{,}891670$, G3 $88{,}611502$.}
+  \label{fig:routes}
+\end{figure*}
+
+Hình~\ref{fig:routes-detail} cho thấy tuyến trên lưới $3$ m ở hai tỉ lệ. Ở góc nhìn 3D,
+tuyến leo lên dốc khi gặp tháp cao rồi xuống phía bên kia; các đoạn gãy tương ứng với cạnh tam
+giác. Hình chiếu bằng cho thấy ba tuyến tách nhau ngay sau nguồn và chỉ gặp lại gần đích, phù
+hợp với việc mỗi đích được tìm trong một lượt riêng. Toàn cảnh cho thấy tuyến đi qua các khu
+phố khác nhau, còn góc 3D thứ hai làm rõ các đoạn leo dốc và đổi hướng. Cả bốn ảnh đều củng cố
+nhận xét rằng tuyến không đi theo mặt phẳng mà bám theo bề mặt dẫn đường.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/etc_routes_3d.png}
-    \caption{Góc nhìn 3D: tuyến bám theo các đỉnh và dốc của envelope.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.56\textwidth}
+    \caption{Góc nhìn 3D: tuyến bám theo các đỉnh và dốc của bề mặt dẫn đường.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/etc_routes_top.png}
     \caption{Hình chiếu bằng: ba tuyến từ cùng một nguồn đến ba đích.}
-  \end{subfigure}
-  \caption{Cận cảnh tuyến trên bề mặt lưới $3$ m. Panel (a) cho thấy độ cao thay
-    đổi dọc tuyến; panel (b) cho thấy hình dạng ngang và việc các tuyến tách
-    nhau ngay sau nguồn.}
-  \label{fig:routes-detail}
-\end{figure*}
-
-Hình~\ref{fig:extra-views} cho thấy ba tuyến trên lưới $3$ m ở hai tỉ lệ. Toàn cảnh cho thấy tuyến đi qua
-các khu phố khác nhau; góc 3D thứ hai làm rõ các đoạn leo dốc và đổi hướng. Cả hai ảnh đều củng cố
-nhận xét rằng tuyến không đi theo mặt phẳng mà bám theo bề mặt dẫn đường.
-
-\begin{figure}[!t]
-  \centering
-  \begin{subfigure}{0.92\linewidth}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.45\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/etc_city_wide.png}
     \caption{Toàn cảnh vùng trung tâm.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.92\linewidth}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/etc_routes_3d_alt.png}
     \caption{Góc nhìn 3D khác của ba tuyến.}
   \end{subfigure}
-  \caption{Hai góc nhìn bổ sung: toàn cảnh vùng trung tâm và một góc 3D khác của
-    ba tuyến trên bề mặt lưới $3$ m.}
-  \label{fig:extra-views}
-\end{figure}
+  \caption{Tuyến trên bề mặt lưới $3$ m. Panel (a) cho thấy độ cao thay đổi dọc tuyến;
+    panel (b) là hình chiếu bằng; panel (c) là toàn cảnh vùng trung tâm; panel (d) là một
+    góc 3D khác của ba tuyến.}
+  \label{fig:routes-detail}
+\end{figure*}
 
 \subsection{Bay mô phỏng}\label{sec:fly}
 
@@ -396,12 +412,6 @@ $0{,}0014$. Vậy UAV bám quỹ đạo trong phần lớn hành trình và dừ
 tập trung ở các góc cua. Vận tốc đo lớn nhất nằm trong khoảng $5{,}04$ đến $5{,}18$, hơi
 vượt $v_{\max}=5$ do bộ điều khiển có độ vọt lố.
 
-Ở G2, hai chuyến trượt có nguyên nhân khác nhau. Với lưới $5$ m, tuyến có $25$ waypoint sau khi
-giảm, và khoảng cách giữa các waypoint không đều: tại một chỗ nối, khoảng cách chênh nhau tới
-$7{,}6$ lần, làm đường bay lùi lại và sai số đạt $1{,}022$ ở góc cua. Với lưới $3$ m, tuyến có
-$38$ waypoint sau khi giảm và đi qua các vách dốc $45^\circ$. Bảng~\ref{tab:g2vertical} cho thấy
-sai số chủ yếu theo phương thẳng đứng.
-
 \begin{table*}[!t]
   \caption{Phân rã sai số tại một số thời điểm của G2 trên lưới $3$ m. $z$ và $z_{\rm ref}$
     là cao độ đo và cao độ đặt; $\Delta z=z-z_{\rm ref}$; $v_z$ và $v_{z,\rm ref}$ là vận tốc
@@ -424,6 +434,30 @@ sai số chủ yếu theo phương thẳng đứng.
 \end{adjustbox}}
 \end{table*}
 
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/cell4_g1_tracking.png}
+    \caption{Lưới $4$, G1: $e_{\max}=0{,}399$, đạt mốc.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/cell4_g3_tracking.png}
+    \caption{Lưới $4$, G3: $e_{\max}=0{,}601$, đạt mốc.}
+  \end{subfigure}
+  \caption{Đường đã bay và sai số của hai đích còn lại trên lưới $4$: G1 (trái)
+    và G3 (phải). Cả hai đều nằm dưới mốc $1$ đơn vị.}
+  \label{fig:tracking-g1g3}
+\end{figure*}
+
+
+Ở G2, hai chuyến trượt có nguyên nhân khác nhau. Với lưới $5$ m, tuyến có $25$ waypoint sau khi
+giảm, và khoảng cách giữa các waypoint không đều: tại một chỗ nối, khoảng cách chênh nhau tới
+$7{,}6$ lần, làm đường bay lùi lại và sai số đạt $1{,}022$ ở góc cua. Với lưới $3$ m, tuyến có
+$38$ waypoint sau khi giảm và đi qua các vách dốc $45^\circ$. Bảng~\ref{tab:g2vertical} cho thấy
+sai số chủ yếu theo phương thẳng đứng.
+
 Trong Bảng~\ref{tab:g2vertical}, vận tốc đứng đặt đổi từ $-3{,}57$ m/s sang $+2{,}08$ m/s
 trong khoảng $0{,}606$ giây (từ $t=7{,}285$ s đến $7{,}891$ s), tương ứng với gia tốc trung bình khoảng $9{,}3$ m/s$^2$. Gia tốc
 này không đồng nhất với tham số gia tốc $3$ m/s$^2$ của profile. Vì vậy, với cấu
@@ -434,23 +468,6 @@ nghiệm nào trong bài kiểm tra các hướng này.
 Hình~\ref{fig:tracking-g1g3} cho thấy G1 và G3 trên lưới $4$ m. Hai đích này có dạng sai số tương
 tự: gần như phẳng trên đoạn thẳng, tăng ở các góc cua rồi giảm khi ra khỏi góc. Đỉnh lớn nhất là
 $0{,}399$ với G1 và $0{,}601$ với G3, đều dưới mốc $1$ m.
-
-\begin{figure*}[!t]
-  \centering
-  \begin{subfigure}{0.58\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/cell4_g1_tracking.png}
-    \caption{Lưới $4$, G1: $e_{\max}=0{,}399$, đạt mốc.}
-  \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.58\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/cell4_g3_tracking.png}
-    \caption{Lưới $4$, G3: $e_{\max}=0{,}601$, đạt mốc.}
-  \end{subfigure}
-  \caption{Đường đã bay và sai số của hai đích còn lại trên lưới $4$: G1 (trên)
-    và G3 (dưới). Cả hai đều nằm dưới mốc $1$ đơn vị.}
-  \label{fig:tracking-g1g3}
-\end{figure*}
 
 \subsection{Giới hạn}\label{sec:gazebo-limits}
 

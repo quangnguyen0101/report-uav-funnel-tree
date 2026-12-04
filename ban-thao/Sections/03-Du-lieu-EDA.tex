@@ -4,93 +4,120 @@
 
 \section{Dữ liệu kiểm thử}\label{sec:data}
 
-Bài toán này là bài toán hình học, không phải bài toán học máy, nên ``dữ liệu'' ở đây
-là các bề mặt đa diện dùng để kiểm tra thuật toán. Toàn bộ mesh, mã nguồn và kết quả
-được công bố tại \cite{kien2026repo}.
+Dữ liệu kiểm thử là các bề mặt đa diện, biểu diễn bằng lưới tam giác. Toàn bộ lưới, mã
+nguồn và kết quả được công bố tại \cite{kien2026repo}.
 
 \subsection{Bộ chín lưới}
 
 Bộ kiểm thử gồm chín lưới tam giác, lưu ở định dạng \texttt{.off} dạng văn bản. Mỗi tệp
 gồm số đỉnh $V$, số tam giác $F$, danh sách tọa độ đỉnh và danh sách các tam giác.
-Năm lưới có tệp tham chiếu; mỗi tệp tham chiếu liệt kê, với mỗi đỉnh đích, một đường
-polyline do chương trình khác tính, với tọa độ làm tròn đến bốn chữ số thập phân.
-Bốn lưới còn lại không có tham chiếu.
+Cột $E$ trong tiêu đề một số tệp không chính xác (ví dụ \texttt{L.off} ghi $10$ trong
+khi $E=30$); chương trình tự tính $E$ từ danh sách tam giác, nên sai lệch này không ảnh
+hưởng đến kết quả. Năm lưới có tệp tham chiếu; mỗi tệp tham chiếu liệt kê, với mỗi đỉnh
+đích, một đường polyline do chương trình khác tính, với tọa độ làm tròn đến bốn chữ số
+thập phân. Bốn lưới còn lại không có tham chiếu.
 
 Bảng~\ref{tab:dac-trung-mesh} tóm tắt các đại lượng hình học của chín lưới. Số $E$ là số
 cạnh khác nhau. Số $\chi = V - E + F$ là số Euler: bằng $2$ với bề mặt kín dạng cầu,
 bằng $0$ với bề mặt kín dạng xuyến, và bằng $1$ với bề mặt mở có một chu vi biên.
 
 \begin{table}[!t]
-  \caption{Đặc trưng của chín lưới kiểm thử.}
+  \caption{Đặc trưng của chín lưới kiểm thử. $\chi=V-E+F$ là số Euler.}
   \label{tab:dac-trung-mesh}
   {\fontsize{7}{8.6}\selectfont
   \setlength{\tabcolsep}{3pt}%
   \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrrl@{}}
     \toprule
-    Lưới & $V$ & $F$ & $E$ & $\chi$ & Cạnh biên & Có tham chiếu \\
+    Lưới & $V$ & $F$ & $E$ & $\chi$ & Đỉnh cong âm & Có tham chiếu \\
     \midrule
-    \texttt{cliff}       & 7  & 10 & 15  & 2 & 0  & Có \\
+    \texttt{cliff}       & 7  & 10 & 15  & 2 & 2  & Có \\
     \texttt{cube}        & 8  & 12 & 18  & 2 & 0  & Không \\
     \texttt{J17}         & 10 & 16 & 24  & 2 & 0  & Có \\
-    \texttt{L}           & 12 & 20 & 30  & 2 & 0  & Có \\
+    \texttt{L}           & 12 & 20 & 30  & 2 & 2  & Có \\
     \texttt{icosahedron} & 12 & 20 & 30  & 2 & 0  & Không \\
-    \texttt{star}        & 16 & 28 & 42  & 2 & 0  & Có \\
-    \texttt{dome}        & 25 & 40 & 64  & 1 & 8  & Không \\
-    \texttt{demo\_mesh}  & 31 & 62 & 93  & 0 & 0  & Có \\
-    \texttt{terrain}     & 49 & 72 & 120 & 1 & 24 & Không \\
+    \texttt{star}        & 16 & 28 & 42  & 2 & 8  & Có \\
+    \texttt{dome}        & 25 & 40 & 64  & 1 & 0  & Không \\
+    \texttt{demo\_mesh}  & 31 & 62 & 93  & 0 & 19 & Có \\
+    \texttt{terrain}     & 49 & 72 & 120 & 1 & 25 & Không \\
     \bottomrule
   \end{tabular}
 \end{adjustbox}}
 \end{table}
 
-Bộ lưới gồm các dạng: khối lồi (\texttt{cube}, \texttt{icosahedron}), bề mặt không lồi
-(\texttt{star}, \texttt{cliff}), bề mặt có lỗ (\texttt{demo\_mesh}), và bề mặt mở
-(\texttt{dome}, \texttt{terrain}). Kích thước nhỏ, từ $7$ đến $49$ đỉnh, nên kết quả
-trên bộ này kiểm tra tính đúng của thuật toán, chưa đo hiệu năng trên dữ liệu lớn.
+Trong Bảng~\ref{tab:dac-trung-mesh}, cột ``đỉnh cong âm'' đếm các đỉnh có
+$\alpha_w>2\pi$ (đỉnh biên: $\alpha_w>\pi$). Bộ lưới được chọn theo hai tiêu chí độc
+lập. Theo dạng bề mặt, có sáu lưới kín dạng cầu ($\chi=2$), một lưới kín dạng xuyến
+($\chi=0$, \texttt{demo\_mesh}) và hai lưới mở ($\chi=1$, \texttt{dome} và
+\texttt{terrain}). Theo độ cong, có bốn lưới không có đỉnh cong âm (\texttt{cube},
+\texttt{icosahedron}, \texttt{J17}, \texttt{dome}) và năm lưới có đỉnh cong âm
+(\texttt{cliff}, \texttt{L}, \texttt{star}, \texttt{demo\_mesh}, \texttt{terrain}).
+Kích thước nhỏ, từ $7$ đến $49$ đỉnh, nên kết quả trên bộ này kiểm tra tính đúng của
+thuật toán, chưa đo hiệu năng trên dữ liệu lớn.
 
 \subsection{Trực quan hóa các lưới}
 
-Hình~\ref{fig:closed-meshes} cho thấy sáu lưới bề mặt kín của bộ kiểm thử. Hàng trên gồm
-\texttt{icosahedron} và \texttt{cube}, là hai khối lồi, cùng \texttt{cliff}, có vách dốc. Hàng dưới
-gồm \texttt{J17}, \texttt{L} và \texttt{star}, có các mặt phẳng nghiêng nối với nhau, trong đó
-\texttt{star} có các múi nhọn và không lồi. Các lưới này đều có tuyến đi qua mặt, không chỉ qua cạnh,
-nên là các lưới thuận lợi để kiểm tra độ dài trước khi chuyển sang bề mặt phức tạp hơn.
+Hình~\ref{fig:meshes} cho thấy chín lưới của bộ kiểm thử. Sáu lưới đầu là bề mặt kín
+dạng cầu: \texttt{icosahedron} và \texttt{cube} là hai khối lồi; \texttt{cliff} có vách
+dốc; \texttt{J17} lồi; \texttt{L} và \texttt{star} không lồi, trong đó \texttt{star} có
+các múi nhọn. Ba lưới cuối gồm \texttt{dome} và \texttt{terrain}, là bề mặt mở có cạnh
+biên, và \texttt{demo\_mesh}, là mặt xuyến. Trên \texttt{dome} và \texttt{terrain},
+cạnh biên là giới hạn mà tuyến không được vượt qua; trên \texttt{demo\_mesh}, các đường
+tham chiếu vòng qua lỗ xuyến và giữ được hình dạng xuyến.
+
+Các lưới này đều có tuyến đi qua mặt, không chỉ qua cạnh, nên là các lưới thuận lợi để
+kiểm tra độ dài trước khi chuyển sang bề mặt phức tạp hơn.
 
 \begin{figure*}[!t]
   \centering
-  \begin{subfigure}{0.31\textwidth}
+  \begin{subfigure}{0.27\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_icosahedron.png}
-    \caption{\texttt{icosahedron} ($V=12$, $F=20$)}
+    \caption{\texttt{icosahedron}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.31\textwidth}
+  \begin{subfigure}{0.27\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_cube.png}
-    \caption{\texttt{cube} ($V=8$, $F=12$)}
+    \caption{\texttt{cube}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.31\textwidth}
+  \begin{subfigure}{0.27\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_cliff.png}
-    \caption{\texttt{cliff} ($V=7$, $F=10$)}
+    \caption{\texttt{cliff}}
   \end{subfigure}\par\vspace{2pt}
-  \begin{subfigure}{0.31\textwidth}
+  \begin{subfigure}{0.27\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_J17.png}
-    \caption{\texttt{J17} ($V=10$, $F=16$)}
+    \caption{\texttt{J17}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.31\textwidth}
+  \begin{subfigure}{0.27\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_L.png}
-    \caption{\texttt{L} ($V=12$, $F=20$)}
+    \caption{\texttt{L}}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.31\textwidth}
+  \begin{subfigure}{0.27\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_star.png}
-    \caption{\texttt{star} ($V=16$, $F=28$)}
+    \caption{\texttt{star}}
+  \end{subfigure}\par\vspace{2pt}
+  \begin{subfigure}{0.27\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_dome.png}
+    \caption{\texttt{dome}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.27\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_terrain.png}
+    \caption{\texttt{terrain}}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.27\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/crop/repo_demo_mesh.png}
+    \caption{\texttt{demo\_mesh}}
   \end{subfigure}
-  \caption{Sáu lưới bề mặt kín của bộ kiểm thử.}
-  \label{fig:closed-meshes}
+  \caption{Chín lưới của bộ kiểm thử: (a)--(f) là sáu bề mặt kín dạng cầu;
+    (g) và (h) là bề mặt mở; (i) là mặt xuyến.}
+  \label{fig:meshes}
 \end{figure*}
 
 Hình~\ref{fig:view-layers} so sánh hai lớp thông tin trên \texttt{J17}: bên trái là đường tham
@@ -99,60 +126,17 @@ chiếu, bên phải là các tuyến mà thuật toán tạo ra cho mọi đỉ
 
 \begin{figure*}[!t]
   \centering
-  \begin{subfigure}{0.46\textwidth}
+  \begin{subfigure}{0.38\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_J17.png}
     \caption{Đường tham chiếu độc lập.}
   \end{subfigure}\hfill
-  \begin{subfigure}{0.46\textwidth}
+  \begin{subfigure}{0.38\textwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/crop/repo_J17_routes.png}
-    \caption{Route do Funnel Tree trả về.}
+    \caption{Tuyến do thuật toán cây phễu trả về.}
   \end{subfigure}
-  \caption{Hai lớp hiển thị trên mesh \texttt{J17}: dữ liệu tham chiếu (trái) và
-    kết quả Funnel Tree cho mọi đỉnh đích (phải). }
+  \caption{Hai lớp hiển thị trên lưới \texttt{J17}: dữ liệu tham chiếu (trái) và
+    kết quả của thuật toán cây phễu cho mọi đỉnh đích (phải).}
   \label{fig:view-layers}
 \end{figure*}
-
-Hình~\ref{fig:open-meshes} và Hình~\ref{fig:demo-mesh} minh họa các lưới có biên hở và lưới có lỗ.
-Trên \texttt{dome} và \texttt{terrain}, cạnh biên là giới hạn mà tuyến không được vượt qua. Trên
-\texttt{demo\_mesh}, các đường tham chiếu vòng qua lỗ xuyến và giữ được hình dạng xuyến.
-
-\begin{figure*}[!t]
-  \centering
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_dome.png}
-    \caption{\texttt{dome} ($V=25$, $F=40$, 8 cạnh biên)}
-  \end{subfigure}\hfill
-  \begin{subfigure}{0.45\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{Figures/crop/repo_terrain.png}
-    \caption{\texttt{terrain} ($V=49$, $F=72$, 24 cạnh biên)}
-  \end{subfigure}
-  \caption{Hai bề mặt mở có cạnh biên.}
-  \label{fig:open-meshes}
-\end{figure*}
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.95\linewidth]{Figures/crop/repo_demo_mesh.png}
-  \caption{Mô hình \texttt{demo\_mesh} ($V=31$, $F=62$, $\chi=0$) dạng xuyến,
-    đường tham chiếu được phủ lên lưới.}
-  \label{fig:demo-mesh}
-\end{figure}
-
-\subsection{Kiểm tra chất lượng dữ liệu}
-
-Các kiểm tra sau được thực hiện trên cả chín tệp:
-\begin{itemize}
-  \item Mọi tam giác đều có ba chỉ số đỉnh nằm trong khoảng từ $0$ đến $V-1$.
-  \item Không có tam giác suy biến; diện tích nhỏ nhất là $0{,}0920$ đơn vị diện tích,
-    trên \texttt{dome}.
-  \item Số Euler $V-E+F$ tính từ dữ liệu khớp với giá trị trong Bảng~\ref{tab:dac-trung-mesh}.
-  \item Cột $E$ trong tiêu đề một số tệp không chính xác (ví dụ \texttt{L.off} ghi $10$,
-    trong khi $E=30$). Chương trình tự tính $E$ từ danh sách tam giác, nên sai lệch này
-    không ảnh hưởng đến kết quả.
-  \item Tọa độ của \texttt{demo\_mesh} lớn hơn các lưới khác khoảng $100$ lần. Vì vậy sai
-    số được đo bằng sai số tương đối, không bằng sai số tuyệt đối.
-\end{itemize}

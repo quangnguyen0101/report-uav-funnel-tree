@@ -61,8 +61,8 @@ miền $F_{p,q,S}$ của $S$, chặn bởi $SP_S(s,p)$, $SP_S(s,q)$ và $SP_S(p,
   \item $s$ là \emph{đỉnh phễu};
   \item $SP_S(s,p)$ là \emph{biên trái} và $SP_S(s,q)$ là \emph{biên phải};
   \item $SP_S(p,q)$ là \emph{cửa sổ};
-  \item nếu $[v,q]$ là một cạnh của $P$ và $v\notin S$, thì $v$ là \emph{đích trực
-    tiếp} của phễu.
+  \item nếu $[v,q]$ là một cạnh của $P$ và $v\notin S$, thì $v$ là một \emph{đích
+    trực tiếp} của phễu; thuật toán xét các đích này lần lượt quanh $q$.
 \end{itemize}
 Bài báo đó giả định $SP_S(p,q)=[p,q]$ trong các trường hợp trình bày; bài này cũng vậy.
 Các thành phần được tóm tắt trong Bảng~\ref{tab:thanh-phan-funnel} và
@@ -81,7 +81,7 @@ Hình~\ref{fig:funnel-cusp}.
     Biên trái $SP_S(s,p)$ & Đường ngắn nhất từ $s$ đến $p$ trong $S$; là đường trắc địa thẳng nhất \\
     Biên phải $SP_S(s,q)$ & Đường ngắn nhất từ $s$ đến $q$ trong $S$ \\
     Cửa sổ $SP_S(p,q)$ & Đường ngắn nhất nối $p$ và $q$ trong $S$; bằng đoạn $pq$ trong các trường hợp ở đây \\
-    Đích trực tiếp $v$ & Đỉnh ngoài $S$ sao cho $[v,q]$ là cạnh của $P$ \\
+    Đích trực tiếp $v$ & Đỉnh kế tiếp quanh $q$ ở phía ngoài $S$; $[q,v]$ là cạnh của $P$ \\
     \bottomrule
   \end{tabular}
 \end{adjustbox}}
@@ -118,43 +118,108 @@ trải phẳng.
 
 \subsection{Thuật toán cây phễu}\label{sec:algorithm}
 
-Thuật toán dựng cây theo từng tầng, bắt đầu từ $s$. Với mỗi cạnh $[p,q]$ đối diện $s$,
-đặt $S=\triangle spq$ và chèn phễu $F_{p,q,S}$ làm con của gốc $s$.
+Trong mục này, $p$ và $q$ là các đỉnh của $P$, và $s$ là một đỉnh nguồn.
+Gọi $f_1,\ldots,f_k$ là các tam giác kề $s$ theo thứ tự vòng quanh $s$; viết
+$f_i=sp_iq_i$ sao cho $q_i=p_{i+1}$ (chỉ số lấy theo vòng). Với mỗi $i$, đặt
+$S_i=\{f_i\}$ và tạo phễu $F_{p_i,q_i,S_i}$ có đỉnh phễu $s$ và cửa sổ
+$[p_i,q_i]$. Các phễu này là nút ở tầng đầu tiên, con của gốc $s$.
 
-Xét phễu $F_{p,q,S}$ với đích trực tiếp $v$. Trước hết tính góc
+Cây được xây theo tầng: xử lý lần lượt các nút của tầng hiện tại, đưa con của
+chúng vào tầng kế tiếp, và dừng khi tầng hiện tại rỗng. Mỗi nút lưu đỉnh phễu
+$s$; hai đầu cửa sổ $p,q$; đỉnh $x$ xác định cạnh tự do $[x,q]$ của tam giác
+cuối trong $S$, tức cạnh mà bước mở rộng sẽ đi qua, với $x=p$ lúc khởi tạo;
+dãy tam giác $S$; và năm đại lượng $|sp|$, $|pq|$, $\angle spq$,
+$\angle psq$, $\angle pqv$. Góc $\angle pqv$ là tổng các góc tại $q$ của dãy
+tam giác giữa $qp$ và $qv$, có thể lớn hơn $\pi$. Năm đại lượng này đủ để tính
+cạnh và góc của phễu con bằng định luật cos.
+
+\emph{Mở rộng một phễu.} Xét nút $F_{p,q,S}$ với cạnh tự do $[x,q]$. Nếu
+$[x,q]$ là cạnh biên của $P$ thì không có tam giác kề và phễu dừng. Ngược lại,
+gọi $f$ là tam giác kề $[x,q]$ ở phía ngoài $S$, $v$ là đỉnh thứ ba của $f$, và
+$S'=S\cup\{f\}$. Đỉnh $v$ là \emph{đích trực tiếp} của phễu tại bước này; nếu
+$f\in S$ thì dải tam giác đã khép kín và phễu dừng.
+
+Trước hết tính
 \begin{equation}
   \beta_v=\angle spq+\angle vpq,
   \label{eq:beta}
 \end{equation}
-trong đó $\angle spq$ và $\angle vpq$ là các góc tại $p$. Giá trị $\beta_v$ được tính
-bằng định luật cos áp dụng cho các tam giác $pqv$ và $pqs$ (công thức đầy đủ trong bài
-của An, Hoài và Thịnh \cite{an2024funnel}). Nếu $\beta_v\ge\pi$, phần trong của phễu
-$F_{p,v,S'}$ rỗng, nên $F_{p,q,S}$ \emph{không có con}. Ngược lại, tức là
+trong đó $\angle spq$ và $\angle vpq$ là các góc tại $p$. Độ dài $|pv|$ suy ra
+từ tam giác $pqv$:
 \begin{equation}
-  \beta_v<\pi,
-  \label{eq:cond5}
+  |pv|^2=|pq|^2+|qv|^2-2|pq||qv|\cos\angle pqv .
+  \label{eq:pv}
 \end{equation}
-ta mở rộng phễu sang dãy tam giác $pqv$ và đặt $S'=S\cup pqv$. Gọi $z$ và $w$ lần lượt
-là đỉnh đầu tiên sau $s$ trên biên trái và biên phải. Nếu
+Góc $\angle vpq$ trong \eqref{eq:beta} lấy dấu âm khi $\angle pqv>\pi$. Nếu
+$\beta_v\ge\pi$ thì phần trong của $F_{p,v,S'}$ rỗng: phễu \emph{không có con}.
+Khi đó đặt $x\leftarrow v$ và lặp lại với cạnh tự do $[v,q]$, tức là xét đích
+trực tiếp kế tiếp quanh $q$.
+
+Nếu $\beta_v<\pi$, tính
+\begin{equation}
+  |sv|^2=|sp|^2+|pv|^2-2|sp||pv|\cos\beta_v .
+  \label{eq:sv}
+\end{equation}
+Gọi $w$ là đỉnh đầu tiên sau $s$ trên biên phải $SP_S(s,q)$; nếu biên này đi
+thẳng từ $s$ đến $q$ thì $w=q$. Nếu
 \begin{equation}
   \angle psv<\angle psw,
   \label{eq:cond6}
 \end{equation}
-phễu có \emph{hai con}: $F_{p,v,S'}$ và $F_{v,q,S'}$. Nếu không, phễu có \emph{một con}
-$F_{v,p,S'}$.
+phễu có \emph{hai con} $F_{p,v,S'}$ và $F_{v,q,S'}$; cả hai được đưa vào tầng
+kế tiếp và nút hiện tại không xét thêm đích trực tiếp. Con trái giữ $p$ và thay
+$q$ bằng $v$; con phải giữ $q$ và thay $p$ bằng $v$. Nếu không, phễu có
+\emph{một con} $F_{p,v,S'}$: cửa sổ mới là $[p,v]$, và phễu tiếp tục mở rộng
+từ cửa sổ đó. Trong cài đặt, trường hợp một con được xử lý bằng cách đặt
+$q\leftarrow v$ rồi lặp lại ngay, thay vì tạo nút mới rồi dừng.
 
-Hai phễu $F_{p,q,S}$ và $F_{p,q,S_1}$ có cùng cửa sổ và cùng đỉnh phễu được gọi là
-\emph{chiếm một đỉnh} $v$ nếu $v$ là đích trực tiếp của cả hai. Khi đó \emph{Thủ tục 2}
-(cắt tỉa phễu) so sánh hai phễu và xóa con không tối ưu. Thủ tục so sánh hai đại lượng:
-độ dài $l$ và $l_1$ của đường ngắn nhất $SP_S(s,v)$ và $SP_{S_1}(s,v)$, và góc
-$\angle pvz$, $\angle pvz_1$, trong đó $z$ và $z_1$ là giao điểm của hai đường ngắn nhất
-đó với đoạn $[p,q]$. Ba trường hợp chi tiết xem \cite{an2024funnel}.
+\emph{Chiếm một đỉnh và Thủ tục 2.} Hai phễu $F_{p,q,S}$ và $F_{p,q,S_1}$ có
+cùng cửa sổ và cùng đỉnh phễu \emph{chiếm một đỉnh} $v$ nếu $v$ là đích trực
+tiếp của cả hai. Khi đó chỉ một trong hai phễu được giữ hai con. Ký hiệu
+$S_1'$ là dãy tam giác của $F_{p,q,S_1}$ sau khi thêm dãy tam giác giữa
+$[p,q]$ và $[q,v]$. Gọi $l$ và
+$l_1$ là độ dài $|SP_S(s,v)|$ và
+$|SP_{S_1}(s,v)|$; gọi $z$ và $z_1$ là giao điểm của hai đường đó với đoạn
+$[p,q]$. Thủ tục 2 so sánh $l$ với $l_1$ và $\angle pvz$ với $\angle pvz_1$:
+\begin{itemize}
+  \item nếu $l<l_1$ thì $F_{p,q,S}$ giữ hai con; phễu $F_{p,q,S_1}$ bị xóa con
+    $F_{v,q,S_1'}$ khi $\angle pvz>\angle pvz_1$, và bị xóa con $F_{p,v,S_1'}$
+    khi $\angle pvz<\angle pvz_1$;
+  \item nếu $l>l_1$ thì $F_{p,q,S_1}$ giữ hai con; phễu $F_{p,q,S}$ bị xóa con
+    $F_{p,v,S'}$ khi $\angle pvz>\angle pvz_1$, và bị xóa con $F_{v,q,S'}$ khi
+    $\angle pvz<\angle pvz_1$;
+  \item nếu $l=l_1$ thì mỗi phễu giữ một con: xóa $F_{p,v,S'}$ của $F_{p,q,S}$
+    và $F_{v,q,S_1'}$ của $F_{p,q,S_1}$ khi $\angle pvz>\angle pvz_1$, ngược
+    lại xóa $F_{v,q,S'}$ và $F_{p,v,S_1'}$.
+\end{itemize}
+Khi hai góc bằng nhau, không xóa con nào. Chi tiết và chứng minh xem
+\cite{an2024funnel}.
 
-An, Hoài và Thịnh chứng minh rằng với các quy tắc trên, cây xác định được đường ngắn
-nhất từ $s$ đến mọi đỉnh trong thời gian $O(n^2)$, với $n$ là số tam giác
-\cite{an2024funnel}. Bài báo này không chứng minh lại kết quả đó.
+Mỗi tầng mở rộng dải tam giác thêm ít nhất một mặt, nên cây có không quá $n$
+tầng. Với các quy tắc trên, An, Hoài và Thịnh chứng minh cây cho đường ngắn
+nhất từ $s$ đến mọi đỉnh trong thời gian $O(n^2)$ \cite{an2024funnel}; bài báo
+này không chứng minh lại.
 
-Chứng minh trên dành cho đa diện lồi; bài báo đó chỉ nêu trường hợp không lồi là xử lý
-tương tự. Trên bề mặt không lồi, đường ngắn nhất có thể rẽ tại một đỉnh có độ cong âm,
-nên phần cài đặt của bài này lan truyền phễu thêm từ các đỉnh đó, ngoài đỉnh nguồn $s$.
-Cách xử lý này không kèm chứng minh tối ưu.
+\emph{Dựng lại đường.} Ở mỗi bước mở rộng, phễu cho một ứng viên cho đỉnh $p$
+với độ dài $|SP_S(s,p)|$; khi $\beta_v<\pi$, đích trực tiếp $v$ cũng cho một ứng
+viên với độ dài $|sv|$ tính theo \eqref{eq:sv}. Với mỗi đỉnh, độ dài đường ngắn
+nhất là giá trị nhỏ nhất trong các ứng viên. Để lấy polyline của ứng viên đó,
+trải dãy tam giác $S$ ra mặt phẳng theo các cạnh chung, nối ảnh của $s$ với ảnh
+của $p$ bằng một đoạn thẳng, cắt đoạn này với từng cạnh chung, rồi ánh xạ các
+giao điểm trở lại không gian ba chiều. Độ dài polyline bằng độ dài nội tại đã
+tính, sai khác chỉ do sai số số học.
+
+\emph{Bề mặt không lồi.} Kết quả trong \cite{an2024funnel} được phát biểu cho đa
+diện lồi; với đa diện không lồi, bài báo đó chỉ nêu là xử lý tương tự. Trên bề
+mặt không lồi, đường ngắn nhất chỉ có thể đi qua đỉnh cong âm, tức đỉnh có
+$\alpha_w>2\pi$ (đỉnh biên: $\alpha_w>\pi$). Vì vậy, ngoài $s$, chương trình lấy
+các đỉnh đó làm nguồn ứng viên; gọi $K$ là số nguồn, kể cả $s$. Mỗi lần chạy cây
+phễu từ một nguồn $a$ cho khoảng cách theo cây phễu dựng từ $a$ đến các đỉnh,
+trong đó có các nguồn còn lại; các khoảng cách này là cạnh của một đồ thị phụ
+trên tập nguồn. Chương trình duyệt đồ thị phụ bằng A* với hàm ưu tiên
+$h(a)=\min_g\|a-g\|$, trong đó $g$ chạy trên các đích và $\|\cdot\|$ là khoảng
+cách Euclid trong không gian ba chiều. Một nguồn chỉ được lan truyền sau khi
+giá trị tốt nhất từ $s$ đến nó đã được chốt; đường đến một đích là đường đến
+nguồn cuối cùng ghép với chặng cuối. Trong trường hợp xấu nhất, chi phí là
+$O(Kn^2)$, nên không còn giữ cận $O(n^2)$. Cách xử lý này không kèm chứng minh
+tối ưu; kết quả chỉ được đối chiếu độ dài với bộ tham chiếu ở \muc{sec:results}.

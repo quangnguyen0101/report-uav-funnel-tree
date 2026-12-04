@@ -29,7 +29,7 @@ các tam giác ra mặt phẳng, rồi tính khoảng cách trên mặt phẳng.
 đường đi qua một cạnh mới, nên khó theo dõi khi bề mặt phức tạp.
 
 Hướng thứ hai là \emph{cây phễu} (funnel tree) của An, Hoài và Thịnh \cite{an2024funnel}.
-Thuật toán này có độ phức tạp $O(n^2)$, với $n$ là số tam giác, và không trải phẳng
+Trên đa diện lồi, thuật toán này có độ phức tạp $O(n^2)$, với $n$ là số tam giác, và không trải phẳng
 các mặt trong pha lan truyền: độ dài và góc được tính trực tiếp trên bề mặt ba chiều
 bằng định luật cos. Theo \cite{an2024funnel}, thuật toán nhanh hơn thuật toán Chen--Han từ $1$ đến $12$
 lần trên mười bộ dữ liệu từ $100$ đến $800$ đỉnh. Vì vậy, bài
@@ -41,10 +41,10 @@ Bài báo làm bốn việc:
 \begin{enumerate}
   \item Cài đặt thuật toán cây phễu bằng Python và kiểm tra trên chín lưới đa diện nhỏ.
     Năm lưới có kết quả tham chiếu; bốn lưới còn lại chỉ kiểm tra được khả năng chạy.
-  \item Mở rộng thuật toán sang bề mặt không lồi. Bài báo của An, Hoài và Thịnh
+  \item Bổ sung cách xử lý bề mặt không lồi. Bài báo của An, Hoài và Thịnh
     trình bày thuật toán cho đa diện lồi và chỉ nêu trường hợp không lồi là xử lý tương tự. Trên bề mặt không lồi,
-    đường ngắn nhất có thể rẽ tại đỉnh có độ cong âm, nên chương trình lan truyền phễu
-    thêm từ các đỉnh đó. Cách xử lý này được dùng cho các lưới không lồi và cho bề mặt
+    đường ngắn nhất chỉ có thể đi qua đỉnh có độ cong âm, nên chương trình xét thêm
+    các đỉnh đó làm nguồn. Cách xử lý này được dùng cho các lưới không lồi và cho bề mặt
     thành phố.
   \item Xây dựng quy trình chuyển mô hình thành phố thành ba bề mặt dẫn đường với ô
     $5$ m, $4$ m và $3$ m, rồi lập ba tuyến từ một điểm xuất phát đến ba đích trên mỗi bề mặt.
@@ -67,8 +67,8 @@ Các mục tiếp theo được bố cục như sau:
   \item \textbf{\secref{sec:theory}:} định nghĩa bề mặt đa diện, đường trắc địa thẳng nhất, phễu
     và cây phễu.
   \item \textbf{\secref{sec:data}:} mô tả bộ chín lưới.
-  \item \textbf{\secref{sec:results}:} trình bày độ dài, sai số và ví dụ trên lưới
-    \texttt{cliff}.
+  \item \textbf{\secref{sec:results}:} trình bày độ dài, sai số và các tuyến trên
+    lưới.
   \item \textbf{\secref{sec:gazebo}:} trình bày quy trình, kết quả lập tuyến và bay mô
     phỏng trên mô hình.
   \item \textbf{\secref{sec:concl}:} nêu các kết quả chính và hướng tiếp theo.
